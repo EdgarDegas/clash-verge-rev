@@ -8,8 +8,12 @@
         "connections": "الاتصالات",
         "rules": "القواعد",
         "logs": "السجلات",
-        "unlock": "Test",
-        "settings": "الإعدادات"
+        "settings": "الإعدادات",
+        "activity": "النشاط",
+        "now": "Now",
+        "devices": "Devices",
+        "routes": "Routes",
+        "sources": "Sources"
       },
       "menu": {
         "reorderMode": "Menu reorder mode",
@@ -18,7 +22,8 @@
         "lock": "Lock menu order",
         "collapseNavBar": "Collapse navigation bar",
         "expandNavBar": "Expand navigation bar"
-      }
+      },
+      "label": "Pages"
     },
     "serviceMigration": {
       "locationRefusedMessage": "لا يمكن للخدمة تشغيل النواة لأن مسار التثبيت أو أذونات المجلد لم تجتز فحص الأمان. أعد تثبيت الخدمة لاستعادة ملفاتها وأذوناتها، ثم حاول مجددًا. قد يطلب Windows موافقة المسؤول.",

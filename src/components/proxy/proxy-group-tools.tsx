@@ -1,17 +1,20 @@
-import AccessTimeRounded from '@mui/icons-material/AccessTimeRounded'
-import MyLocationRounded from '@mui/icons-material/MyLocationRounded'
+import CheckRounded from '@mui/icons-material/CheckRounded'
+import MoreHorizRounded from '@mui/icons-material/MoreHorizRounded'
 import NetworkCheckRounded from '@mui/icons-material/NetworkCheckRounded'
 import SearchOffRounded from '@mui/icons-material/SearchOffRounded'
 import SearchRounded from '@mui/icons-material/SearchRounded'
-import SortByAlphaRounded from '@mui/icons-material/SortByAlphaRounded'
-import SortRounded from '@mui/icons-material/SortRounded'
-import VisibilityOffRounded from '@mui/icons-material/VisibilityOffRounded'
-import VisibilityRounded from '@mui/icons-material/VisibilityRounded'
-import WifiTetheringOffRounded from '@mui/icons-material/WifiTetheringOffRounded'
-import WifiTetheringRounded from '@mui/icons-material/WifiTetheringRounded'
-import { Box, IconButton, type SxProps, TextField } from '@mui/material'
+import {
+  Box,
+  Divider,
+  IconButton,
+  ListItemIcon,
+  Menu,
+  MenuItem,
+  type SxProps,
+  TextField,
+} from '@mui/material'
 import { useDebounceFn } from 'ahooks'
-import { memo, useEffect, useRef } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 
@@ -22,12 +25,19 @@ import { isValidUrl } from '@/utils/network'
 
 import { BaseSearchBox, type SearchState } from '../base'
 
-import type { ProxySortType } from './use-filter-sort'
 import type { HeadState } from './use-head-state'
+
+const SORT_OPTIONS = [
+  { value: 0, label: 'proxies.page.tooltips.sortDefault' },
+  { value: 1, label: 'proxies.page.tooltips.sortDelay' },
+  { value: 2, label: 'proxies.page.tooltips.sortName' },
+] as const
 
 interface Props {
   sx?: SxProps
   side?: 'left' | 'right'
+  /** The group has no collapsed state, as GLOBAL in global mode. */
+  alwaysOpen?: boolean
   url?: string
   groupName: string
   headState: HeadState
@@ -40,6 +50,7 @@ export const ProxyGroupTools = memo(function ProxyGroupTools(props: Props) {
   const {
     sx,
     side = 'right',
+    alwaysOpen = false,
     url,
     groupName,
     headState,
@@ -67,6 +78,7 @@ export const ProxyGroupTools = memo(function ProxyGroupTools(props: Props) {
     'http://cp.cloudflare.com/generate_204'
 
   const inputRef = useRef<HTMLInputElement>(null)
+  const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null)
 
   useEffect(() => {
     delayManager.setUrl(groupName, testUrl?.trim() || url || defaultLatencyUrl)
@@ -91,6 +103,34 @@ export const ProxyGroupTools = memo(function ProxyGroupTools(props: Props) {
     if (textState !== 'filter') flushFilter()
   }, [textState, flushFilter])
   useEffect(() => () => flushFilter(), [flushFilter])
+
+  const isOpen = alwaysOpen || headState.open
+
+  const ensureOpen = () => {
+    if (!isOpen)
+      // eslint-disable-next-line @eslint-react/dom-no-flush-sync
+      flushSync(() => onHeadState(groupName, { open: true }))
+  }
+
+  const toggleInput = (input: 'filter' | 'url') => {
+    if (input === 'filter' && textState !== 'filter') ensureOpen()
+    onHeadState(groupName, { textState: textState === input ? null : input })
+    // After the menu has handed its focus back.
+    setTimeout(() => inputRef.current?.focus(), 50)
+  }
+
+  const handleCheckDelay = () => {
+    ensureOpen()
+    // Remind the user that it is custom test url
+    if (testUrl?.trim() && textState !== 'filter') {
+      onHeadState(groupName, { textState: 'url' })
+    }
+    if (testUrl?.trim() && !isValidUrl(testUrl)) {
+      showNotice.warning('proxies.feedback.warnings.invalidTestUrl')
+      return
+    }
+    onCheckDelay(groupName)
+  }
 
   const textInput = (
     <>
@@ -146,41 +186,34 @@ export const ProxyGroupTools = memo(function ProxyGroupTools(props: Props) {
       }}
     >
       {side === 'right' && textInput}
-      <IconButton
-        size="small"
-        color="inherit"
-        title={t('proxies.page.tooltips.locate')}
-        onClick={(e) => {
-          e.preventDefault()
-          e.stopPropagation()
-          if (!headState.open)
-            // eslint-disable-next-line @eslint-react/dom-no-flush-sync
-            flushSync(() => onHeadState(groupName, { open: true }))
-          onLocation(groupName)
-        }}
-      >
-        <MyLocationRounded fontSize="inherit" />
-      </IconButton>
+
+      {isOpen && (
+        <IconButton
+          size="small"
+          color={filterText ? 'primary' : 'inherit'}
+          title={t('proxies.page.tooltips.filter')}
+          aria-label={t('proxies.page.tooltips.filter')}
+          onClick={(e) => {
+            e.stopPropagation()
+            toggleInput('filter')
+          }}
+        >
+          {textState === 'filter' ? (
+            <SearchOffRounded fontSize="inherit" />
+          ) : (
+            <SearchRounded fontSize="inherit" />
+          )}
+        </IconButton>
+      )}
 
       <IconButton
         size="small"
         color="inherit"
         title={t('proxies.page.tooltips.delayCheck')}
+        aria-label={t('proxies.page.tooltips.delayCheck')}
         onClick={(e) => {
-          e.preventDefault()
           e.stopPropagation()
-          if (!headState.open)
-            // eslint-disable-next-line @eslint-react/dom-no-flush-sync
-            flushSync(() => onHeadState(groupName, { open: true }))
-          // Remind the user that it is custom test url
-          if (testUrl?.trim() && textState !== 'filter') {
-            onHeadState(groupName, { textState: 'url' })
-          }
-          if (testUrl?.trim() && !isValidUrl(testUrl)) {
-            showNotice.warning('proxies.feedback.warnings.invalidTestUrl')
-            return
-          }
-          onCheckDelay(groupName)
+          handleCheckDelay()
         }}
       >
         <NetworkCheckRounded fontSize="inherit" />
@@ -189,95 +222,72 @@ export const ProxyGroupTools = memo(function ProxyGroupTools(props: Props) {
       <IconButton
         size="small"
         color="inherit"
-        title={
-          [
-            t('proxies.page.tooltips.sortDefault'),
-            t('proxies.page.tooltips.sortDelay'),
-            t('proxies.page.tooltips.sortName'),
-          ][sortType]
-        }
+        title={t('shared.actions.more')}
+        aria-label={t('shared.actions.more')}
+        aria-haspopup="menu"
         onClick={(e) => {
-          e.preventDefault()
           e.stopPropagation()
-          if (!headState.open)
-            // eslint-disable-next-line @eslint-react/dom-no-flush-sync
-            flushSync(() => onHeadState(groupName, { open: true }))
-          onHeadState(groupName, {
-            sortType: ((sortType + 1) % 3) as ProxySortType,
-          })
+          setMenuAnchor(e.currentTarget)
         }}
       >
-        {sortType !== 1 && sortType !== 2 && <SortRounded fontSize="inherit" />}
-        {sortType === 1 && <AccessTimeRounded fontSize="inherit" />}
-        {sortType === 2 && <SortByAlphaRounded fontSize="inherit" />}
+        <MoreHorizRounded fontSize="inherit" />
       </IconButton>
 
-      <IconButton
-        size="small"
-        color="inherit"
-        title={t('proxies.page.tooltips.delayCheckUrl')}
+      <Menu
+        open={!!menuAnchor}
+        anchorEl={menuAnchor}
+        // The menu is a React child of the header button, which toggles on click.
         onClick={(e) => {
-          e.preventDefault()
           e.stopPropagation()
-          onHeadState(groupName, {
-            textState: textState === 'url' ? null : 'url',
-          })
-          setTimeout(() => inputRef.current?.focus())
+          setMenuAnchor(null)
         }}
+        slotProps={{ list: { dense: true, sx: { py: 0.5 } } }}
       >
-        {textState === 'url' ? (
-          <WifiTetheringOffRounded fontSize="inherit" />
-        ) : (
-          <WifiTetheringRounded fontSize="inherit" />
-        )}
-      </IconButton>
-
-      <IconButton
-        size="small"
-        color="inherit"
-        title={
-          showType
+        <MenuItem
+          onClick={() => {
+            ensureOpen()
+            onLocation(groupName)
+          }}
+        >
+          <ListItemIcon />
+          {t('proxies.page.tooltips.locate')}
+        </MenuItem>
+        <Divider />
+        {SORT_OPTIONS.map(({ value, label }) => (
+          <MenuItem
+            key={value}
+            role="menuitemradio"
+            aria-checked={sortType === value}
+            onClick={() => {
+              ensureOpen()
+              onHeadState(groupName, { sortType: value })
+            }}
+          >
+            <ListItemIcon>
+              {sortType === value && <CheckRounded fontSize="small" />}
+            </ListItemIcon>
+            {t(label)}
+          </MenuItem>
+        ))}
+        <Divider />
+        <MenuItem
+          onClick={() => {
+            ensureOpen()
+            onHeadState(groupName, { showType: !showType })
+          }}
+        >
+          <ListItemIcon />
+          {showType
             ? t('proxies.page.tooltips.showBasic')
-            : t('proxies.page.tooltips.showDetail')
-        }
-        onClick={(e) => {
-          e.preventDefault()
-          e.stopPropagation()
-          if (!headState.open)
-            // eslint-disable-next-line @eslint-react/dom-no-flush-sync
-            flushSync(() => onHeadState(groupName, { open: true }))
-          onHeadState(groupName, { showType: !showType })
-        }}
-      >
-        {showType ? (
-          <VisibilityRounded fontSize="inherit" />
-        ) : (
-          <VisibilityOffRounded fontSize="inherit" />
-        )}
-      </IconButton>
-
-      <IconButton
-        size="small"
-        color="inherit"
-        title={t('proxies.page.tooltips.filter')}
-        onClick={(e) => {
-          e.preventDefault()
-          e.stopPropagation()
-          if (!headState.open && textState !== 'filter')
-            // eslint-disable-next-line @eslint-react/dom-no-flush-sync
-            flushSync(() => onHeadState(groupName, { open: true }))
-          onHeadState(groupName, {
-            textState: textState === 'filter' ? null : 'filter',
-          })
-          setTimeout(() => inputRef.current?.focus())
-        }}
-      >
-        {textState === 'filter' ? (
-          <SearchOffRounded fontSize="inherit" />
-        ) : (
-          <SearchRounded fontSize="inherit" />
-        )}
-      </IconButton>
+            : t('proxies.page.tooltips.showDetail')}
+        </MenuItem>
+        <MenuItem onClick={() => toggleInput('url')}>
+          <ListItemIcon>
+            {textState === 'url' && <CheckRounded fontSize="small" />}
+          </ListItemIcon>
+          {t('proxies.page.tooltips.delayCheckUrl')}
+        </MenuItem>
+      </Menu>
       {side === 'left' && textInput}
     </Box>
   )

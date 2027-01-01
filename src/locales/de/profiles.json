@@ -20,7 +20,6 @@
       "title": "Stapelverarbeitung"
     },
     "importForm": {
-      "placeholder": "Abonnement-Datei-Link",
       "actions": {
         "paste": "Einfügen"
       }
@@ -58,7 +57,10 @@
         "forceRefreshStaleData": "Abonnementdaten sind nicht verfügbar; zum erzwungenen Aktualisieren klicken"
       }
     },
-    "title": "Abonnement"
+    "title": "Abonnement",
+    "sections": {
+      "allProfiles": "Gilt für alle Profile"
+    }
   },
   "components": {
     "card": {
@@ -88,10 +90,6 @@
       "global": {
         "merge": "Globale Konfig-Erweiterung",
         "script": "Globales Erweiterungsskript"
-      },
-      "chips": {
-        "merge": "Merge",
-        "script": "Skript"
       }
     },
     "profileItem": {

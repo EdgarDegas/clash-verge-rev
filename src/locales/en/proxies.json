@@ -29,14 +29,14 @@
       "nodeCount": "{{count}} nodes"
     },
     "tooltips": {
-      "locate": "locate",
-      "delayCheck": "Delay check",
+      "locate": "Go to current node",
+      "delayCheck": "Test latency",
       "sortDefault": "Sort by default",
       "sortDelay": "Sort by delay",
       "sortName": "Sort by name",
-      "delayCheckUrl": "Delay check URL",
-      "showBasic": "Proxy basic",
-      "showDetail": "Proxy detail",
+      "delayCheckUrl": "Latency test URL",
+      "showBasic": "Hide node details",
+      "showDetail": "Show node details",
       "filter": "Filter"
     },
     "placeholders": {

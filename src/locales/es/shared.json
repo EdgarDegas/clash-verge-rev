@@ -24,7 +24,9 @@
     "clear": "Limpiar",
     "previous": "Previous",
     "next": "Next",
-    "check": "Comprobar"
+    "check": "Comprobar",
+    "more": "Más",
+    "back": "Back"
   },
   "labels": {
     "updateAt": "Actualizado el",
@@ -95,7 +97,6 @@
       "importSuccess": "Suscripción importada con éxito",
       "importSubscriptionSuccess": "Suscripción importada con éxito",
       "importWithClashProxy": "Suscripción importada con el proxy de Clash",
-      "updateAvailable": "Update Available",
       "saved": "Saved successfully",
       "common": {
         "copySuccess": "Copia exitosa",

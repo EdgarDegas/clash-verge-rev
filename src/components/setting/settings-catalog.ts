@@ -1,5 +1,13 @@
 import type { TranslationKey } from '@/types/generated/i18n-keys'
 
+/** The groups of the Expert page. */
+export const EXPERT_CATEGORIES = ['network', 'core', 'app', 'files'] as const
+
+export type SettingsCategory =
+  | (typeof EXPERT_CATEGORIES)[number]
+  | 'main'
+  | 'recovery'
+
 export interface SettingEntry {
   id: string
   name: TranslationKey
@@ -36,18 +44,18 @@ function group(defaults: GroupDefaults, entries: GroupEntries): SettingEntry[] {
 }
 
 const system = {
-  section: 'settings.sections.system.title',
-  path: 'settings.sections.system.title',
+  section: 'settings.page.categories.network',
+  path: 'settings.page.categories.network',
 } satisfies GroupDefaults
 
 const tun = {
-  section: 'settings.sections.system.title',
+  section: 'settings.page.categories.network',
   path: 'settings.modals.tun.title',
   dialog: 'tun-viewer',
 } satisfies GroupDefaults
 
 const sysproxy = {
-  section: 'settings.sections.system.title',
+  section: 'settings.page.categories.network',
   path: 'settings.modals.sysproxy.title',
   dialog: 'sysproxy-viewer',
   fallback: 'settings.modals.sysproxy.fields.usePacMode',
@@ -56,19 +64,19 @@ const sysproxy = {
 } satisfies GroupDefaults
 
 const clash = {
-  section: 'settings.sections.clash.title',
-  path: 'settings.sections.clash.title',
+  section: 'settings.page.categories.network',
+  path: 'settings.page.categories.network',
 } satisfies GroupDefaults
 
 const networkInterface = {
-  section: 'settings.sections.clash.title',
-  path: 'settings.sections.clash.title',
+  section: 'settings.page.categories.network',
+  path: 'settings.page.categories.network',
   dialog: 'network-interface-viewer',
   aliases: 'network interface viewer',
 } satisfies GroupDefaults
 
 const dns = {
-  section: 'settings.sections.clash.title',
+  section: 'settings.page.categories.network',
   path: 'settings.modals.dns.dialog.title',
   dialog: 'dns-viewer',
   fallback: 'dns-mode',
@@ -76,143 +84,177 @@ const dns = {
 } satisfies GroupDefaults
 
 const dnsReset = {
-  section: 'settings.sections.clash.title',
+  section: 'settings.page.categories.network',
   path: 'settings.modals.dns.dialog.title',
   dialog: 'dns-viewer',
   aliases: 'dns viewer reset DNS 域名解析',
 } satisfies GroupDefaults
 
 const clashPort = {
-  section: 'settings.sections.clash.title',
+  section: 'settings.page.categories.network',
   path: 'settings.modals.clashPort.title',
   dialog: 'clash-port-viewer',
 } satisfies GroupDefaults
 
 const controller = {
-  section: 'settings.sections.clash.title',
+  section: 'settings.page.categories.core',
   path: 'settings.sections.externalController.title',
   dialog: 'controller-viewer',
 } satisfies GroupDefaults
 
 const externalControllerCors = {
-  section: 'settings.sections.clash.title',
+  section: 'settings.page.categories.core',
   path: 'settings.sections.externalCors.title',
   dialog: 'external-controller-cors',
 } satisfies GroupDefaults
 
 const webUi = {
-  section: 'settings.sections.clash.title',
-  path: 'settings.sections.clash.title',
+  section: 'settings.page.categories.core',
+  path: 'settings.page.categories.core',
   dialog: 'web-ui-viewer',
   aliases: 'web ui viewer',
 } satisfies GroupDefaults
 
 const webUiActions = {
-  section: 'settings.sections.clash.title',
+  section: 'settings.page.categories.core',
   path: 'settings.modals.webUI.title',
   dialog: 'web-ui-viewer',
   fallback: 'web-ui-viewer',
 } satisfies GroupDefaults
 
 const clashCore = {
-  section: 'settings.sections.clash.title',
+  section: 'settings.page.categories.core',
   path: 'settings.sections.clash.form.fields.clashCore',
   dialog: 'clash-core-viewer',
   fallback: 'core-variants',
 } satisfies GroupDefaults
 
 const coreVariants = {
-  section: 'settings.sections.clash.title',
-  path: 'settings.sections.clash.title',
+  section: 'settings.page.categories.core',
+  path: 'settings.page.categories.core',
   dialog: 'clash-core-viewer',
   aliases: 'core variants',
 } satisfies GroupDefaults
 
 const tunnels = {
-  section: 'settings.sections.clash.title',
+  section: 'settings.page.categories.network',
   path: 'settings.sections.clash.form.fields.tunnels.title',
   dialog: 'tunnels-viewer',
   fallback: 'tunnels-expand',
 } satisfies GroupDefaults
 
 const basic = {
-  section: 'settings.components.verge.basic.title',
-  path: 'settings.components.verge.basic.title',
+  section: 'settings.page.categories.app',
+  path: 'settings.page.categories.app',
 } satisfies GroupDefaults
 
 const theme = {
-  section: 'settings.components.verge.basic.title',
+  section: 'settings.page.categories.app',
   path: 'settings.components.verge.theme.title',
   dialog: 'theme-viewer',
 } satisfies GroupDefaults
 
 const layout = {
-  section: 'settings.components.verge.basic.title',
+  section: 'settings.page.categories.app',
   path: 'settings.components.verge.layout.title',
-  dialog: 'layout-viewer',
-  aliases: 'browse layout 布局 托盘',
-} satisfies GroupDefaults
-
-const layoutFields = {
-  section: 'settings.components.verge.basic.title',
-  path: 'settings.components.verge.basic.fields.layoutSetting',
-  dialog: 'layout-viewer',
-  aliases: 'layout 布局 托盘',
-} satisfies GroupDefaults
-
-const misc = {
-  section: 'settings.components.verge.basic.title',
-  path: 'settings.modals.misc.title',
-  dialog: 'misc-viewer',
-  aliases: 'misc 杂项',
+  aliases: 'layout 布局',
 } satisfies GroupDefaults
 
 const hotkey = {
-  section: 'settings.components.verge.basic.title',
+  section: 'settings.page.categories.app',
   path: 'settings.modals.hotkey.title',
   dialog: 'hotkey-viewer',
 } satisfies GroupDefaults
 
 const advanced = {
-  section: 'settings.components.verge.advanced.title',
-  path: 'settings.components.verge.advanced.title',
+  section: 'settings.page.categories.files',
+  path: 'settings.page.categories.files',
 } satisfies GroupDefaults
 
 const backup = {
-  section: 'settings.components.verge.advanced.title',
+  section: 'settings.page.categories.recovery',
   path: 'settings.modals.backup.title',
   dialog: 'backup-viewer',
   aliases: 'backup 备份',
 } satisfies GroupDefaults
 
 const backupHistory = {
-  section: 'settings.components.verge.advanced.title',
+  section: 'settings.page.categories.recovery',
   path: 'settings.modals.backup.title',
   dialog: 'backup-history',
   fallback: 'backup-history',
 } satisfies GroupDefaults
 
 const backupWebdav = {
-  section: 'settings.components.verge.advanced.title',
+  section: 'settings.page.categories.recovery',
   path: 'settings.modals.backup.webdav.title',
   dialog: 'backup-webdav',
   fallback: 'webdav-state',
 } satisfies GroupDefaults
 
+const recovery = {
+  section: 'settings.page.categories.recovery',
+  path: 'settings.page.categories.recovery',
+} satisfies GroupDefaults
+
 const liteMode = {
-  section: 'settings.components.verge.advanced.title',
+  section: 'settings.page.categories.app',
   path: 'settings.modals.liteMode.title',
   dialog: 'lite-mode-viewer',
 } satisfies GroupDefaults
 
+const core = {
+  section: 'settings.page.categories.core',
+  path: 'settings.page.categories.core',
+} satisfies GroupDefaults
+
+const appearance = {
+  section: 'settings.page.categories.app',
+  path: 'settings.page.categories.app',
+} satisfies GroupDefaults
+
+const about = {
+  section: 'settings.page.categories.app',
+  path: 'settings.page.categories.app',
+} satisfies GroupDefaults
+
+const tray = {
+  section: 'settings.page.categories.app',
+  path: 'settings.modals.tray.title',
+  aliases: 'tray 托盘',
+} satisfies GroupDefaults
+
+const latency = {
+  section: 'settings.page.categories.network',
+  path: 'settings.modals.latency.title',
+  dialog: 'latency-viewer',
+} satisfies GroupDefaults
+
+const appLogs = {
+  section: 'settings.page.categories.files',
+  path: 'settings.modals.appLogs.title',
+  dialog: 'app-logs-viewer',
+} satisfies GroupDefaults
+
+const main = {
+  section: 'settings.page.title',
+  path: 'settings.page.title',
+} satisfies GroupDefaults
+
 const settingsCatalog: readonly SettingEntry[] = [
+  ...group(main, {
+    'settings.coverage.title':
+      'tun vpn ip forwarding router gateway share system proxy 转发 网关 路由 虚拟网卡 系统代理',
+    'settings.main.openAtLogin': 'auto launch startup login 开机自启',
+    'settings.main.showWindow': 'silent start 静默启动',
+    'settings.components.verge.basic.fields.language': 'language ',
+    'settings.main.colors': {
+      target: 'settings.components.verge.basic.fields.themeMode',
+      aliases: 'theme mode dark light 主题 深色',
+    },
+  }),
   ...group(system, {
     'settings.sections.system.toggles.tunMode': 'TUN 虚拟网卡 vpn',
-    'settings.sections.proxyControl.actions.uninstallService': {
-      id: 'service-uninstall',
-      fallback: 'settings.sections.system.toggles.tunMode',
-      aliases: 'service uninstall',
-    },
   }),
   ...group(tun, {
     'settings.modals.tun.fields.stack': 'stack TUN 虚拟网卡',
@@ -253,10 +295,6 @@ const settingsCatalog: readonly SettingEntry[] = [
     'settings.modals.sysproxy.fields.pacScriptContent': 'pac script content',
     'settings.modals.sysproxy.actions.editPac': 'edit pac',
   }),
-  ...group(system, {
-    'settings.sections.system.fields.autoLaunch': 'auto launch ',
-    'settings.sections.system.fields.silentStart': 'silent start ',
-  }),
   ...group(clash, {
     'settings.sections.clash.form.fields.allowLan': 'allow lan ',
   }),
@@ -265,10 +303,8 @@ const settingsCatalog: readonly SettingEntry[] = [
       id: 'network-interface-viewer',
     },
   }),
-  ...group(clash, {
-    'settings.sections.clash.form.fields.dnsOverwrite': 'dns overwrite ',
-  }),
   ...group(dns, {
+    'settings.sections.clash.form.fields.dnsOverwrite': 'dns overwrite ',
     'settings.modals.dns.fields.enable': 'enable',
     'settings.modals.dns.fields.listen': 'listen',
     'settings.modals.dns.fields.enhancedMode': 'enhancedMode',
@@ -301,8 +337,6 @@ const settingsCatalog: readonly SettingEntry[] = [
   }),
   ...group(clash, {
     'settings.sections.clash.form.fields.ipv6': 'ipv6 ',
-    'settings.sections.clash.form.fields.unifiedDelay': 'unified delay ',
-    'settings.sections.clash.form.fields.logLevel': 'log level ',
     'settings.sections.clash.form.fields.portConfig': 'port config ',
   }),
   ...group(clashPort, {
@@ -322,9 +356,6 @@ const settingsCatalog: readonly SettingEntry[] = [
       aliases: 'port random',
     },
   }),
-  ...group(clash, {
-    'settings.sections.clash.form.fields.external': 'external ',
-  }),
   ...group(controller, {
     'settings.sections.externalController.fields.enable': 'enable ',
     'settings.sections.externalController.fields.address': {
@@ -341,9 +372,6 @@ const settingsCatalog: readonly SettingEntry[] = [
       'allow private network ',
     'settings.sections.externalCors.fields.allowedOrigins': 'allowed origins ',
     'settings.sections.externalCors.actions.add': 'add ',
-  }),
-  ...group(clash, {
-    'settings.sections.clash.form.fields.webUI': 'web ui ',
   }),
   ...group(webUi, {
     'settings.modals.webUI.title': {
@@ -368,9 +396,6 @@ const settingsCatalog: readonly SettingEntry[] = [
       aliases: 'web ui open',
     },
   }),
-  ...group(clash, {
-    'settings.sections.clash.form.fields.clashCore': 'clash core ',
-  }),
   ...group(clashCore, {
     'shared.actions.upgrade': {
       id: 'core-upgrade',
@@ -391,7 +416,6 @@ const settingsCatalog: readonly SettingEntry[] = [
       aliases: 'open uwp tool ',
       platforms: ['windows'],
     },
-    'settings.sections.clash.form.fields.updateGeoData': 'update geo data ',
     'settings.sections.clash.form.fields.tunnels.title': 'title ',
   }),
   ...group(tunnels, {
@@ -407,16 +431,9 @@ const settingsCatalog: readonly SettingEntry[] = [
     'settings.sections.clash.form.fields.tunnels.actions.add': 'add ',
   }),
   ...group(basic, {
-    'settings.components.verge.basic.fields.language': 'language ',
-    'settings.components.verge.basic.fields.themeMode': 'theme mode ',
-    'settings.components.verge.basic.fields.trayClickEvent': {
-      aliases: 'tray click event ',
-      platforms: ['windows', 'macos'],
-    },
     'settings.components.verge.basic.fields.copyEnvType': 'copy env type ',
     'settings.components.verge.basic.fields.startPage': 'start page ',
     'settings.components.verge.basic.fields.startupScript': 'startup script ',
-    'settings.components.verge.basic.fields.themeSetting': 'theme setting ',
   }),
   ...group(theme, {
     'settings.components.verge.theme.actions.editCss':
@@ -434,13 +451,7 @@ const settingsCatalog: readonly SettingEntry[] = [
     'settings.components.verge.theme.fields.errorColor': 'theme viewer',
     'settings.components.verge.theme.fields.successColor': 'theme viewer',
   }),
-  ...group(basic, {
-    'settings.components.verge.basic.fields.layoutSetting': 'layout setting ',
-  }),
   ...group(layout, {
-    'settings.components.verge.basic.actions.browse': '',
-  }),
-  ...group(layoutFields, {
     'settings.components.verge.layout.fields.preferSystemTitlebar':
       'preferSystemTitlebar',
     'settings.components.verge.layout.fields.trafficGraph': 'trafficGraph',
@@ -452,49 +463,6 @@ const settingsCatalog: readonly SettingEntry[] = [
     'settings.components.verge.layout.fields.hoverNavigator': 'hoverNavigator',
     'settings.components.verge.layout.fields.hoverNavigatorDelay':
       'hoverNavigatorDelay',
-    'settings.components.verge.layout.fields.navIcon': 'navIcon',
-    'settings.components.verge.layout.fields.collapseNavBar': 'collapseNavBar',
-    'settings.components.verge.layout.fields.trayIcon': {
-      aliases: 'trayIcon',
-      platforms: ['macos'],
-    },
-    'settings.components.verge.layout.fields.enableTraySpeed': {
-      aliases: 'enableTraySpeed',
-      platforms: ['macos'],
-    },
-    'settings.components.verge.layout.fields.proxyGroupsDisplayMode':
-      'proxyGroupsDisplayMode',
-    'settings.components.verge.layout.fields.showOutboundModesInline':
-      'showOutboundModesInline',
-    'settings.components.verge.layout.fields.commonTrayIcon': 'commonTrayIcon',
-    'settings.components.verge.layout.fields.systemProxyTrayIcon':
-      'systemProxyTrayIcon',
-    'settings.components.verge.layout.fields.tunTrayIcon': 'tunTrayIcon',
-  }),
-  ...group(basic, {
-    'settings.components.verge.basic.fields.misc': 'misc ',
-  }),
-  ...group(misc, {
-    'settings.modals.misc.fields.appLogLevel': 'app log level',
-    'settings.modals.misc.fields.appLogMaxSize': 'app log max size',
-    'settings.modals.misc.fields.appLogMaxCount': 'app log max count',
-    'settings.modals.misc.fields.autoCloseConnections':
-      'auto close connections',
-    'settings.modals.misc.fields.autoSwitchSelectorGroup':
-      'auto switch select group',
-    'settings.modals.misc.fields.autoCheckUpdate': 'auto check update',
-    'settings.modals.misc.fields.enableBuiltinEnhanced':
-      'enable builtin enhanced',
-    'settings.modals.misc.fields.proxyLayoutColumns': 'proxy layout columns',
-    'settings.modals.misc.fields.autoLogClean': 'auto log clean',
-    'settings.modals.misc.fields.autoDelayDetection': 'auto delay detection',
-    'settings.modals.misc.fields.autoDelayDetectionInterval': {
-      aliases: 'auto delay detection interval',
-      prerequisite: 'settings.modals.misc.fields.autoDelayDetection',
-    },
-    'settings.modals.misc.fields.defaultLatencyTest': 'default latency test',
-    'settings.modals.misc.fields.defaultLatencyTimeout':
-      'default latency timeout',
   }),
   ...group(basic, {
     'settings.components.verge.basic.fields.hotkeySetting': 'hotkey setting ',
@@ -511,7 +479,7 @@ const settingsCatalog: readonly SettingEntry[] = [
     'settings.modals.hotkey.toggles.enableGlobal':
       'settings.modals.hotkey.toggles.enableGlobal',
   }),
-  ...group(advanced, {
+  ...group(recovery, {
     'settings.components.verge.advanced.fields.backupSetting':
       'backup setting ',
   }),
@@ -586,10 +554,7 @@ const settingsCatalog: readonly SettingEntry[] = [
     'settings.components.verge.advanced.fields.openConfDir': 'open conf dir ',
     'settings.components.verge.advanced.fields.openCoreDir': 'open core dir ',
     'settings.components.verge.advanced.fields.openLogsDir': 'open logs dir ',
-    'settings.components.verge.advanced.fields.checkUpdates': 'check updates ',
     'settings.components.verge.advanced.fields.openDevTools': 'open dev tools ',
-    'settings.components.verge.advanced.fields.liteModeSettings':
-      'lite mode settings ',
   }),
   ...group(liteMode, {
     'settings.modals.liteMode.actions.enterNow': 'enter now ',
@@ -600,10 +565,91 @@ const settingsCatalog: readonly SettingEntry[] = [
     },
   }),
   ...group(advanced, {
-    'settings.components.verge.advanced.fields.exit': 'exit ',
     'settings.components.verge.advanced.fields.exportDiagnostics':
       'export diagnostics ',
+  }),
+  ...group(basic, {
+    'settings.components.verge.advanced.fields.liteModeSettings':
+      'lite mode settings ',
+  }),
+  ...group(appearance, {
+    'settings.components.verge.basic.fields.themeSetting': 'theme setting ',
+    'settings.modals.misc.fields.proxyLayoutColumns': 'proxy layout columns',
+  }),
+  ...group(core, {
+    'settings.sections.clash.form.fields.clashCore': 'clash core ',
+    'home.components.systemInfo.fields.runningMode': 'running mode service',
+    'proxies.page.empty.actions.restartCore': 'restart core',
+    'settings.sections.proxyControl.actions.uninstallService': {
+      id: 'service-uninstall',
+      fallback: 'home.components.systemInfo.fields.runningMode',
+      aliases: 'service uninstall',
+    },
+    'settings.sections.externalCors.title': 'cors',
+    'settings.sections.clash.form.fields.unifiedDelay': 'unified delay ',
+    'settings.sections.clash.form.fields.logLevel': 'log level ',
+    'settings.sections.clash.form.fields.external': 'external ',
+    'settings.sections.clash.form.fields.webUI': 'web ui ',
+    'settings.sections.clash.form.fields.updateGeoData': 'update geo data ',
+    'settings.modals.misc.fields.enableBuiltinEnhanced':
+      'enable builtin enhanced',
+  }),
+  ...group(clash, {
+    'settings.modals.misc.fields.autoCloseConnections':
+      'auto close connections',
+    'settings.modals.misc.fields.autoSwitchSelectorGroup':
+      'auto switch select group',
+    'settings.modals.latency.title': 'latency delay test',
+  }),
+  ...group(about, {
+    'settings.components.verge.advanced.fields.checkUpdates': 'check updates ',
+    'settings.components.verge.advanced.fields.exit': 'exit ',
     'settings.components.verge.advanced.fields.vergeVersion': 'verge version ',
+    'settings.modals.misc.fields.autoCheckUpdate': 'auto check update',
+    'settings.page.actions.manual': 'help docs',
+    'settings.page.actions.telegram': '',
+    'settings.page.actions.github': '',
+  }),
+  ...group(tray, {
+    'settings.components.verge.basic.fields.trayClickEvent': {
+      aliases: 'tray click event ',
+      platforms: ['windows', 'macos'],
+    },
+    'settings.components.verge.layout.fields.trayIcon': {
+      aliases: 'trayIcon',
+      platforms: ['macos'],
+    },
+    'settings.components.verge.layout.fields.enableTraySpeed': {
+      aliases: 'enableTraySpeed',
+      platforms: ['macos'],
+    },
+    'settings.components.verge.layout.fields.proxyGroupsDisplayMode':
+      'proxyGroupsDisplayMode',
+    'settings.components.verge.layout.fields.showOutboundModesInline':
+      'showOutboundModesInline',
+    'settings.components.verge.layout.fields.commonTrayIcon': 'commonTrayIcon',
+    'settings.components.verge.layout.fields.systemProxyTrayIcon':
+      'systemProxyTrayIcon',
+    'settings.components.verge.layout.fields.tunTrayIcon': 'tunTrayIcon',
+  }),
+  ...group(latency, {
+    'settings.modals.misc.fields.defaultLatencyTest': 'default latency test',
+    'settings.modals.misc.fields.defaultLatencyTimeout':
+      'default latency timeout',
+    'settings.modals.misc.fields.autoDelayDetection': 'auto delay detection',
+    'settings.modals.misc.fields.autoDelayDetectionInterval': {
+      aliases: 'auto delay detection interval',
+      prerequisite: 'settings.modals.misc.fields.autoDelayDetection',
+    },
+  }),
+  ...group(appLogs, {
+    'settings.modals.misc.fields.appLogLevel': 'app log level',
+    'settings.modals.misc.fields.appLogMaxSize': 'app log max size',
+    'settings.modals.misc.fields.appLogMaxCount': 'app log max count',
+    'settings.modals.misc.fields.autoLogClean': 'auto log clean',
+  }),
+  ...group(advanced, {
+    'settings.modals.appLogs.title': 'app logs',
   }),
 ]
 

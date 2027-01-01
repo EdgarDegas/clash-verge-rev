@@ -32,6 +32,7 @@ notifications:
 service:
   adminInstallPrompt: A instalação do serviço do Clash Verge requer privilégios de administrador.
   adminUninstallPrompt: A desinstalação do serviço do Clash Verge requer privilégios de administrador.
+  adminForwardingPrompt: Changing network sharing requires administrator privileges.
 core:
   alreadyRunning: 'Não é possível iniciar o núcleo: já há um processo do núcleo em execução. Feche o aplicativo correspondente ou encerre o processo remanescente e tente novamente. Se o problema persistir, reinicie o computador.'
 launchGuard:

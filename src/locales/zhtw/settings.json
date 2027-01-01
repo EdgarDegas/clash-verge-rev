@@ -5,15 +5,30 @@
       "telegram": "Telegram 頻道",
       "github": "GitHub 專案位址"
     },
-    "actionsGroupLabel": "設定相關連結",
-    "title": "設定"
+    "title": "設定",
+    "categories": {
+      "network": "網路",
+      "app": "應用程式",
+      "core": "核心",
+      "recovery": "還原",
+      "files": "檔案與日誌"
+    },
+    "captions": {
+      "network": "連接埠、DNS、測速",
+      "app": "快速鍵、視窗、選單列、更新",
+      "core": "版本、服務、控制",
+      "recovery": "可還原的已儲存設定",
+      "tests": "位址、速度、服務",
+      "files": "設定檔、資料夾、診斷"
+    },
+    "expert": "專家設定"
   },
   "sections": {
     "system": {
-      "title": "系統設定",
       "toggles": {
         "tunMode": "虛擬網路介面卡模式",
-        "systemProxy": "系統代理"
+        "systemProxy": "系統代理",
+        "share": "與其他裝置共用網路"
       },
       "tooltips": {
         "silentStart": "程序啟動時以後台模式執行，不顯示程序面板"
@@ -27,6 +42,14 @@
           "autoDisabled": "由於服務不可使用，虛擬網路介面卡模式已自動停用",
           "autoDisableFailed": "自動停用虛擬網路介面卡模式失敗"
         }
+      },
+      "share": {
+        "tooltip": "將這台 Mac 設為路由器的裝置可以透過它上網。macOS 會要求輸入密碼。",
+        "untilRestart": "這台 Mac 重新啟動後會關閉",
+        "keep": "保持開啟",
+        "offTitle": "停止共用網路？",
+        "offText": "所有將這台 Mac 設為路由器的裝置都會斷網，直到你重新開啟。",
+        "offConfirm": "停止共用"
       }
     },
     "proxyControl": {
@@ -86,9 +109,6 @@
       },
       "messages": {
         "alwaysIncluded": "始終包含來源：{{urls}}"
-      },
-      "tooltips": {
-        "open": "外部跨來源資源共享設定"
       }
     },
     "appearance": {
@@ -97,7 +117,6 @@
       "system": "系統"
     },
     "clash": {
-      "title": "Clash 設定",
       "form": {
         "fields": {
           "allowLan": "區域網路連線",
@@ -105,14 +124,14 @@
           "ipv6": "IPv6",
           "unifiedDelay": "統一延遲",
           "logLevel": "日誌等級",
-          "portConfig": "連接埠設定",
+          "portConfig": "連接埠",
           "external": "外部控制",
           "webUI": "網頁介面",
           "clashCore": "Clash 內核",
           "openUwpTool": "UWP 工具",
           "updateGeoData": "更新 GeoData",
           "tunnels": {
-            "title": "流量隧道管理",
+            "title": "流量通道",
             "localAddr": "本地監聽位址",
             "localPort": "本地監聽連接埠",
             "targetAddr": "目標地址",
@@ -137,7 +156,6 @@
           }
         },
         "tooltips": {
-          "networkInterface": "網路介面",
           "unifiedDelay": "開啟統一延遲時，會進行兩次延遲測試，以消除連線握手等帶來的不同類型節點的延遲差異",
           "logLevel": "僅對日誌目錄 Service 資料夾下的內核日誌檔案生效",
           "openUwpTool": "Windows 8 開始限制 UWP 應用程式（如Microsoft Store）直接存取本機主機的網路服務，使用此工具可繞過該限制"
@@ -157,7 +175,6 @@
   "components": {
     "verge": {
       "basic": {
-        "title": "Verge 基礎設定",
         "actions": {
           "browse": "瀏覽"
         },
@@ -170,17 +187,14 @@
           "language": "語言設定",
           "themeMode": "主題模式",
           "trayClickEvent": "系統匣點擊事件",
-          "copyEnvType": "複製環境變數類型",
+          "copyEnvType": "終端機代理指令",
           "startPage": "啟動頁面",
           "startupScript": "啟動指令碼",
-          "themeSetting": "主題設定",
-          "layoutSetting": "介面設定",
-          "misc": "雜項設定",
-          "hotkeySetting": "快速鍵設定"
+          "themeSetting": "自訂顏色和字型",
+          "hotkeySetting": "快速鍵"
         }
       },
       "advanced": {
-        "title": "Verge 進階設定",
         "tooltips": {
           "backupInfo": "支援本機或 WebDAV 方式備份配置檔案",
           "openConfDir": "如果軟體執行異常，!備份!並刪除此資料夾下的所有檔案，重新啟動軟體",
@@ -195,15 +209,15 @@
         },
         "fields": {
           "backupSetting": "備份設定",
-          "runtimeConfig": "執行期設定",
-          "openConfDir": "配置目錄",
-          "openCoreDir": "內核目錄",
-          "openLogsDir": "日誌目錄",
+          "runtimeConfig": "目前設定檔",
+          "openConfDir": "設定檔資料夾",
+          "openCoreDir": "核心資料夾",
+          "openLogsDir": "日誌資料夾",
           "checkUpdates": "檢查更新",
           "openDevTools": "開發人員工具",
-          "liteModeSettings": "輕量模式設定",
+          "liteModeSettings": "輕量模式",
           "exit": "離開",
-          "exportDiagnostics": "匯出診斷資訊",
+          "exportDiagnostics": "診斷資訊",
           "vergeVersion": "Verge 版本"
         }
       },
@@ -246,7 +260,6 @@
           "commonTrayIcon": "一般系統匣圖示",
           "systemProxyTrayIcon": "系統代理系統匣圖示",
           "tunTrayIcon": "虛擬網路介面卡模式系統匣圖示",
-          "enableTrayIcon": "啟用系統匣圖示",
           "enableTraySpeed": "啟用系統匣速率",
           "pauseRenderTrafficStatsOnBlur": "失去焦點時暫停渲染流量統計"
         },
@@ -405,7 +418,6 @@
       }
     },
     "misc": {
-      "title": "雜項設定",
       "fields": {
         "appLogLevel": "應用程式日誌等級",
         "appLogMaxSize": "應用程式日誌最大大小",
@@ -413,7 +425,7 @@
         "autoCloseConnections": "自動關閉連線",
         "autoSwitchSelectorGroup": "選擇節點時聯動代理組",
         "autoCheckUpdate": "自動檢查更新",
-        "enableBuiltinEnhanced": "內建增強功能",
+        "enableBuiltinEnhanced": "自動修復來源",
         "proxyLayoutColumns": "代理頁面欄數",
         "autoLogClean": "自動清理日誌",
         "autoDelayDetection": "自動延遲偵測",
@@ -422,9 +434,9 @@
         "defaultLatencyTimeout": "測試逾時"
       },
       "tooltips": {
-        "autoCloseConnections": "當代理組選中節點或代理模式變動時，關閉已建立的連線",
-        "autoSwitchSelectorGroup": "規則模式下，在規則流量未經過的代理組中選擇節點時，將首個包含該組的 select 代理組切換到該組",
-        "enableBuiltinEnhanced": "配置檔案的相容性處理",
+        "autoCloseConnections": "關閉已開啟的連線，讓它們從新出口重新建立",
+        "autoSwitchSelectorGroup": "如果流量要經過上層代理組，該組也會一併切換",
+        "enableBuiltinEnhanced": "修復來源中的已知問題",
         "autoDelayDetection": "在背景定時偵測目前節點延遲",
         "defaultLatencyTest": "僅用於 HTTP 客戶端請求測試，不會對配置檔案產生影響"
       },
@@ -652,6 +664,15 @@
         "ipAddress": "IP 位址",
         "macAddress": "MAC 位址"
       }
+    },
+    "latency": {
+      "title": "延遲測試"
+    },
+    "appLogs": {
+      "title": "應用程式日誌"
+    },
+    "tray": {
+      "title": "系統匣"
     }
   },
   "feedback": {
@@ -722,5 +743,64 @@
     "back": "返回結果",
     "results": "搜尋結果",
     "empty": "找不到設定"
+  },
+  "coverage": {
+    "title": "誰走這台 Mac？",
+    "home": "全家",
+    "homeText": "這台 Mac，以及將它設為路由器的所有裝置",
+    "mac": "只有這台 Mac",
+    "macText": "這台 Mac 的全部流量，不包括其他裝置",
+    "none": "都不走",
+    "noneText": "你手動指向連接埠 {{port}} 的除外",
+    "untilRestart": "這台 Mac 重新啟動後，其他裝置會斷網。",
+    "keep": "保持開啟",
+    "offTitle": "中斷其他裝置？",
+    "offText": "將這台 Mac 設為路由器的裝置不再走代理，也可能斷網，直到你重新選擇「全家」。",
+    "offConfirm": "中斷",
+    "macAppsText": "只包括遵循系統代理的應用程式。再選一次可接管全部流量"
+  },
+  "main": {
+    "startingUp": "啟動",
+    "openAtLogin": "開機時開啟",
+    "showWindow": "開啟時顯示視窗",
+    "look": "外觀",
+    "colors": "顏色",
+    "goBack": "還原已儲存的設定",
+    "lastSaved": "上次儲存：{{time}}",
+    "neverSaved": "尚未儲存過",
+    "testsText": "你的位址、速度，以及哪些服務能開啟",
+    "expertText": "DNS、連接埠、核心、快速鍵、檔案"
+  },
+  "expert": {
+    "groups": {
+      "ways": "進入代理的方式",
+      "addresses": "網域與位址",
+      "places": "出口"
+    },
+    "actions": {
+      "open": "開啟",
+      "copy": "複製",
+      "export": "匯出",
+      "quit": "結束",
+      "update": "更新",
+      "install": "安裝",
+      "uninstall": "解除安裝",
+      "remove": "移除"
+    },
+    "rightAway": "立即生效",
+    "tun": "透過虛擬網路卡接管全部流量",
+    "systemProxy": "讓應用程式使用代理。TUN 開啟時不需要",
+    "ports": "應用程式和裝置連接代理的連接埠",
+    "allowLan": "其他裝置可以將上面的連接埠設為代理",
+    "dns": "取代目前來源內建的 DNS 設定",
+    "dnsOverride": "只對目前來源有效，立即生效",
+    "interfaces": "這台 Mac 的網路卡和位址",
+    "tunnels": "將本機連接埠轉到固定位址",
+    "latency": "測試位址和測試頻率",
+    "logLevel": "核心寫入日誌的詳細程度",
+    "unifiedDelay": "測兩次，讓不同類型的出口可以公平比較",
+    "configFolder": "應用程式異常時：先備份此資料夾，清空後重新啟動",
+    "copyEnv": "用於單一終端機視窗，請選擇 shell",
+    "noScript": "無"
   }
 }

@@ -1,5 +1,13 @@
-import { LanguageRounded } from '@mui/icons-material'
-import { alpha, Box, Divider, Menu, MenuItem, styled } from '@mui/material'
+import { LanguageRounded, MoreVertRounded } from '@mui/icons-material'
+import {
+  alpha,
+  Box,
+  Divider,
+  IconButton,
+  Menu,
+  MenuItem,
+  styled,
+} from '@mui/material'
 import { useLockFn } from 'ahooks'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -82,6 +90,19 @@ export const TestItem = ({ itemData, onEdit, onDelete: removeTest }: Props) => {
           event.preventDefault()
         }}
       >
+        <IconButton
+          size="small"
+          title={t('shared.actions.more')}
+          aria-label={t('shared.actions.more')}
+          sx={{ position: 'absolute', top: 4, right: 4, zIndex: 1 }}
+          onClick={(event) => {
+            const { bottom, left } = event.currentTarget.getBoundingClientRect()
+            setPosition({ top: bottom, left })
+            setAnchorEl(event.currentTarget)
+          }}
+        >
+          <MoreVertRounded fontSize="inherit" />
+        </IconButton>
         <Box data-sortable-handle sx={{ position: 'relative', cursor: 'move' }}>
           {icon && icon.trim() !== '' ? (
             <Box sx={{ display: 'flex', justifyContent: 'center' }}>

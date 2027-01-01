@@ -20,7 +20,6 @@
       "title": "批次操作"
     },
     "importForm": {
-      "placeholder": "訂閱檔網址",
       "actions": {
         "paste": "貼上"
       }
@@ -58,7 +57,10 @@
         "forceRefreshStaleData": "訂閱資料異常，點擊強制重新整理"
       }
     },
-    "title": "訂閱"
+    "title": "訂閱",
+    "sections": {
+      "allProfiles": "套用至所有訂閱"
+    }
   },
   "components": {
     "card": {
@@ -88,10 +90,6 @@
       "global": {
         "merge": "Global Extend Config",
         "script": "Global Extend Script"
-      },
-      "chips": {
-        "merge": "Merge",
-        "script": "Script"
       }
     },
     "profileItem": {

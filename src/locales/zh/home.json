@@ -1,13 +1,9 @@
 {
   "page": {
     "tooltips": {
-      "lightweightMode": "轻量模式",
-      "manual": "使用手册",
       "settings": "首页设置"
     },
     "cards": {
-      "trafficStats": "流量统计",
-      "networkSettings": "网络设置",
       "proxyMode": "代理模式"
     },
     "settings": {
@@ -17,33 +13,15 @@
         "network": "网络设置卡",
         "proxyMode": "代理模式卡",
         "traffic": "流量统计卡",
-        "tests": "网站测试卡",
-        "ip": "IP 信息卡",
-        "clashInfo": "Clash 信息卡",
-        "systemInfo": "系统信息卡"
+        "ip": "IP 信息卡"
       },
       "title": "首页设置"
     },
     "title": "首页"
   },
   "components": {
-    "proxyTun": {
-      "status": {
-        "systemProxyEnabled": "系统代理已启用，您的应用将通过代理访问网络",
-        "systemProxyDisabled": "系统代理已关闭，建议大多数用户打开此选项",
-        "tunModeServiceRequired": "TUN 模式需要服务模式，请先安装服务",
-        "tunModeEnabled": "TUN 模式已启用，应用将通过虚拟网卡访问网络",
-        "tunModeDisabled": "TUN 模式已关闭，适用于特殊应用"
-      },
-      "tooltips": {
-        "systemProxy": "修改操作系统的代理设置，如果开启失败，可手动修改操作系统的代理设置",
-        "tunMode": "TUN 模式可以接管所有应用流量，适用于特殊不遵循系统代理设置的应用"
-      }
-    },
     "clashInfo": {
-      "title": "Clash 信息",
       "fields": {
-        "coreVersion": "内核版本",
         "systemProxyAddress": "系统代理地址",
         "mixedPort": "混合代理端口",
         "uptime": "运行时间",
@@ -54,13 +32,8 @@
       "title": "系统信息",
       "fields": {
         "osInfo": "操作系统信息",
-        "autoLaunch": "开机自启",
         "runningMode": "运行模式",
-        "lastCheckUpdate": "最后检查更新",
-        "vergeVersion": "Verge 版本"
-      },
-      "actions": {
-        "settings": "设置"
+        "lastCheckUpdate": "最后检查更新"
       },
       "badges": {
         "notRunning": "内核未运行",
@@ -94,8 +67,6 @@
         "refreshDelay": "延迟测试"
       },
       "labels": {
-        "globalMode": "全局模式",
-        "directMode": "直连模式",
         "group": "代理组",
         "proxy": "节点",
         "ruleTarget": "规则入口",
@@ -154,6 +125,122 @@
         "global": "所有流量均通过代理服务器，适用于需要全局科学上网的场景",
         "direct": "所有流量不经过代理节点，但经过 Clash 内核转发连接目标服务器，适用于需要通过内核进行分流的特定场景"
       }
+    }
+  },
+  "now": {
+    "status": {
+      "checking": "正在检查网络",
+      "online": "家里网络正常",
+      "offline": "家里断网了",
+      "noInternet": "互联网没有响应",
+      "coreStopped": "代理内核没有运行，任何流量都无法通过这台 Mac。",
+      "usageOne": "{{number}} 台设备正在使用 {{speed}}",
+      "usage": "{{number}} 台设备正在使用 {{speed}}"
+    },
+    "modes": {
+      "rule": "智能",
+      "global": "同一出口",
+      "direct": "全部直连"
+    },
+    "map": {
+      "devices": "设备",
+      "routes": "线路",
+      "leavesFrom": "出口",
+      "others": "其他",
+      "empty": "现在没有设备在使用网络。"
+    },
+    "names": {
+      "thisMac": "这台 Mac",
+      "direct": "直连",
+      "blocked": "已拦截",
+      "everything": "所有流量",
+      "ownLine": "自家宽带"
+    },
+    "places": {
+      "title": "{{route}}的出口",
+      "nowUses": "当前为 {{place}}",
+      "noProxy": "不走代理",
+      "noAnswer": "无响应",
+      "test": "测速",
+      "filter": "筛选出口",
+      "changed": "{{route}}的出口已改为 {{place}}",
+      "undo": "撤销"
+    },
+    "checks": {
+      "core": "内核",
+      "running": "{{version}} 运行中",
+      "stopped": "已停止",
+      "internet": "互联网",
+      "answers": "{{ms}} ms 响应",
+      "noAnswer": "无响应",
+      "waits": "等待内核",
+      "checking": "检查中",
+      "coverage": "全屋覆盖",
+      "everyDevice": "覆盖所有设备",
+      "onlyProxied": "已关闭，仅覆盖设置了代理的设备",
+      "source": "来源",
+      "noSource": "没有启用的来源",
+      "dataUsedUp": "流量已用完",
+      "expired": "已到期",
+      "ends": "{{date}} 到期",
+      "left": "剩余 {{amount}}",
+      "notShared": "未共享，其他设备无法通过",
+      "share": "开启"
+    },
+    "problem": {
+      "title": "内核没有启动",
+      "stackTitle": "内核无法使用 TUN 协议栈 {{stack}}",
+      "useStack": "改用 {{stack}} 并重启",
+      "goBack": "恢复已保存的设置"
+    },
+    "devices": {
+      "all": "所有设备",
+      "countOne": "{{number}} 台设备",
+      "count": "{{number}} 台设备",
+      "allConnections": "全部连接",
+      "rename": "重命名",
+      "name": "名称",
+      "sendElsewhere": "更换线路",
+      "quiet": "这台设备没有连接。"
+    },
+    "routes": {
+      "intro": "网站走第一条包含它的线路。",
+      "lookup": "查询",
+      "lookupLabel": "网站走哪条线路？",
+      "lookupPlaceholder": "网站走哪条线路？例如 youtube.com",
+      "lookupFailed": "内核没有返回 {{site}} 的线路。",
+      "allPlaces": "全部出口",
+      "allRules": "全部规则",
+      "changePlace": "更换出口",
+      "catchAll": "其他线路未包含的所有网站",
+      "moreRules": "再显示 {{number}} 条"
+    },
+    "sources": {
+      "intro": "提供出口和线路的订阅。",
+      "add": "添加来源",
+      "left": "剩余 {{left}} / 共 {{total}}",
+      "ends": "{{date}} 到期"
+    },
+    "recovery": {
+      "intro": "网络正常时保存设置。如果改动导致断网，可以在这里恢复。",
+      "saveNow": "保存当前设置",
+      "goBack": "恢复到此",
+      "empty": "还没有保存的设置。",
+      "confirmTitle": "恢复已保存的设置？",
+      "confirmText": "{{time}} 的设置会替换当前设置。应用会重启，网络会中断几秒。"
+    },
+    "find": {
+      "button": "查找",
+      "placeholder": "设备、线路、网站或设置",
+      "device": "设备",
+      "route": "线路，出口 {{place}}",
+      "site": "{{route}}中的网站",
+      "page": "页面",
+      "empty": "没有匹配项。"
+    },
+    "speed": {
+      "same": "测速完成，自动选择没有变化。",
+      "failed": "所有出口都没有响应测速。"
     }
   }
 }

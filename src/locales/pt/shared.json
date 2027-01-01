@@ -24,7 +24,9 @@
     "clear": "Limpar",
     "previous": "Anterior",
     "next": "Próximo",
-    "check": "Verificar"
+    "check": "Verificar",
+    "more": "Mais",
+    "back": "Back"
   },
   "labels": {
     "updateAt": "Atualizado em",
@@ -95,7 +97,6 @@
       "importSuccess": "Perfil importado com sucesso",
       "importSubscriptionSuccess": "Assinatura importada com sucesso",
       "importWithClashProxy": "Perfil importado com o proxy do Clash",
-      "updateAvailable": "Atualização disponível",
       "saved": "Salvo com sucesso",
       "common": {
         "copySuccess": "Copiado com sucesso",

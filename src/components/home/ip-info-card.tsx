@@ -40,7 +40,7 @@ const InfoItem = memo(({ label, value }: { label: string; value?: string }) => (
   <Box sx={{ mb: 0.7, display: 'flex', alignItems: 'flex-start' }}>
     <Typography
       variant="body2"
-      color="text.secondary"
+      color="textSecondary"
       sx={{ minwidth: 60, mr: 0.5, flexShrink: 0, textAlign: 'right' }}
     >
       {label}:
@@ -308,7 +308,7 @@ export const IpInfoCard = () => {
               <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
                 <Typography
                   variant="body2"
-                  color="text.secondary"
+                  color="textSecondary"
                   sx={{ flexShrink: 0 }}
                 >
                   {t('home.components.ipInfo.labels.ip')}:

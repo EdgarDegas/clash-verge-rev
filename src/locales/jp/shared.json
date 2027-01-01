@@ -24,7 +24,9 @@
     "clear": "クリア",
     "previous": "Previous",
     "next": "Next",
-    "check": "検査"
+    "check": "検査",
+    "more": "その他",
+    "back": "Back"
   },
   "labels": {
     "updateAt": "更新日時",
@@ -95,7 +97,6 @@
       "importSuccess": "プロファイルのインポートに成功しました。",
       "importSubscriptionSuccess": "サブスクリプションのインポートに成功しました。",
       "importWithClashProxy": "Clashプロキシを使用してプロファイルのインポートに成功しました。",
-      "updateAvailable": "Update Available",
       "saved": "Saved successfully",
       "common": {
         "copySuccess": "コピー成功",

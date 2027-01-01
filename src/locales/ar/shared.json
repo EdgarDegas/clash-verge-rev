@@ -24,7 +24,9 @@
     "clear": "مسح",
     "previous": "Previous",
     "next": "Next",
-    "check": "فحص"
+    "check": "فحص",
+    "more": "المزيد",
+    "back": "Back"
   },
   "labels": {
     "updateAt": "التحديث عند",
@@ -95,7 +97,6 @@
       "importSuccess": "تم استيراد الملف الشخصي بنجاح",
       "importSubscriptionSuccess": "تم استيراد الاشتراك بنجاح",
       "importWithClashProxy": "Profile Imported with Clash proxy",
-      "updateAvailable": "Update Available",
       "saved": "Saved successfully",
       "common": {
         "copySuccess": "تم النسخ بنجاح",

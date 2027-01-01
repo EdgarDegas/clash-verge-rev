@@ -20,7 +20,6 @@
       "title": "Пакетные операции"
     },
     "importForm": {
-      "placeholder": "URL профиля",
       "actions": {
         "paste": "Вставить"
       }
@@ -58,7 +57,10 @@
         "forceRefreshStaleData": "Данные профиля недоступны; нажмите для принудительного обновления"
       }
     },
-    "title": "Профили"
+    "title": "Профили",
+    "sections": {
+      "allProfiles": "Применяется ко всем профилям"
+    }
   },
   "components": {
     "card": {
@@ -88,10 +90,6 @@
       "global": {
         "merge": "Глобальная Merge-конфигурация",
         "script": "Глобальный Script"
-      },
-      "chips": {
-        "merge": "Merge",
-        "script": "Script"
       }
     },
     "profileItem": {

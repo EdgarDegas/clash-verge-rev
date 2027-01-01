@@ -1,6 +1,6 @@
 {
   "page": {
-    "title": "连接"
+    "closeAllConfirm": "将关闭 {{count}} 个活动连接。大多数应用会自动重新连接。"
   },
   "components": {
     "fields": {

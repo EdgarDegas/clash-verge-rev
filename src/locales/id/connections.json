@@ -1,6 +1,6 @@
 {
   "page": {
-    "title": "Koneksi"
+    "closeAllConfirm": "{{count}} koneksi aktif akan ditutup. Sebagian besar aplikasi akan tersambung kembali sendiri."
   },
   "components": {
     "fields": {

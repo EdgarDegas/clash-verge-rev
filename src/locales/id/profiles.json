@@ -20,7 +20,6 @@
       "title": "Batch Operations"
     },
     "importForm": {
-      "placeholder": "URL Profil",
       "actions": {
         "paste": "Tempel"
       }
@@ -58,7 +57,10 @@
         "forceRefreshStaleData": "Data profil tidak tersedia; klik untuk menyegarkan paksa"
       }
     },
-    "title": "Profil"
+    "title": "Profil",
+    "sections": {
+      "allProfiles": "Berlaku untuk semua profil"
+    }
   },
   "components": {
     "card": {
@@ -88,10 +90,6 @@
       "global": {
         "merge": "Global Extend Config",
         "script": "Global Extend Script"
-      },
-      "chips": {
-        "merge": "Merge",
-        "script": "Script"
       }
     },
     "profileItem": {

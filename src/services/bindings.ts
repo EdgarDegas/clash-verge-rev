@@ -133,6 +133,11 @@ export const commands = {
     __TAURI_INVOKE<NetworkInterfaceView_Serialize[]>(
       'get_network_interfaces_info',
     ),
+  getIpForwarding: () =>
+    __TAURI_INVOKE<IpForwarding | null>('get_ip_forwarding'),
+  /**  Returns the state afterwards, which is unchanged when the password prompt was closed. */
+  setIpForwarding: (enable: boolean) =>
+    __TAURI_INVOKE<IpForwarding | null>('set_ip_forwarding', { enable }),
   getProfiles: () => __TAURI_INVOKE<IProfiles_Serialize>('get_profiles'),
   enhanceProfiles: () => __TAURI_INVOKE<ValidationOutcome>('enhance_profiles'),
   patchProfilesConfig: (profiles: ProfileSelection_Deserialize) =>
@@ -573,6 +578,13 @@ export type InterfaceAddress =
 
 export type IpAddress = {
   ip: string
+}
+
+export type IpForwarding = {
+  /**  Forwarding is on right now. */
+  enabled: boolean
+  /**  Forwarding comes back after a restart. */
+  at_startup: boolean
 }
 
 export type JsonValue =

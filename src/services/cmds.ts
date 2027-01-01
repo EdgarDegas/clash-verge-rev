@@ -387,6 +387,14 @@ export async function getNetworkInterfacesInfo() {
   return commands.getNetworkInterfacesInfo()
 }
 
+export async function getIpForwarding() {
+  return commands.getIpForwarding()
+}
+
+export async function setIpForwarding(enable: boolean) {
+  return commands.setIpForwarding(enable)
+}
+
 export async function createWebdavBackup() {
   return commands.createWebdavBackup()
 }

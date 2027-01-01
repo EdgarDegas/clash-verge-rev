@@ -8,8 +8,12 @@
         "connections": "Conexiones",
         "rules": "Normas",
         "logs": "Registros",
-        "unlock": "Descubrir",
-        "settings": "Ajustes"
+        "settings": "Ajustes",
+        "activity": "Actividad",
+        "now": "Now",
+        "devices": "Devices",
+        "routes": "Routes",
+        "sources": "Sources"
       },
       "menu": {
         "reorderMode": "Menu reorder mode",
@@ -18,7 +22,8 @@
         "lock": "Lock menu order",
         "collapseNavBar": "Collapse navigation bar",
         "expandNavBar": "Expand navigation bar"
-      }
+      },
+      "label": "Pages"
     },
     "serviceMigration": {
       "locationRefusedMessage": "El servicio no puede iniciar el núcleo porque su ruta de instalación o los permisos del directorio no superaron una comprobación de seguridad. Reinstale el servicio para restaurar sus archivos y permisos e inténtelo de nuevo. Windows puede solicitar autorización de administrador.",

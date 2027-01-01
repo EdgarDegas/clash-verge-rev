@@ -2,14 +2,18 @@
   "components": {
     "navigation": {
       "tabs": {
-        "home": "首 页",
-        "proxies": "代 理",
-        "profiles": "订 阅",
-        "connections": "连 接",
-        "rules": "规 则",
-        "logs": "日 志",
-        "unlock": "测 试",
-        "settings": "设 置"
+        "home": "首页",
+        "proxies": "代理",
+        "profiles": "订阅",
+        "connections": "连接",
+        "rules": "规则",
+        "logs": "日志",
+        "settings": "设置",
+        "activity": "活动",
+        "now": "现状",
+        "devices": "设备",
+        "routes": "线路",
+        "sources": "来源"
       },
       "menu": {
         "reorderMode": "菜单排序模式",
@@ -18,7 +22,8 @@
         "lock": "锁定菜单排序",
         "collapseNavBar": "收起导航栏",
         "expandNavBar": "展开导航栏"
-      }
+      },
+      "label": "页面"
     },
     "serviceMigration": {
       "locationRefusedMessage": "系统服务的安装路径或目录权限未通过安全检查，无法启动内核。请重新安装服务以恢复服务文件和权限，随后重试。Windows 可能会请求管理员授权。",

@@ -8,8 +8,12 @@
         "connections": "接続",
         "rules": "ルール",
         "logs": "ログ",
-        "unlock": "テスト",
-        "settings": "設定"
+        "settings": "設定",
+        "activity": "アクティビティ",
+        "now": "Now",
+        "devices": "Devices",
+        "routes": "Routes",
+        "sources": "Sources"
       },
       "menu": {
         "reorderMode": "Menu reorder mode",
@@ -18,7 +22,8 @@
         "lock": "Lock menu order",
         "collapseNavBar": "Collapse navigation bar",
         "expandNavBar": "Expand navigation bar"
-      }
+      },
+      "label": "Pages"
     },
     "serviceMigration": {
       "locationRefusedMessage": "サービスのインストール先またはフォルダーのアクセス許可がセキュリティチェックに合格しなかったため、コアを起動できません。サービスを再インストールしてファイルとアクセス許可を復元し、再試行してください。Windows が管理者の承認を求める場合があります。",

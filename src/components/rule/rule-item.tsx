@@ -37,7 +37,7 @@ const RuleItem = (props: Props) => {
   return (
     <Item sx={{ borderBottom: '1px solid var(--divider-color)' }}>
       <Typography
-        color="text.secondary"
+        color="textSecondary"
         variant="body2"
         sx={{ lineHeight: 2, minWidth: 30, mr: 2.25, textAlign: 'center' }}
       >
@@ -52,7 +52,7 @@ const RuleItem = (props: Props) => {
         <Typography
           component="span"
           variant="body2"
-          color="text.secondary"
+          color="textSecondary"
           sx={{ mr: 3, minWidth: 120, display: 'inline-block' }}
         >
           {typeof value.type === 'string' ? value.type : value.type.Unknown}

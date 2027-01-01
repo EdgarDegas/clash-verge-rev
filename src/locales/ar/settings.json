@@ -5,15 +5,30 @@
       "telegram": "قناة تيليجرام",
       "github": "مستودع Github"
     },
-    "actionsGroupLabel": "روابط الإعدادات",
-    "title": "الإعدادات"
+    "title": "الإعدادات",
+    "categories": {
+      "network": "الشبكة",
+      "app": "App",
+      "core": "النواة",
+      "recovery": "Recovery",
+      "files": "Files and logs"
+    },
+    "captions": {
+      "network": "Coverage, DNS, ports",
+      "app": "Language, look, start, updates",
+      "core": "Version, service, logs",
+      "recovery": "Saved settings to return to",
+      "tests": "Address, speed, services",
+      "files": "Config, folders, diagnostics"
+    },
+    "expert": "Expert settings"
   },
   "sections": {
     "system": {
-      "title": "إعدادات النظام",
       "toggles": {
         "tunMode": "وضع TUN",
-        "systemProxy": "وكيل النظام"
+        "systemProxy": "وكيل النظام",
+        "share": "Share with other devices"
       },
       "tooltips": {
         "silentStart": "بدء البرنامج في الخلفية دون عرض الواجهة"
@@ -27,6 +42,14 @@
           "autoDisabled": "TUN Mode automatically disabled due to service unavailable",
           "autoDisableFailed": "Failed to disable TUN Mode automatically"
         }
+      },
+      "share": {
+        "tooltip": "Devices that use this Mac as their router can go online through it. macOS asks for your password.",
+        "untilRestart": "Turns off when this Mac restarts",
+        "keep": "Keep on",
+        "offTitle": "Stop sharing the network?",
+        "offText": "Every device that uses this Mac as its router loses its internet until you turn this on again.",
+        "offConfirm": "Stop sharing"
       }
     },
     "proxyControl": {
@@ -86,9 +109,6 @@
       },
       "messages": {
         "alwaysIncluded": "Always included origins: {{urls}}"
-      },
-      "tooltips": {
-        "open": "External Cors Settings"
       }
     },
     "appearance": {
@@ -97,7 +117,6 @@
       "system": "System"
     },
     "clash": {
-      "title": "إعدادات Clash",
       "form": {
         "fields": {
           "allowLan": "السماح بالشبكة المحلية",
@@ -137,7 +156,6 @@
           }
         },
         "tooltips": {
-          "networkInterface": "واجهة الشبكة",
           "unifiedDelay": "عند تفعيل التأخير الموحد، سيتم إجراء اختبارين للتأخير لتقليل الفروقات الناتجة عن مفاوضات الاتصال",
           "logLevel": "This parameter is valid only for kernel log files in the log directory Service folder",
           "openUwpTool": "منذ نظام ويندوز 8، يتم تقييد تطبيقات UWP من الوصول المباشر إلى المضيف المحلي. هذه الأداة تتيح تجاوز هذا التقييد"
@@ -157,7 +175,6 @@
   "components": {
     "verge": {
       "basic": {
-        "title": "الإعدادات الأساسية  Verge",
         "actions": {
           "browse": "استعراض"
         },
@@ -174,13 +191,10 @@
           "startPage": "صفحة البدء",
           "startupScript": "سكريبت بدء التشغيل",
           "themeSetting": "إعدادات السمة",
-          "layoutSetting": "إعدادات التخطيط",
-          "misc": "متفرقات",
           "hotkeySetting": "إعدادات الاختصارات"
         }
       },
       "advanced": {
-        "title": "الإعدادات الأساسية  Verge",
         "tooltips": {
           "backupInfo": "Support local or WebDAV backup of configuration files",
           "openConfDir": "إذا عمل البرنامج بشكل غير طبيعي، قم بالنسخ الاحتياطي ثم حذف جميع الملفات في هذا المجلد ثم أعد تشغيل البرنامج",
@@ -246,7 +260,6 @@
           "commonTrayIcon": "أيقونة شريط مهام عامة",
           "systemProxyTrayIcon": "أيقونة شريط المهام لوكيل النظام",
           "tunTrayIcon": "أيقونة شريط المهام لـ TUN",
-          "enableTrayIcon": "Enable Tray Icon",
           "enableTraySpeed": "تفعيل سرعة التراي",
           "pauseRenderTrafficStatsOnBlur": "إيقاف عرض إحصاءات حركة المرور مؤقتًا عند فقدان التركيز"
         },
@@ -405,7 +418,6 @@
       }
     },
     "misc": {
-      "title": "متفرقات",
       "fields": {
         "appLogLevel": "مستوى سجلات التطبيق",
         "appLogMaxSize": "App Log Max Size",
@@ -652,6 +664,15 @@
         "ipAddress": "عنوان IP",
         "macAddress": "عنوان MAC"
       }
+    },
+    "latency": {
+      "title": "اختبار زمن الاستجابة"
+    },
+    "appLogs": {
+      "title": "سجلات التطبيق"
+    },
+    "tray": {
+      "title": "علبة النظام"
     }
   },
   "feedback": {
@@ -722,5 +743,64 @@
     "back": "العودة إلى النتائج",
     "results": "نتائج البحث",
     "empty": "لم يتم العثور على إعدادات"
+  },
+  "coverage": {
+    "title": "Who goes through this Mac?",
+    "home": "The whole home",
+    "homeText": "This Mac, and every device that uses it as its router",
+    "mac": "Only this Mac",
+    "macText": "Everything on this Mac, but no other device",
+    "none": "Nothing",
+    "noneText": "Except what you point at port {{port}} yourself",
+    "untilRestart": "The other devices lose their internet when this Mac restarts.",
+    "keep": "Keep it on",
+    "offTitle": "Cut off the other devices?",
+    "offText": "Devices that use this Mac as their router stop going through the proxy, and can lose their internet, until you choose “The whole home” again.",
+    "offConfirm": "Cut them off",
+    "macAppsText": "Only apps that follow the system proxy. Choose it again to cover everything"
+  },
+  "main": {
+    "startingUp": "Starting up",
+    "openAtLogin": "Open when this Mac starts",
+    "showWindow": "Show the window when it opens",
+    "look": "Look",
+    "colors": "Colors",
+    "goBack": "Go back to saved settings",
+    "lastSaved": "Last saved {{time}}",
+    "neverSaved": "Nothing saved yet",
+    "testsText": "Your address, speed, and which services open",
+    "expertText": "DNS, ports, core, shortcuts, files"
+  },
+  "expert": {
+    "groups": {
+      "ways": "Ways into the proxy",
+      "addresses": "Names and addresses",
+      "places": "Places"
+    },
+    "actions": {
+      "open": "Open",
+      "copy": "Copy",
+      "export": "Export",
+      "quit": "Quit",
+      "update": "Update",
+      "install": "Install",
+      "uninstall": "Uninstall",
+      "remove": "Remove"
+    },
+    "rightAway": "Takes effect right away",
+    "tun": "Catches all traffic, through a virtual network card",
+    "systemProxy": "Asks apps to use the proxy. Not needed while TUN is on",
+    "ports": "Where apps and devices reach the proxy",
+    "allowLan": "Other devices can use the port above as their proxy",
+    "dns": "Replaces the DNS settings of the source in use",
+    "dnsOverride": "Only for the source in use. Takes effect right away",
+    "interfaces": "This Mac's network cards and addresses",
+    "tunnels": "Send a local port to a fixed address",
+    "latency": "The test address, and how often to test",
+    "logLevel": "How much the core writes to its log",
+    "unifiedDelay": "Tests twice, so different kinds of places compare fairly",
+    "configFolder": "If the app misbehaves: back up this folder, empty it, then restart",
+    "copyEnv": "For one terminal window. Choose your shell",
+    "noScript": "None"
   }
 }

@@ -1,6 +1,6 @@
 {
   "page": {
-    "title": "連線"
+    "closeAllConfirm": "將關閉 {{count}} 個使用中的連線。大多數應用程式會自動重新連線。"
   },
   "components": {
     "fields": {

@@ -135,25 +135,6 @@ const legendsSx = {
   gap: 0.5,
 }
 
-const chartStyleHintSx = {
-  position: 'absolute',
-  bottom: 6,
-  right: 8,
-  fontSize: '10px',
-  color: 'text.disabled',
-  opacity: 0.7,
-}
-
-const diagnosticsSx = {
-  position: 'absolute',
-  bottom: 6,
-  left: 8,
-  fontSize: '9px',
-  color: 'text.disabled',
-  opacity: 0.6,
-  lineHeight: 1.2,
-}
-
 const tooltipTimeSx = { color: 'text.secondary', mb: 0.2 }
 const tooltipUpSx = { color: 'secondary.main', fontWeight: 500 }
 const tooltipDownSx = { color: 'primary.main', fontWeight: 500 }
@@ -278,7 +259,6 @@ export const EnhancedCanvasTrafficGraph = memo(
 
     const [timeRange, setTimeRange] = useState<TimeRange>(10)
     const [chartStyle, setChartStyle] = useState<'bezier' | 'line'>('bezier')
-    const [badgeStats, setBadgeStats] = useState({ points: 0, compressed: 0 })
 
     const initialFocusState =
       typeof document !== 'undefined' ? !document.hidden : true
@@ -1004,15 +984,6 @@ export const EnhancedCanvasTrafficGraph = memo(
         // visibility gate skips hidden-phase renders — the re-prime snapshot
         // on regaining visibility refreshes it.
         if (!isDocumentVisibleRef.current) return
-        setBadgeStats((prev) =>
-          prev.points === data.length &&
-          prev.compressed === message.samplerStats.compressedBufferSize
-            ? prev
-            : {
-                points: data.length,
-                compressed: message.samplerStats.compressedBufferSize,
-              },
-        )
       },
       [computeYScale, scheduleDrawGraph],
     )
@@ -1122,22 +1093,6 @@ export const EnhancedCanvasTrafficGraph = memo(
             <Box sx={legendSx.down}>
               {t('home.components.traffic.legends.download')}
             </Box>
-          </Box>
-
-          <Box sx={chartStyleHintSx}>
-            {t(
-              chartStyle === 'bezier'
-                ? 'home.components.traffic.chartStyles.smooth'
-                : 'home.components.traffic.chartStyles.linear',
-            )}
-          </Box>
-
-          <Box sx={diagnosticsSx}>
-            {t('home.components.traffic.diagnostics', {
-              points: badgeStats.points,
-              compressed: badgeStats.compressed,
-              fps: GRAPH_CONFIG.targetFPS,
-            })}
           </Box>
 
           {tooltipData.visible && (

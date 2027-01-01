@@ -20,7 +20,6 @@
       "title": "Toplu İşlemler"
     },
     "importForm": {
-      "placeholder": "Profil URL'si",
       "actions": {
         "paste": "Yapıştır"
       }
@@ -58,7 +57,10 @@
         "forceRefreshStaleData": "Profil verileri kullanılamıyor; zorla yenilemek için tıklayın"
       }
     },
-    "title": "Profiller"
+    "title": "Profiller",
+    "sections": {
+      "allProfiles": "Tüm profillere uygulanır"
+    }
   },
   "components": {
     "card": {
@@ -88,10 +90,6 @@
       "global": {
         "merge": "Küresel Yapılandırma Genişletme",
         "script": "Küresel Betik Genişletme"
-      },
-      "chips": {
-        "merge": "Birleştirme",
-        "script": "Betik"
       }
     },
     "profileItem": {

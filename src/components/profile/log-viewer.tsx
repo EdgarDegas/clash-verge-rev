@@ -39,7 +39,7 @@ export const LogViewer = (props: Props) => {
       >
         {logInfo.map(([level, log]) => (
           <Fragment key={`${level}-${log}`}>
-            <Typography color="text.secondary" component="div">
+            <Typography color="textSecondary" component="div">
               <Chip
                 label={level}
                 size="small"

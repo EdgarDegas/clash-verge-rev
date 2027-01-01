@@ -5,15 +5,30 @@
       "telegram": "Telegram Channel",
       "github": "Github Repo"
     },
-    "actionsGroupLabel": "Settings links",
-    "title": "Settings"
+    "title": "Settings",
+    "categories": {
+      "network": "Network",
+      "app": "App",
+      "core": "Core",
+      "recovery": "Recovery",
+      "files": "Files and logs"
+    },
+    "captions": {
+      "network": "Ports, DNS, speed tests",
+      "app": "Shortcuts, window, menu bar, updates",
+      "core": "Version, service, control",
+      "recovery": "Saved settings to return to",
+      "tests": "Address, speed, services",
+      "files": "Config, folders, diagnostics"
+    },
+    "expert": "Expert settings"
   },
   "sections": {
     "system": {
-      "title": "System Setting",
       "toggles": {
         "tunMode": "Tun Mode",
-        "systemProxy": "System Proxy"
+        "systemProxy": "System Proxy",
+        "share": "Share with other devices"
       },
       "tooltips": {
         "silentStart": "Start the program in background mode without displaying the panel"
@@ -27,6 +42,14 @@
           "autoDisabled": "TUN Mode automatically disabled due to service unavailable",
           "autoDisableFailed": "Failed to disable TUN Mode automatically"
         }
+      },
+      "share": {
+        "tooltip": "Devices that use this Mac as their router can go online through it. macOS asks for your password.",
+        "untilRestart": "Turns off when this Mac restarts",
+        "keep": "Keep on",
+        "offTitle": "Stop sharing the network?",
+        "offText": "Every device that uses this Mac as its router loses its internet until you turn this on again.",
+        "offConfirm": "Stop sharing"
       }
     },
     "proxyControl": {
@@ -86,9 +109,6 @@
       },
       "messages": {
         "alwaysIncluded": "Always included origins: {{urls}}"
-      },
-      "tooltips": {
-        "open": "External Cors Settings"
       }
     },
     "appearance": {
@@ -97,7 +117,6 @@
       "system": "System"
     },
     "clash": {
-      "title": "Clash Setting",
       "form": {
         "fields": {
           "allowLan": "Allow LAN",
@@ -105,14 +124,14 @@
           "ipv6": "IPv6",
           "unifiedDelay": "Unified Delay",
           "logLevel": "Log Level",
-          "portConfig": "Port Config",
-          "external": "External",
+          "portConfig": "Ports",
+          "external": "External control",
           "webUI": "Web UI",
           "clashCore": "Clash Core",
           "openUwpTool": "Open UWP tool",
           "updateGeoData": "Update GeoData",
           "tunnels": {
-            "title": "Tunnel Management",
+            "title": "Tunnels",
             "localAddr": "Local Listen Address",
             "localPort": "Local Listen Port",
             "targetAddr": "Target Address",
@@ -137,7 +156,6 @@
           }
         },
         "tooltips": {
-          "networkInterface": "Network Interface",
           "unifiedDelay": "When unified delay is turned on, two delay tests will be performed to eliminate the delay differences between different types of nodes caused by connection handshakes, etc",
           "logLevel": "This parameter is valid only for kernel log files in the log directory Service folder",
           "openUwpTool": "Since Windows 8, UWP apps (such as Microsoft Store) are restricted from directly accessing local host network services, and this tool can be used to bypass this restriction"
@@ -157,7 +175,6 @@
   "components": {
     "verge": {
       "basic": {
-        "title": "Verge Basic Setting",
         "actions": {
           "browse": "Browse"
         },
@@ -170,17 +187,14 @@
           "language": "Language",
           "themeMode": "Theme Mode",
           "trayClickEvent": "Tray Click Event",
-          "copyEnvType": "Copy Env Type",
+          "copyEnvType": "Terminal commands",
           "startPage": "Start Page",
           "startupScript": "Startup Script",
-          "themeSetting": "Theme Setting",
-          "layoutSetting": "Layout Setting",
-          "misc": "Miscellaneous",
-          "hotkeySetting": "Hotkey Setting"
+          "themeSetting": "Custom colors and font",
+          "hotkeySetting": "Shortcuts"
         }
       },
       "advanced": {
-        "title": "Verge Advanced Setting",
         "tooltips": {
           "backupInfo": "Support local or WebDAV backup of configuration files",
           "openConfDir": "If the software runs abnormally, BACKUP and delete all files in this folder then restart the software",
@@ -195,15 +209,15 @@
         },
         "fields": {
           "backupSetting": "Backup Setting",
-          "runtimeConfig": "Runtime Config",
-          "openConfDir": "Open Conf Dir",
-          "openCoreDir": "Open Core Dir",
-          "openLogsDir": "Open Logs Dir",
+          "runtimeConfig": "Config in use",
+          "openConfDir": "Config folder",
+          "openCoreDir": "Core folder",
+          "openLogsDir": "Logs folder",
           "checkUpdates": "Check for Updates",
           "openDevTools": "Dev Tools",
-          "liteModeSettings": "LightWeight Mode Settings",
+          "liteModeSettings": "Lightweight mode",
           "exit": "Exit",
-          "exportDiagnostics": "Export Diagnostic Info",
+          "exportDiagnostics": "Diagnostic report",
           "vergeVersion": "Verge Version"
         }
       },
@@ -246,7 +260,6 @@
           "commonTrayIcon": "Common Tray Icon",
           "systemProxyTrayIcon": "System Proxy Tray Icon",
           "tunTrayIcon": "Tun Tray Icon",
-          "enableTrayIcon": "Enable Tray Icon",
           "enableTraySpeed": "Enable Tray Speed",
           "pauseRenderTrafficStatsOnBlur": "Pause rendering traffic statistics when blurred"
         },
@@ -405,7 +418,6 @@
       }
     },
     "misc": {
-      "title": "Miscellaneous",
       "fields": {
         "appLogLevel": "App Log Level",
         "appLogMaxSize": "App Log Max Size",
@@ -413,7 +425,7 @@
         "autoCloseConnections": "Auto Close Connections",
         "autoSwitchSelectorGroup": "Auto Switch Select Group",
         "autoCheckUpdate": "Auto Check Update",
-        "enableBuiltinEnhanced": "Enable Builtin Enhanced",
+        "enableBuiltinEnhanced": "Repair sources",
         "proxyLayoutColumns": "Proxy Layout Columns",
         "autoLogClean": "Auto Log Clean",
         "autoDelayDetection": "Auto Delay Detection",
@@ -422,9 +434,9 @@
         "defaultLatencyTimeout": "Default Latency Timeout"
       },
       "tooltips": {
-        "autoCloseConnections": "Terminate established connections when the proxy group selection or proxy mode changes",
-        "autoSwitchSelectorGroup": "In rule mode, selecting a node in a group that rule traffic does not reach also switches the first select group containing it to that group",
-        "enableBuiltinEnhanced": "Compatibility handling for the configuration file",
+        "autoCloseConnections": "Closes the open connections, so they start again through the new place",
+        "autoSwitchSelectorGroup": "If your traffic reaches that place through another group, that group switches too",
+        "enableBuiltinEnhanced": "Repairs known problems in a source",
         "autoDelayDetection": "Periodically test the current node latency in the background",
         "defaultLatencyTest": "Used for HTTP client request testing only and won't make a difference to the configuration file"
       },
@@ -652,6 +664,15 @@
         "ipAddress": "IP Address",
         "macAddress": "MAC Address"
       }
+    },
+    "latency": {
+      "title": "Latency Test"
+    },
+    "appLogs": {
+      "title": "App Logs"
+    },
+    "tray": {
+      "title": "Tray"
     }
   },
   "feedback": {
@@ -722,5 +743,64 @@
     "back": "Back to results",
     "results": "Search results",
     "empty": "No settings found"
+  },
+  "coverage": {
+    "title": "Who goes through this Mac?",
+    "home": "The whole home",
+    "homeText": "This Mac, and every device that uses it as its router",
+    "mac": "Only this Mac",
+    "macText": "Everything on this Mac, but no other device",
+    "none": "Nothing",
+    "noneText": "Except what you point at port {{port}} yourself",
+    "untilRestart": "The other devices lose their internet when this Mac restarts.",
+    "keep": "Keep it on",
+    "offTitle": "Cut off the other devices?",
+    "offText": "Devices that use this Mac as their router stop going through the proxy, and can lose their internet, until you choose “The whole home” again.",
+    "offConfirm": "Cut them off",
+    "macAppsText": "Only apps that follow the system proxy. Choose it again to cover everything"
+  },
+  "main": {
+    "startingUp": "Starting up",
+    "openAtLogin": "Open when this Mac starts",
+    "showWindow": "Show the window when it opens",
+    "look": "Look",
+    "colors": "Colors",
+    "goBack": "Go back to saved settings",
+    "lastSaved": "Last saved {{time}}",
+    "neverSaved": "Nothing saved yet",
+    "testsText": "Your address, speed, and which services open",
+    "expertText": "DNS, ports, core, shortcuts, files"
+  },
+  "expert": {
+    "groups": {
+      "ways": "Ways into the proxy",
+      "addresses": "Names and addresses",
+      "places": "Places"
+    },
+    "actions": {
+      "open": "Open",
+      "copy": "Copy",
+      "export": "Export",
+      "quit": "Quit",
+      "update": "Update",
+      "install": "Install",
+      "uninstall": "Uninstall",
+      "remove": "Remove"
+    },
+    "rightAway": "Takes effect right away",
+    "tun": "Catches all traffic, through a virtual network card",
+    "systemProxy": "Asks apps to use the proxy. Not needed while TUN is on",
+    "ports": "Where apps and devices reach the proxy",
+    "allowLan": "Other devices can use the port above as their proxy",
+    "dns": "Replaces the DNS settings of the source in use",
+    "dnsOverride": "Only for the source in use. Takes effect right away",
+    "interfaces": "This Mac's network cards and addresses",
+    "tunnels": "Send a local port to a fixed address",
+    "latency": "The test address, and how often to test",
+    "logLevel": "How much the core writes to its log",
+    "unifiedDelay": "Tests twice, so different kinds of places compare fairly",
+    "configFolder": "If the app misbehaves: back up this folder, empty it, then restart",
+    "copyEnv": "For one terminal window. Choose your shell",
+    "noScript": "None"
   }
 }

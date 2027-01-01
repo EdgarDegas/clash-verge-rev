@@ -1,6 +1,6 @@
 {
   "page": {
-    "title": "Conexões"
+    "closeAllConfirm": "{{count}} conexões ativas serão encerradas. A maioria dos aplicativos se reconecta sozinha."
   },
   "components": {
     "fields": {

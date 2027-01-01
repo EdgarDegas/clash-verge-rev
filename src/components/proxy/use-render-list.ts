@@ -3,6 +3,7 @@ import { useMemo, useRef } from 'react'
 import { useRuntimeConfig } from '@/hooks/use-clash'
 import { useGroupsDelays } from '@/hooks/use-group-delays'
 import { useVerge } from '@/hooks/use-verge'
+import { useWindowWidth } from '@/hooks/use-window-width'
 import { useAppRefreshers, useProxiesData } from '@/providers/app-data-context'
 import { type DelaySnapshot } from '@/services/delay'
 import {
@@ -21,7 +22,6 @@ import {
   useHeadStateNew,
   type HeadState,
 } from './use-head-state'
-import { useWindowWidth } from './use-window-width'
 
 export interface ResolvedMemberOccurrence {
   memberIndex: number

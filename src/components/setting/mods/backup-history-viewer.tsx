@@ -367,7 +367,7 @@ export const BackupHistoryViewer = ({
               <RefreshRounded fontSize="small" />
             </IconButton>
           </Stack>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" color="textSecondary">
             {summary}
           </Typography>
 
@@ -406,7 +406,7 @@ export const BackupHistoryViewer = ({
                           justifyContent: 'space-between',
                         }}
                       >
-                        <Typography variant="caption" color="text.secondary">
+                        <Typography variant="caption" color="textSecondary">
                           {`${row.platform} · ${row.display_time}`}
                         </Typography>
                         <Stack
@@ -499,7 +499,7 @@ export const BackupHistoryViewer = ({
         {pendingConfirmation?.filename && (
           <Typography
             variant="caption"
-            color="text.secondary"
+            color="textSecondary"
             sx={{ display: 'block', mt: 1, wordBreak: 'break-all' }}
           >
             {pendingConfirmation.filename}

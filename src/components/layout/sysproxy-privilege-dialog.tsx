@@ -198,7 +198,7 @@ export const SysproxyPrivilegeDialog = () => {
       </Alert>
       {loading && <LinearProgress />}
       {!loading && reason === 'sysproxyRefused' && (
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" color="textSecondary">
           {t('layout.components.sysproxyPrivilege.alternative')}
         </Typography>
       )}

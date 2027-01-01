@@ -5,15 +5,30 @@
       "telegram": "Kênh Telegram",
       "github": "Kho Github"
     },
-    "actionsGroupLabel": "Liên kết cài đặt",
-    "title": "Cài đặt"
+    "title": "Cài đặt",
+    "categories": {
+      "network": "Mạng",
+      "app": "App",
+      "core": "Lõi",
+      "recovery": "Recovery",
+      "files": "Files and logs"
+    },
+    "captions": {
+      "network": "Coverage, DNS, ports",
+      "app": "Language, look, start, updates",
+      "core": "Version, service, logs",
+      "recovery": "Saved settings to return to",
+      "tests": "Address, speed, services",
+      "files": "Config, folders, diagnostics"
+    },
+    "expert": "Expert settings"
   },
   "sections": {
     "system": {
-      "title": "Cài đặt hệ thống",
       "toggles": {
         "tunMode": "Chế độ Tun",
-        "systemProxy": "Proxy hệ thống"
+        "systemProxy": "Proxy hệ thống",
+        "share": "Share with other devices"
       },
       "tooltips": {
         "silentStart": "Khởi chạy chương trình ở chế độ nền, không hiển thị bảng điều khiển"
@@ -27,6 +42,14 @@
           "autoDisabled": "Chế độ TUN đã tự động tắt vì dịch vụ không khả dụng",
           "autoDisableFailed": "Không tự động tắt được chế độ TUN"
         }
+      },
+      "share": {
+        "tooltip": "Devices that use this Mac as their router can go online through it. macOS asks for your password.",
+        "untilRestart": "Turns off when this Mac restarts",
+        "keep": "Keep on",
+        "offTitle": "Stop sharing the network?",
+        "offText": "Every device that uses this Mac as its router loses its internet until you turn this on again.",
+        "offConfirm": "Stop sharing"
       }
     },
     "proxyControl": {
@@ -86,9 +109,6 @@
       },
       "messages": {
         "alwaysIncluded": "Các nguồn luôn được bao gồm: {{urls}}"
-      },
-      "tooltips": {
-        "open": "Cài đặt CORS ngoài"
       }
     },
     "appearance": {
@@ -97,7 +117,6 @@
       "system": "Hệ thống"
     },
     "clash": {
-      "title": "Cài đặt Clash",
       "form": {
         "fields": {
           "allowLan": "Cho phép mạng LAN",
@@ -137,7 +156,6 @@
           }
         },
         "tooltips": {
-          "networkInterface": "Giao diện mạng",
           "unifiedDelay": "Khi bật độ trễ hợp nhất, quá trình kiểm tra độ trễ sẽ được thực hiện hai lần để loại bỏ chênh lệch độ trễ giữa các loại node do bắt tay kết nối gây ra",
           "logLevel": "Tham số này chỉ có tác dụng với tệp nhật ký kernel trong thư mục Service của thư mục nhật ký",
           "openUwpTool": "Từ Windows 8, ứng dụng UWP (như Microsoft Store) bị hạn chế truy cập trực tiếp các dịch vụ mạng của máy cục bộ; công cụ này giúp bỏ qua hạn chế đó"
@@ -157,7 +175,6 @@
   "components": {
     "verge": {
       "basic": {
-        "title": "Cài đặt cơ bản Verge",
         "actions": {
           "browse": "Duyệt"
         },
@@ -174,13 +191,10 @@
           "startPage": "Trang khởi đầu",
           "startupScript": "Script khởi động",
           "themeSetting": "Cài đặt giao diện",
-          "layoutSetting": "Cài đặt bố cục",
-          "misc": "Khác",
           "hotkeySetting": "Cài đặt phím tắt"
         }
       },
       "advanced": {
-        "title": "Cài đặt nâng cao Verge",
         "tooltips": {
           "backupInfo": "Hỗ trợ sao lưu cục bộ hoặc WebDAV cho các tệp cấu hình",
           "openConfDir": "Nếu phần mềm chạy bất thường, hãy SAO LƯU rồi xoá toàn bộ tệp trong thư mục này và khởi động lại",
@@ -246,7 +260,6 @@
           "commonTrayIcon": "Biểu tượng khay thông dụng",
           "systemProxyTrayIcon": "Biểu tượng khay proxy hệ thống",
           "tunTrayIcon": "Biểu tượng khay TUN",
-          "enableTrayIcon": "Bật biểu tượng khay",
           "enableTraySpeed": "Hiện tốc độ trên khay hệ thống",
           "pauseRenderTrafficStatsOnBlur": "Tạm dừng vẽ thống kê lưu lượng khi cửa sổ mất tiêu điểm"
         },
@@ -405,7 +418,6 @@
       }
     },
     "misc": {
-      "title": "Khác",
       "fields": {
         "appLogLevel": "Mức nhật ký ứng dụng",
         "appLogMaxSize": "Kích thước tối đa nhật ký ứng dụng",
@@ -652,6 +664,15 @@
         "ipAddress": "Địa chỉ IP",
         "macAddress": "Địa chỉ MAC"
       }
+    },
+    "latency": {
+      "title": "Kiểm tra độ trễ"
+    },
+    "appLogs": {
+      "title": "Nhật ký ứng dụng"
+    },
+    "tray": {
+      "title": "Khay hệ thống"
     }
   },
   "feedback": {
@@ -722,5 +743,64 @@
     "back": "Quay lại kết quả",
     "results": "Kết quả tìm kiếm",
     "empty": "Không tìm thấy cài đặt nào"
+  },
+  "coverage": {
+    "title": "Who goes through this Mac?",
+    "home": "The whole home",
+    "homeText": "This Mac, and every device that uses it as its router",
+    "mac": "Only this Mac",
+    "macText": "Everything on this Mac, but no other device",
+    "none": "Nothing",
+    "noneText": "Except what you point at port {{port}} yourself",
+    "untilRestart": "The other devices lose their internet when this Mac restarts.",
+    "keep": "Keep it on",
+    "offTitle": "Cut off the other devices?",
+    "offText": "Devices that use this Mac as their router stop going through the proxy, and can lose their internet, until you choose “The whole home” again.",
+    "offConfirm": "Cut them off",
+    "macAppsText": "Only apps that follow the system proxy. Choose it again to cover everything"
+  },
+  "main": {
+    "startingUp": "Starting up",
+    "openAtLogin": "Open when this Mac starts",
+    "showWindow": "Show the window when it opens",
+    "look": "Look",
+    "colors": "Colors",
+    "goBack": "Go back to saved settings",
+    "lastSaved": "Last saved {{time}}",
+    "neverSaved": "Nothing saved yet",
+    "testsText": "Your address, speed, and which services open",
+    "expertText": "DNS, ports, core, shortcuts, files"
+  },
+  "expert": {
+    "groups": {
+      "ways": "Ways into the proxy",
+      "addresses": "Names and addresses",
+      "places": "Places"
+    },
+    "actions": {
+      "open": "Open",
+      "copy": "Copy",
+      "export": "Export",
+      "quit": "Quit",
+      "update": "Update",
+      "install": "Install",
+      "uninstall": "Uninstall",
+      "remove": "Remove"
+    },
+    "rightAway": "Takes effect right away",
+    "tun": "Catches all traffic, through a virtual network card",
+    "systemProxy": "Asks apps to use the proxy. Not needed while TUN is on",
+    "ports": "Where apps and devices reach the proxy",
+    "allowLan": "Other devices can use the port above as their proxy",
+    "dns": "Replaces the DNS settings of the source in use",
+    "dnsOverride": "Only for the source in use. Takes effect right away",
+    "interfaces": "This Mac's network cards and addresses",
+    "tunnels": "Send a local port to a fixed address",
+    "latency": "The test address, and how often to test",
+    "logLevel": "How much the core writes to its log",
+    "unifiedDelay": "Tests twice, so different kinds of places compare fairly",
+    "configFolder": "If the app misbehaves: back up this folder, empty it, then restart",
+    "copyEnv": "For one terminal window. Choose your shell",
+    "noScript": "None"
   }
 }

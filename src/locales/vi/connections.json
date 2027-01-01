@@ -1,6 +1,6 @@
 {
   "page": {
-    "title": "Kết nối"
+    "closeAllConfirm": "{{count}} kết nối đang hoạt động sẽ bị đóng. Hầu hết ứng dụng sẽ tự kết nối lại."
   },
   "components": {
     "fields": {

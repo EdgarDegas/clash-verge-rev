@@ -1,6 +1,6 @@
 {
   "page": {
-    "title": "Bağlantılar"
+    "closeAllConfirm": "{{count}} etkin bağlantı kapatılacak. Çoğu uygulama kendiliğinden yeniden bağlanır."
   },
   "components": {
     "fields": {

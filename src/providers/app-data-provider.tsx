@@ -15,7 +15,6 @@ import { resolveDisplayedMixedPort } from '@/utils/mixed-port'
 
 import {
   ClashConfigContext,
-  CoreDataStatusContext,
   ProxiesContext,
   RefreshersContext,
   RulesContext,
@@ -213,13 +212,6 @@ export const AppDataProvider = ({
     }
   }, [sysproxy, runningMode, isRunningModePending, verge, displayedMixedPort])
 
-  const coreDataStatusValue = useMemo(
-    () => ({
-      isCoreDataPending: isProxyViewPending || isClashConfigPending,
-    }),
-    [isProxyViewPending, isClashConfigPending],
-  )
-
   const refreshersValue = useMemo(
     () => ({
       refreshProxy,
@@ -244,11 +236,9 @@ export const AppDataProvider = ({
       <RulesContext value={rulesValue}>
         <ClashConfigContext value={clashConfigValue}>
           <SystemContext value={systemValue}>
-            <CoreDataStatusContext value={coreDataStatusValue}>
-              <RefreshersContext value={refreshersValue}>
-                {children}
-              </RefreshersContext>
-            </CoreDataStatusContext>
+            <RefreshersContext value={refreshersValue}>
+              {children}
+            </RefreshersContext>
           </SystemContext>
         </ClashConfigContext>
       </RulesContext>

@@ -8,8 +8,12 @@
         "connections": "Conexões",
         "rules": "Regras",
         "logs": "Logs",
-        "unlock": "Teste",
-        "settings": "Ajustes"
+        "settings": "Ajustes",
+        "activity": "Atividade",
+        "now": "Now",
+        "devices": "Devices",
+        "routes": "Routes",
+        "sources": "Sources"
       },
       "menu": {
         "reorderMode": "Modo de reordenação do menu",
@@ -18,7 +22,8 @@
         "lock": "Bloquear ordem do menu",
         "collapseNavBar": "Recolher barra de navegação",
         "expandNavBar": "Expandir barra de navegação"
-      }
+      },
+      "label": "Pages"
     },
     "serviceMigration": {
       "locationRefusedMessage": "O serviço não pode iniciar o núcleo porque o caminho de instalação ou as permissões do diretório falharam em uma verificação de segurança. Reinstale o serviço para restaurar seus arquivos e permissões e tente novamente. O Windows pode solicitar aprovação de administrador.",

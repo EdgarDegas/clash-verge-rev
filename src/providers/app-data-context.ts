@@ -26,10 +26,6 @@ export interface SystemContextType {
   systemProxyAddress: string
 }
 
-export interface CoreDataStatusContextType {
-  isCoreDataPending: boolean
-}
-
 export interface RefreshersContextType {
   refreshProxy: () => Promise<unknown>
   refreshClashConfig: () => Promise<unknown>
@@ -47,8 +43,6 @@ export const ClashConfigContext = createContext<ClashConfigContextType | null>(
   null,
 )
 export const SystemContext = createContext<SystemContextType | null>(null)
-export const CoreDataStatusContext =
-  createContext<CoreDataStatusContextType | null>(null)
 export const RefreshersContext = createContext<RefreshersContextType | null>(
   null,
 )
@@ -87,6 +81,3 @@ export const useSystemData = (): SystemContextType =>
 
 export const useAppRefreshers = (): RefreshersContextType =>
   useCtx(RefreshersContext, 'useAppRefreshers')
-
-export const useCoreDataStatus = (): CoreDataStatusContextType =>
-  useCtx(CoreDataStatusContext, 'useCoreDataStatus')

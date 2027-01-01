@@ -5,15 +5,30 @@
       "telegram": "Telegram Kanalı",
       "github": "GitHub Deposu"
     },
-    "actionsGroupLabel": "Ayar bağlantıları",
-    "title": "Ayarlar"
+    "title": "Ayarlar",
+    "categories": {
+      "network": "Ağ",
+      "app": "App",
+      "core": "Çekirdek",
+      "recovery": "Recovery",
+      "files": "Files and logs"
+    },
+    "captions": {
+      "network": "Coverage, DNS, ports",
+      "app": "Language, look, start, updates",
+      "core": "Version, service, logs",
+      "recovery": "Saved settings to return to",
+      "tests": "Address, speed, services",
+      "files": "Config, folders, diagnostics"
+    },
+    "expert": "Expert settings"
   },
   "sections": {
     "system": {
-      "title": "Sistem Ayarları",
       "toggles": {
         "tunMode": "Tun Modu",
-        "systemProxy": "Sistem Vekil'i"
+        "systemProxy": "Sistem Vekil'i",
+        "share": "Share with other devices"
       },
       "tooltips": {
         "silentStart": "Programı paneli görüntülemeden arka plan modunda başlatır"
@@ -27,6 +42,14 @@
           "autoDisabled": "Hizmet kullanılamadığı için TUN Modu otomatik olarak devre dışı bırakıldı",
           "autoDisableFailed": "TUN Modu otomatik olarak devre dışı bırakılamadı"
         }
+      },
+      "share": {
+        "tooltip": "Devices that use this Mac as their router can go online through it. macOS asks for your password.",
+        "untilRestart": "Turns off when this Mac restarts",
+        "keep": "Keep on",
+        "offTitle": "Stop sharing the network?",
+        "offText": "Every device that uses this Mac as its router loses its internet until you turn this on again.",
+        "offConfirm": "Stop sharing"
       }
     },
     "proxyControl": {
@@ -86,9 +109,6 @@
       },
       "messages": {
         "alwaysIncluded": "Her zaman dahil edilen kökenler: {{urls}}"
-      },
-      "tooltips": {
-        "open": "Harici CORS ayarları"
       }
     },
     "appearance": {
@@ -97,7 +117,6 @@
       "system": "Sistem"
     },
     "clash": {
-      "title": "Clash Ayarı",
       "form": {
         "fields": {
           "allowLan": "LAN'a İzin Ver",
@@ -137,7 +156,6 @@
           }
         },
         "tooltips": {
-          "networkInterface": "Ağ Arayüzü",
           "unifiedDelay": "Birleşik gecikme açıldığında, bağlantı el sıkışmaları vb. nedeniyle farklı tür düğümler arasındaki gecikme farklarını ortadan kaldırmak için iki gecikme testi gerçekleştirilir",
           "logLevel": "Bu parametre yalnızca günlük dizini Hizmet klasöründeki çekirdek günlük dosyaları için geçerlidir",
           "openUwpTool": "Windows 8'den beri, UWP uygulamaları (Microsoft Store gibi) yerel ana bilgisayar ağ hizmetlerine doğrudan erişmekten kısıtlanmıştır ve bu araç bu kısıtlamayı atlatmak için kullanılabilir"
@@ -157,7 +175,6 @@
   "components": {
     "verge": {
       "basic": {
-        "title": "Verge Temel Ayarı",
         "actions": {
           "browse": "Gözat"
         },
@@ -174,13 +191,10 @@
           "startPage": "Başlangıç Sayfası",
           "startupScript": "Başlangıç Betiği",
           "themeSetting": "Tema Ayarı",
-          "layoutSetting": "Düzen Ayarı",
-          "misc": "Çeşitli",
           "hotkeySetting": "Kısayol Tuşu Ayarı"
         }
       },
       "advanced": {
-        "title": "Verge Gelişmiş Ayarı",
         "tooltips": {
           "backupInfo": "WebDAV yedekleme yapılandırma dosyalarını destekler",
           "openConfDir": "Yazılım anormal çalışıyorsa, bu klasördeki tüm dosyaları YEDEKLEYİN ve silin, ardından yazılımı yeniden başlatın",
@@ -246,7 +260,6 @@
           "commonTrayIcon": "Genel Tepsi Simgesi",
           "systemProxyTrayIcon": "Sistem Vekil Tepsi Simgesi",
           "tunTrayIcon": "Tun Tepsi Simgesi",
-          "enableTrayIcon": "Tepsi Simgesini Etkinleştir",
           "enableTraySpeed": "Tepsi Hızını Etkinleştir",
           "pauseRenderTrafficStatsOnBlur": "Odak kaybolduğunda trafik istatistiklerinin işlenmesini duraklat"
         },
@@ -405,7 +418,6 @@
       }
     },
     "misc": {
-      "title": "Çeşitli",
       "fields": {
         "appLogLevel": "Uygulama Günlük Seviyesi",
         "appLogMaxSize": "Uygulama Günlüğü En Büyük Boyutu",
@@ -652,6 +664,15 @@
         "ipAddress": "IP Adresi",
         "macAddress": "MAC Adresi"
       }
+    },
+    "latency": {
+      "title": "Gecikme Testi"
+    },
+    "appLogs": {
+      "title": "Uygulama Günlükleri"
+    },
+    "tray": {
+      "title": "Sistem Tepsisi"
     }
   },
   "feedback": {
@@ -722,5 +743,64 @@
     "back": "Sonuçlara dön",
     "results": "Arama sonuçları",
     "empty": "Ayar bulunamadı"
+  },
+  "coverage": {
+    "title": "Who goes through this Mac?",
+    "home": "The whole home",
+    "homeText": "This Mac, and every device that uses it as its router",
+    "mac": "Only this Mac",
+    "macText": "Everything on this Mac, but no other device",
+    "none": "Nothing",
+    "noneText": "Except what you point at port {{port}} yourself",
+    "untilRestart": "The other devices lose their internet when this Mac restarts.",
+    "keep": "Keep it on",
+    "offTitle": "Cut off the other devices?",
+    "offText": "Devices that use this Mac as their router stop going through the proxy, and can lose their internet, until you choose “The whole home” again.",
+    "offConfirm": "Cut them off",
+    "macAppsText": "Only apps that follow the system proxy. Choose it again to cover everything"
+  },
+  "main": {
+    "startingUp": "Starting up",
+    "openAtLogin": "Open when this Mac starts",
+    "showWindow": "Show the window when it opens",
+    "look": "Look",
+    "colors": "Colors",
+    "goBack": "Go back to saved settings",
+    "lastSaved": "Last saved {{time}}",
+    "neverSaved": "Nothing saved yet",
+    "testsText": "Your address, speed, and which services open",
+    "expertText": "DNS, ports, core, shortcuts, files"
+  },
+  "expert": {
+    "groups": {
+      "ways": "Ways into the proxy",
+      "addresses": "Names and addresses",
+      "places": "Places"
+    },
+    "actions": {
+      "open": "Open",
+      "copy": "Copy",
+      "export": "Export",
+      "quit": "Quit",
+      "update": "Update",
+      "install": "Install",
+      "uninstall": "Uninstall",
+      "remove": "Remove"
+    },
+    "rightAway": "Takes effect right away",
+    "tun": "Catches all traffic, through a virtual network card",
+    "systemProxy": "Asks apps to use the proxy. Not needed while TUN is on",
+    "ports": "Where apps and devices reach the proxy",
+    "allowLan": "Other devices can use the port above as their proxy",
+    "dns": "Replaces the DNS settings of the source in use",
+    "dnsOverride": "Only for the source in use. Takes effect right away",
+    "interfaces": "This Mac's network cards and addresses",
+    "tunnels": "Send a local port to a fixed address",
+    "latency": "The test address, and how often to test",
+    "logLevel": "How much the core writes to its log",
+    "unifiedDelay": "Tests twice, so different kinds of places compare fairly",
+    "configFolder": "If the app misbehaves: back up this folder, empty it, then restart",
+    "copyEnv": "For one terminal window. Choose your shell",
+    "noScript": "None"
   }
 }

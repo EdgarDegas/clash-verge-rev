@@ -22,7 +22,6 @@ import {
   BaseSplitChipEditor,
   type DialogRef,
   Switch,
-  TooltipIcon,
 } from '@/components/base'
 import { EditorViewer } from '@/components/profile/editor-viewer'
 import { useDisplayedMixedPort } from '@/hooks/use-displayed-mixed-port'
@@ -40,6 +39,7 @@ import { debugLog } from '@/utils/debug'
 import getSystem from '@/utils/get-system'
 
 import { useSettingDialog } from '../settings-search-context'
+import { SystemProxySwitch } from '../system-proxy-switch'
 
 const DEFAULT_PAC = `function FindProxyForURL(url, host) {
   return "PROXY %proxy_host%:%mixed-port%; SOCKS5 %proxy_host%:%mixed-port%; DIRECT;";
@@ -401,6 +401,7 @@ const SysproxyViewerDialog = ({
     >
       <span data-settings-dialog="sysproxy-viewer" />
       <List>
+        <SystemProxySwitch />
         <Box data-setting-target="sysproxy-status" tabIndex={-1}>
           <BaseFieldset
             label={t('settings.modals.sysproxy.fieldsets.currentStatus')}
@@ -489,11 +490,8 @@ const SysproxyViewerDialog = ({
         >
           <ListItemText
             primary={t('settings.modals.sysproxy.fields.proxyGuard')}
-            sx={{ maxWidth: 'fit-content' }}
-          />
-          <TooltipIcon
-            title={t('settings.modals.sysproxy.tooltips.proxyGuard')}
-            sx={{ opacity: '0.7' }}
+            secondary={t('settings.modals.sysproxy.tooltips.proxyGuard')}
+            sx={{ pr: 2 }}
           />
           <Switch
             edge="end"

@@ -20,7 +20,6 @@
       "title": "Operações em lote"
     },
     "importForm": {
-      "placeholder": "URL do perfil",
       "actions": {
         "paste": "Colar"
       }
@@ -58,7 +57,10 @@
         "forceRefreshStaleData": "Os dados do perfil estão indisponíveis; clique para forçar a atualização"
       }
     },
-    "title": "Perfis"
+    "title": "Perfis",
+    "sections": {
+      "allProfiles": "Aplicado a todos os perfis"
+    }
   },
   "components": {
     "card": {
@@ -88,10 +90,6 @@
       "global": {
         "merge": "Extensão global",
         "script": "Script de extensão global"
-      },
-      "chips": {
-        "merge": "Mesclar",
-        "script": "Script"
       }
     },
     "profileItem": {

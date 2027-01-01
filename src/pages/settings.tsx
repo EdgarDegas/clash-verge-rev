@@ -1,141 +1,103 @@
-import { GitHub, HelpOutlineRounded, Telegram } from '@mui/icons-material'
-import { Box, ButtonGroup, IconButton, Grid } from '@mui/material'
-import { useLockFn } from 'ahooks'
+import { Box, Stack } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 
-import { BasePage } from '@/components/base'
-import SettingClash from '@/components/setting/setting-clash'
-import SettingSystem from '@/components/setting/setting-system'
-import SettingVergeAdvanced from '@/components/setting/setting-verge-advanced'
-import SettingVergeBasic from '@/components/setting/setting-verge-basic'
-import { SettingsSearch } from '@/components/setting/settings-search'
-import { showNotice } from '@/services/notice-service'
-import { useThemeMode } from '@/services/states'
-import { openExternalUrl } from '@/utils/open-external-url'
+import { BasePage, SplitView } from '@/components/base'
+import { ListRow } from '@/components/network/list-row'
+import { SettingAbout } from '@/components/setting/setting-about'
+import { SettingAdvanced } from '@/components/setting/setting-advanced'
+import { SettingAppearance } from '@/components/setting/setting-appearance'
+import { SettingCore } from '@/components/setting/setting-core'
+import { SettingGeneral } from '@/components/setting/setting-general'
+import { SettingMain } from '@/components/setting/setting-main'
+import { SettingNetwork } from '@/components/setting/setting-network'
+import { SettingRecovery } from '@/components/setting/setting-recovery'
+import {
+  EXPERT_CATEGORIES,
+  type SettingsCategory,
+} from '@/components/setting/settings-catalog'
+import { SettingsLocator } from '@/components/setting/settings-locator'
+
+const EXPERT_CONTENT: Record<
+  (typeof EXPERT_CATEGORIES)[number],
+  React.ReactNode
+> = {
+  network: <SettingNetwork />,
+  core: <SettingCore />,
+  app: (
+    <>
+      <SettingGeneral />
+      <SettingAppearance />
+      <SettingAbout />
+    </>
+  ),
+  files: <SettingAdvanced />,
+}
+
+/** Stays mounted while hidden, because Find opens settings from any part. */
+const Part = ({
+  category,
+  shown,
+  children,
+}: {
+  category: SettingsCategory
+  shown: boolean
+  children: React.ReactNode
+}) => (
+  <Stack
+    data-settings-category={category}
+    spacing={3.5}
+    style={{ display: shown ? undefined : 'none' }}
+  >
+    {children}
+  </Stack>
+)
 
 const SettingPage = () => {
   const { t } = useTranslation()
 
-  const onError = (err: any) => {
-    showNotice.error(err)
-  }
-
-  const toGithubRepo = useLockFn(() =>
-    openExternalUrl('https://github.com/clash-verge-rev/clash-verge-rev').catch(
-      onError,
-    ),
-  )
-
-  const toGithubDoc = useLockFn(() =>
-    openExternalUrl('https://clash-verge-rev.github.io/index.html').catch(
-      onError,
-    ),
-  )
-
-  const toTelegramChannel = useLockFn(() =>
-    openExternalUrl('https://t.me/clash_verge_re').catch(onError),
-  )
-
-  const mode = useThemeMode()
-  const isDark = mode === 'light' ? false : true
-
   return (
-    <SettingsSearch>
-      {(searchHeader, results, hidden) => (
-        <BasePage
-          title={t('settings.page.title')}
-          header={
-            <Box
-              sx={{
-                display: 'flex',
-                gap: 1,
-                flexWrap: 'wrap',
-                alignItems: 'center',
-              }}
-            >
-              {searchHeader}
-              <ButtonGroup
-                variant="contained"
-                aria-label={t('settings.page.actionsGroupLabel')}
-              >
-                <IconButton
-                  size="medium"
-                  color="inherit"
-                  title={t('settings.page.actions.manual')}
-                  onClick={toGithubDoc}
-                >
-                  <HelpOutlineRounded fontSize="inherit" />
-                </IconButton>
-                <IconButton
-                  size="medium"
-                  color="inherit"
-                  title={t('settings.page.actions.telegram')}
-                  onClick={toTelegramChannel}
-                >
-                  <Telegram fontSize="inherit" />
-                </IconButton>
-
-                <IconButton
-                  size="medium"
-                  color="inherit"
-                  title={t('settings.page.actions.github')}
-                  onClick={toGithubRepo}
-                >
-                  <GitHub fontSize="inherit" />
-                </IconButton>
-              </ButtonGroup>
-            </Box>
-          }
-        >
-          {results}
-          <Grid
-            container
-            spacing={1.5}
-            columns={{ xs: 6, sm: 6, md: 12 }}
-            sx={{ display: hidden ? 'none' : undefined }}
+    <SettingsLocator>
+      {({ category, onCategoryChange }) => {
+        const isExpert = category !== 'main' && category !== 'recovery'
+        const title = isExpert
+          ? t('settings.page.expert')
+          : category === 'recovery'
+            ? t('settings.main.goBack')
+            : t('settings.page.title')
+        return (
+          <BasePage
+            title={title}
+            back={category === 'main' ? undefined : '/settings'}
           >
-            <Grid size={6}>
-              <Box
-                sx={{
-                  borderRadius: 2,
-                  marginBottom: 1.5,
-                  backgroundColor: isDark ? '#282a36' : '#ffffff',
-                }}
+            <Part category="main" shown={category === 'main'}>
+              <SettingMain />
+            </Part>
+            <Part category="recovery" shown={category === 'recovery'}>
+              <SettingRecovery />
+            </Part>
+            <Box sx={{ display: isExpert ? undefined : 'none' }}>
+              <SplitView
+                list={EXPERT_CATEGORIES.map((value) => (
+                  <ListRow
+                    key={value}
+                    title={t(`settings.page.categories.${value}`)}
+                    secondary={t(`settings.page.captions.${value}`)}
+                    selected={value === category}
+                    onClick={() => onCategoryChange(value)}
+                  />
+                ))}
               >
-                <SettingSystem onError={onError} />
-              </Box>
-              <Box
-                sx={{
-                  borderRadius: 2,
-                  backgroundColor: isDark ? '#282a36' : '#ffffff',
-                }}
-              >
-                <SettingClash onError={onError} />
-              </Box>
-            </Grid>
-            <Grid size={6}>
-              <Box
-                sx={{
-                  borderRadius: 2,
-                  marginBottom: 1.5,
-                  backgroundColor: isDark ? '#282a36' : '#ffffff',
-                }}
-              >
-                <SettingVergeBasic onError={onError} />
-              </Box>
-              <Box
-                sx={{
-                  borderRadius: 2,
-                  backgroundColor: isDark ? '#282a36' : '#ffffff',
-                }}
-              >
-                <SettingVergeAdvanced onError={onError} />
-              </Box>
-            </Grid>
-          </Grid>
-        </BasePage>
-      )}
-    </SettingsSearch>
+                {EXPERT_CATEGORIES.map((value) => (
+                  <Part key={value} category={value} shown={value === category}>
+                    {EXPERT_CONTENT[value]}
+                  </Part>
+                ))}
+              </SplitView>
+            </Box>
+          </BasePage>
+        )
+      }}
+    </SettingsLocator>
   )
 }
 

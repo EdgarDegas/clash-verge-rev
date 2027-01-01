@@ -1,13 +1,9 @@
 {
   "page": {
     "tooltips": {
-      "lightweightMode": "輕量模式",
-      "manual": "使用手冊",
       "settings": "首頁設定"
     },
     "cards": {
-      "trafficStats": "流量統計",
-      "networkSettings": "網路設定",
       "proxyMode": "代理模式"
     },
     "settings": {
@@ -17,33 +13,15 @@
         "network": "網路設定卡",
         "proxyMode": "代理模式卡",
         "traffic": "流量統計卡",
-        "tests": "網站測試卡",
-        "ip": "IP資訊卡",
-        "clashInfo": "Clash 資訊卡",
-        "systemInfo": "系統資訊卡"
+        "ip": "IP資訊卡"
       },
       "title": "首頁設定"
     },
     "title": "首頁"
   },
   "components": {
-    "proxyTun": {
-      "status": {
-        "systemProxyEnabled": "系統代理已啟用，您的應用程式將透過代理存取網路",
-        "systemProxyDisabled": "系統代理已關閉，建議大多數使用者開啟此選項",
-        "tunModeServiceRequired": "虛擬網路介面卡模式需要服務模式，請先安裝服務",
-        "tunModeEnabled": "虛擬網路介面卡模式已啟用，應用程式將透過虛擬網路介面卡存取網路",
-        "tunModeDisabled": "虛擬網路介面卡模式已關閉，適用於特殊應用程式"
-      },
-      "tooltips": {
-        "systemProxy": "修改作業系統的代理設定，如果開啟失敗，可手動修改作業系統的代理設定",
-        "tunMode": "虛擬網路介面卡模式可以接管所有應用程式流量，適用於不遵循系統代理設定的特殊應用程式"
-      }
-    },
     "clashInfo": {
-      "title": "Clash 資訊",
       "fields": {
-        "coreVersion": "內核版本",
         "systemProxyAddress": "系統代理位址",
         "mixedPort": "Mixed Port",
         "uptime": "執行時間",
@@ -54,13 +32,8 @@
       "title": "系統資訊",
       "fields": {
         "osInfo": "作業系統資訊",
-        "autoLaunch": "開機自啟",
         "runningMode": "執行模式",
-        "lastCheckUpdate": "最後檢查更新",
-        "vergeVersion": "Verge 版本"
-      },
-      "actions": {
-        "settings": "設定"
+        "lastCheckUpdate": "最後檢查更新"
       },
       "badges": {
         "notRunning": "核心未執行",
@@ -94,8 +67,6 @@
         "refreshDelay": "延遲測試"
       },
       "labels": {
-        "globalMode": "全域模式",
-        "directMode": "直連模式",
         "group": "代理組",
         "proxy": "節點",
         "ruleTarget": "規則入口",
@@ -154,6 +125,122 @@
         "global": "將所有網路請求轉送至所選代理。",
         "direct": "略過代理，直接連線至網際網路。"
       }
+    }
+  },
+  "now": {
+    "status": {
+      "checking": "正在檢查網路",
+      "online": "家中網路正常",
+      "offline": "家中斷網了",
+      "noInternet": "網際網路沒有回應",
+      "coreStopped": "代理核心沒有執行，任何流量都無法通過這台 Mac。",
+      "usageOne": "{{number}} 台裝置正在使用 {{speed}}",
+      "usage": "{{number}} 台裝置正在使用 {{speed}}"
+    },
+    "modes": {
+      "rule": "智慧",
+      "global": "同一出口",
+      "direct": "全部直連"
+    },
+    "map": {
+      "devices": "裝置",
+      "routes": "線路",
+      "leavesFrom": "出口",
+      "others": "其他",
+      "empty": "現在沒有裝置在使用網路。"
+    },
+    "names": {
+      "thisMac": "這台 Mac",
+      "direct": "直連",
+      "blocked": "已攔截",
+      "everything": "所有流量",
+      "ownLine": "自家寬頻"
+    },
+    "places": {
+      "title": "{{route}}的出口",
+      "nowUses": "目前為 {{place}}",
+      "noProxy": "不走代理",
+      "noAnswer": "無回應",
+      "test": "測速",
+      "filter": "篩選出口",
+      "changed": "{{route}}的出口已改為 {{place}}",
+      "undo": "復原"
+    },
+    "checks": {
+      "core": "核心",
+      "running": "{{version}} 執行中",
+      "stopped": "已停止",
+      "internet": "網際網路",
+      "answers": "{{ms}} ms 回應",
+      "noAnswer": "無回應",
+      "waits": "等待核心",
+      "checking": "檢查中",
+      "coverage": "全屋覆蓋",
+      "everyDevice": "覆蓋所有裝置",
+      "onlyProxied": "已關閉，僅覆蓋設定了代理的裝置",
+      "source": "來源",
+      "noSource": "沒有啟用的來源",
+      "dataUsedUp": "流量已用完",
+      "expired": "已到期",
+      "ends": "{{date}} 到期",
+      "left": "剩餘 {{amount}}",
+      "notShared": "未共用，其他裝置無法通過",
+      "share": "開啟"
+    },
+    "problem": {
+      "title": "核心沒有啟動",
+      "stackTitle": "核心無法使用 TUN 協定堆疊 {{stack}}",
+      "useStack": "改用 {{stack}} 並重新啟動",
+      "goBack": "還原已儲存的設定"
+    },
+    "devices": {
+      "all": "所有裝置",
+      "countOne": "{{number}} 台裝置",
+      "count": "{{number}} 台裝置",
+      "allConnections": "全部連線",
+      "rename": "重新命名",
+      "name": "名稱",
+      "sendElsewhere": "更換線路",
+      "quiet": "這台裝置沒有連線。"
+    },
+    "routes": {
+      "intro": "網站走第一條包含它的線路。",
+      "lookup": "查詢",
+      "lookupLabel": "網站走哪條線路？",
+      "lookupPlaceholder": "網站走哪條線路？例如 youtube.com",
+      "lookupFailed": "核心沒有回報 {{site}} 的線路。",
+      "allPlaces": "全部出口",
+      "allRules": "全部規則",
+      "changePlace": "更換出口",
+      "catchAll": "其他線路未包含的所有網站",
+      "moreRules": "再顯示 {{number}} 條"
+    },
+    "sources": {
+      "intro": "提供出口和線路的訂閱。",
+      "add": "新增來源",
+      "left": "剩餘 {{left}} / 共 {{total}}",
+      "ends": "{{date}} 到期"
+    },
+    "recovery": {
+      "intro": "網路正常時儲存設定。如果變更導致斷網，可以在這裡還原。",
+      "saveNow": "儲存目前設定",
+      "goBack": "還原到此",
+      "empty": "還沒有儲存的設定。",
+      "confirmTitle": "還原已儲存的設定？",
+      "confirmText": "{{time}} 的設定會取代目前設定。應用程式會重新啟動，網路會中斷幾秒。"
+    },
+    "find": {
+      "button": "尋找",
+      "placeholder": "裝置、線路、網站或設定",
+      "device": "裝置",
+      "route": "線路，出口 {{place}}",
+      "site": "{{route}}中的網站",
+      "page": "頁面",
+      "empty": "沒有符合的項目。"
+    },
+    "speed": {
+      "same": "測速完成，自動選擇沒有變化。",
+      "failed": "所有出口都沒有回應測速。"
     }
   }
 }

@@ -11,7 +11,7 @@ import type { Ref } from 'react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { BaseDialog, DialogRef, Switch, TooltipIcon } from '@/components/base'
+import { BaseDialog, DialogRef, Switch } from '@/components/base'
 import { useVerge } from '@/hooks/use-verge'
 import { entry_lightweight_mode } from '@/services/cmds'
 import { mutate } from '@/services/mutate'
@@ -96,11 +96,8 @@ export function LiteModeViewer({ ref }: { ref?: Ref<DialogRef> }) {
         >
           <ListItemText
             primary={t('settings.modals.liteMode.toggles.autoEnter')}
-            sx={{ maxWidth: 'fit-content' }}
-          />
-          <TooltipIcon
-            title={t('settings.modals.liteMode.tooltips.autoEnter')}
-            sx={{ opacity: '0.7' }}
+            secondary={t('settings.modals.liteMode.tooltips.autoEnter')}
+            sx={{ pr: 2 }}
           />
           <Switch
             edge="end"
@@ -151,7 +148,7 @@ export function LiteModeViewer({ ref }: { ref?: Ref<DialogRef> }) {
             <ListItem sx={{ padding: '5px 2px' }}>
               <Typography
                 variant="body2"
-                color="text.secondary"
+                color="textSecondary"
                 sx={{ fontStyle: 'italic' }}
               >
                 {t('settings.modals.liteMode.messages.autoEnterHint', {

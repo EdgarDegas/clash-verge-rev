@@ -34,7 +34,7 @@ export interface TranslationResources {
         }
       }
       page: {
-        title: string
+        closeAllConfirm: string
       }
       ruleDialog: {
         addAndApply: string
@@ -77,13 +77,11 @@ export interface TranslationResources {
       components: {
         clashInfo: {
           fields: {
-            coreVersion: string
             mixedPort: string
             rulesCount: string
             systemProxyAddress: string
             uptime: string
           }
-          title: string
         }
         clashMode: {
           descriptions: {
@@ -106,8 +104,6 @@ export interface TranslationResources {
           }
           labels: {
             defaultRoute: string
-            directMode: string
-            globalMode: string
             group: string
             noActiveNode: string
             proxy: string
@@ -146,23 +142,7 @@ export interface TranslationResources {
           }
           title: string
         }
-        proxyTun: {
-          status: {
-            systemProxyDisabled: string
-            systemProxyEnabled: string
-            tunModeDisabled: string
-            tunModeEnabled: string
-            tunModeServiceRequired: string
-          }
-          tooltips: {
-            systemProxy: string
-            tunMode: string
-          }
-        }
         systemInfo: {
-          actions: {
-            settings: string
-          }
           badges: {
             adminMode: string
             adminServiceMode: string
@@ -171,11 +151,9 @@ export interface TranslationResources {
             sidecarMode: string
           }
           fields: {
-            autoLaunch: string
             lastCheckUpdate: string
             osInfo: string
             runningMode: string
-            vergeVersion: string
           }
           title: string
         }
@@ -204,30 +182,139 @@ export interface TranslationResources {
           unknownTime: string
         }
       }
+      now: {
+        checks: {
+          answers: string
+          checking: string
+          core: string
+          coverage: string
+          dataUsedUp: string
+          ends: string
+          everyDevice: string
+          expired: string
+          internet: string
+          left: string
+          noAnswer: string
+          noSource: string
+          notShared: string
+          onlyProxied: string
+          running: string
+          share: string
+          source: string
+          stopped: string
+          waits: string
+        }
+        devices: {
+          all: string
+          allConnections: string
+          count: string
+          countOne: string
+          name: string
+          quiet: string
+          rename: string
+          sendElsewhere: string
+        }
+        find: {
+          button: string
+          device: string
+          empty: string
+          page: string
+          placeholder: string
+          route: string
+          site: string
+        }
+        map: {
+          devices: string
+          empty: string
+          leavesFrom: string
+          others: string
+          routes: string
+        }
+        modes: {
+          direct: string
+          global: string
+          rule: string
+        }
+        names: {
+          blocked: string
+          direct: string
+          everything: string
+          ownLine: string
+          thisMac: string
+        }
+        places: {
+          changed: string
+          filter: string
+          noAnswer: string
+          noProxy: string
+          nowUses: string
+          test: string
+          title: string
+          undo: string
+        }
+        problem: {
+          goBack: string
+          stackTitle: string
+          title: string
+          useStack: string
+        }
+        recovery: {
+          confirmText: string
+          confirmTitle: string
+          empty: string
+          goBack: string
+          intro: string
+          saveNow: string
+        }
+        routes: {
+          allPlaces: string
+          allRules: string
+          catchAll: string
+          changePlace: string
+          intro: string
+          lookup: string
+          lookupFailed: string
+          lookupLabel: string
+          lookupPlaceholder: string
+          moreRules: string
+        }
+        sources: {
+          add: string
+          ends: string
+          intro: string
+          left: string
+        }
+        speed: {
+          failed: string
+          same: string
+        }
+        status: {
+          checking: string
+          coreStopped: string
+          noInternet: string
+          offline: string
+          online: string
+          usage: string
+          usageOne: string
+        }
+      }
       page: {
         cards: {
-          networkSettings: string
           proxyMode: string
-          trafficStats: string
         }
         settings: {
           cards: {
-            clashInfo: string
             currentProxy: string
             ip: string
             network: string
             profile: string
             proxyMode: string
-            systemInfo: string
-            tests: string
             traffic: string
           }
           title: string
         }
         title: string
         tooltips: {
-          lightweightMode: string
-          manual: string
           settings: string
         }
       }
@@ -235,6 +322,7 @@ export interface TranslationResources {
     layout: {
       components: {
         navigation: {
+          label: string
           menu: {
             collapseNavBar: string
             expandNavBar: string
@@ -244,14 +332,18 @@ export interface TranslationResources {
             unlock: string
           }
           tabs: {
+            activity: string
             connections: string
+            devices: string
             home: string
             logs: string
+            now: string
             profiles: string
             proxies: string
+            routes: string
             rules: string
             settings: string
-            unlock: string
+            sources: string
           }
         }
         serviceMigration: {
@@ -298,9 +390,6 @@ export interface TranslationResources {
         showAscending: string
         showDescending: string
       }
-      page: {
-        title: string
-      }
     }
     profiles: {
       components: {
@@ -328,10 +417,6 @@ export interface TranslationResources {
           updateViaProxy: string
         }
         more: {
-          chips: {
-            merge: string
-            script: string
-          }
           global: {
             merge: string
             script: string
@@ -518,7 +603,9 @@ export interface TranslationResources {
           actions: {
             paste: string
           }
-          placeholder: string
+        }
+        sections: {
+          allProfiles: string
         }
         title: string
       }
@@ -753,7 +840,6 @@ export interface TranslationResources {
               latestVersion: string
               versionCopied: string
             }
-            title: string
             tooltips: {
               backupInfo: string
               liteMode: string
@@ -768,15 +854,12 @@ export interface TranslationResources {
               copyEnvType: string
               hotkeySetting: string
               language: string
-              layoutSetting: string
-              misc: string
               startPage: string
               startupScript: string
               themeMode: string
               themeSetting: string
               trayClickEvent: string
             }
-            title: string
             trayOptions: {
               disable: string
               showMainWindow: string
@@ -787,7 +870,6 @@ export interface TranslationResources {
             fields: {
               collapseNavBar: string
               commonTrayIcon: string
-              enableTrayIcon: string
               enableTraySpeed: string
               hoverNavigator: string
               hoverNavigatorDelay: string
@@ -851,6 +933,53 @@ export interface TranslationResources {
           }
         }
       }
+      coverage: {
+        home: string
+        homeText: string
+        keep: string
+        mac: string
+        macAppsText: string
+        macText: string
+        none: string
+        noneText: string
+        offConfirm: string
+        offText: string
+        offTitle: string
+        title: string
+        untilRestart: string
+      }
+      expert: {
+        actions: {
+          copy: string
+          export: string
+          install: string
+          open: string
+          quit: string
+          remove: string
+          uninstall: string
+          update: string
+        }
+        allowLan: string
+        configFolder: string
+        copyEnv: string
+        dns: string
+        dnsOverride: string
+        groups: {
+          addresses: string
+          places: string
+          ways: string
+        }
+        interfaces: string
+        latency: string
+        logLevel: string
+        noScript: string
+        ports: string
+        rightAway: string
+        systemProxy: string
+        tun: string
+        tunnels: string
+        unifiedDelay: string
+      }
       feedback: {
         errors: {
           clash: {
@@ -903,7 +1032,22 @@ export interface TranslationResources {
           }
         }
       }
+      main: {
+        colors: string
+        expertText: string
+        goBack: string
+        lastSaved: string
+        look: string
+        neverSaved: string
+        openAtLogin: string
+        showWindow: string
+        startingUp: string
+        testsText: string
+      }
       modals: {
+        appLogs: {
+          title: string
+        }
         backup: {
           actions: {
             backup: string
@@ -1134,6 +1278,9 @@ export interface TranslationResources {
             enableGlobal: string
           }
         }
+        latency: {
+          title: string
+        }
         liteMode: {
           actions: {
             enterNow: string
@@ -1177,7 +1324,6 @@ export interface TranslationResources {
               auto: string
             }
           }
-          title: string
           tooltips: {
             autoCloseConnections: string
             autoDelayDetection: string
@@ -1223,6 +1369,9 @@ export interface TranslationResources {
           tooltips: {
             proxyGuard: string
           }
+        }
+        tray: {
+          title: string
         }
         tun: {
           fields: {
@@ -1288,7 +1437,22 @@ export interface TranslationResources {
           manual: string
           telegram: string
         }
-        actionsGroupLabel: string
+        captions: {
+          app: string
+          core: string
+          files: string
+          network: string
+          recovery: string
+          tests: string
+        }
+        categories: {
+          app: string
+          core: string
+          files: string
+          network: string
+          recovery: string
+        }
+        expert: string
         title: string
       }
       search: {
@@ -1354,12 +1518,10 @@ export interface TranslationResources {
             }
             tooltips: {
               logLevel: string
-              networkInterface: string
               openUwpTool: string
               unifiedDelay: string
             }
           }
-          title: string
         }
         externalController: {
           fields: {
@@ -1398,9 +1560,6 @@ export interface TranslationResources {
             origin: string
           }
           title: string
-          tooltips: {
-            open: string
-          }
         }
         proxyControl: {
           actions: {
@@ -1434,8 +1593,16 @@ export interface TranslationResources {
               autoDisableFailed: string
             }
           }
-          title: string
+          share: {
+            keep: string
+            offConfirm: string
+            offText: string
+            offTitle: string
+            tooltip: string
+            untilRestart: string
+          }
           toggles: {
+            share: string
             systemProxy: string
             tunMode: string
           }
@@ -1457,6 +1624,7 @@ export interface TranslationResources {
     }
     shared: {
       actions: {
+        back: string
         cancel: string
         check: string
         clear: string
@@ -1468,6 +1636,7 @@ export interface TranslationResources {
         enable: string
         hideDetails: string
         listView: string
+        more: string
         new: string
         next: string
         pause: string
@@ -1515,7 +1684,6 @@ export interface TranslationResources {
           importSuccess: string
           importWithClashProxy: string
           saved: string
-          updateAvailable: string
         }
         validation: {
           config: {

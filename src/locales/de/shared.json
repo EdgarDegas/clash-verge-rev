@@ -24,7 +24,9 @@
     "clear": "Löschen",
     "previous": "Zurück",
     "next": "Weiter",
-    "check": "Prüfen"
+    "check": "Prüfen",
+    "more": "Mehr",
+    "back": "Back"
   },
   "labels": {
     "updateAt": "Aktualisiert am",
@@ -95,7 +97,6 @@
       "importSuccess": "Abonnement erfolgreich importiert",
       "importSubscriptionSuccess": "Abonnement erfolgreich importiert",
       "importWithClashProxy": "Abonnement mit Clash-Proxy importiert",
-      "updateAvailable": "Update verfügbar",
       "saved": "Erfolgreich gespeichert",
       "common": {
         "copySuccess": "Kopieren erfolgreich",

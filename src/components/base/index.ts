@@ -6,9 +6,9 @@ export { BaseLoading } from './base-loading'
 export { BaseLoadingOverlay } from './base-loading-overlay'
 export { BasePage } from './base-page'
 export { BaseSearchBox, type SearchState } from './base-search-box'
+export { BaseSegmented } from './base-segmented'
 export { BaseSplitChipEditor } from './base-split-chip-editor'
 export { BaseStyledSelect } from './base-styled-select'
-export { BaseStyledTextField } from './base-styled-text-field'
 export { MonacoEditor } from './monaco-editor'
 export { Switch, switchChangeValue } from './base-switch'
 export { TooltipIcon } from './base-tooltip-icon'
@@ -17,4 +17,6 @@ export {
   StickyVirtualList,
   type StickyVirtualListHandle,
 } from './sticky-virtual-list'
+export { OverflowMenu } from './overflow-menu'
 export { SortableItem } from './sortable-item'
+export { SplitView } from './split-view'

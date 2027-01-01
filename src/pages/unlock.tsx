@@ -25,6 +25,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { BaseEmpty, BasePage } from '@/components/base'
+import { PageTabs } from '@/components/layout/page-tabs'
 import {
   checkMediaUnlock,
   checkMediaUnlockItem,
@@ -32,6 +33,8 @@ import {
   type UnlockItem,
 } from '@/services/cmds'
 import { showNotice } from '@/services/notice-service'
+
+import { testTabs } from './_navigation-meta'
 
 const UNLOCK_RESULTS_STORAGE_KEY = 'clash_verge_unlock_results'
 
@@ -234,7 +237,9 @@ const UnlockPage = () => {
 
   return (
     <BasePage
-      title={t('tests.unlock.page.title')}
+      back="/settings"
+      title={t('tests.page.title')}
+      tabs={<PageTabs tabs={testTabs} />}
       header={
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <Button
@@ -282,7 +287,7 @@ const UnlockPage = () => {
                   height: '100%',
                   borderRadius: 2,
                   borderLeft: `4px solid ${getStatusBorderColor(item.status)}`,
-                  backgroundColor: isDark ? '#282a36' : '#ffffff',
+                  backgroundColor: 'var(--fill-color)',
                   position: 'relative',
                   overflow: 'hidden',
                   '&:hover': {

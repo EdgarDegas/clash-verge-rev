@@ -1,20 +1,26 @@
 import {
+  ContentPasteRounded,
+  ExpandLessRounded,
+  ExpandMoreRounded,
+} from '@mui/icons-material'
+import {
   Box,
-  FormControl,
+  Button,
+  Collapse,
+  IconButton,
   InputAdornment,
   InputLabel,
-  MenuItem,
-  Select,
   styled,
   TextField,
 } from '@mui/material'
+import { readText } from '@tauri-apps/plugin-clipboard-manager'
 import { useLockFn } from 'ahooks'
 import type { Ref } from 'react'
 import { useImperativeHandle, useRef, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { BaseDialog, Switch } from '@/components/base'
+import { BaseDialog, BaseSegmented, Switch } from '@/components/base'
 import { useProfiles } from '@/hooks/use-profiles'
 import { createProfile, patchProfile } from '@/services/cmds'
 import { mutate } from '@/services/mutate'
@@ -25,6 +31,8 @@ import { FileInput } from './file-input'
 
 interface Props {
   onChange: (isActivating?: boolean) => void
+  /** Imports a bare URL, taking name and options from the server. Resolves to success. */
+  onImport: (url: string) => Promise<boolean>
 }
 
 export interface ProfileViewerRef {
@@ -37,11 +45,23 @@ type ProfileViewerProps = Props & { ref?: Ref<ProfileViewerRef> }
 // 同后端 constants::profile::MIN_UPDATE_INTERVAL
 const MIN_UPDATE_INTERVAL = 1440
 
-export function ProfileViewer({ onChange, ref }: ProfileViewerProps) {
+const isBareUrl = ({ name, desc, option }: IProfileItem) =>
+  !name &&
+  !desc &&
+  !option?.user_agent &&
+  !option?.timeout_seconds &&
+  !option?.update_interval &&
+  !option?.with_proxy &&
+  !option?.self_proxy &&
+  !option?.danger_accept_invalid_certs &&
+  option?.allow_auto_update !== false
+
+export function ProfileViewer({ onChange, onImport, ref }: ProfileViewerProps) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const [openType, setOpenType] = useState<'new' | 'edit'>('new')
   const [loading, setLoading] = useState(false)
+  const [showAdvanced, setShowAdvanced] = useState(false)
   const { profiles } = useProfiles()
 
   const fileDataRef = useRef<string | null>(null)
@@ -67,6 +87,7 @@ export function ProfileViewer({ onChange, ref }: ProfileViewerProps) {
     () => ({
       create: () => {
         setOpenType('new')
+        setShowAdvanced(false)
         setOpen(true)
       },
       edit: (item: IProfileItem) => {
@@ -76,6 +97,7 @@ export function ProfileViewer({ onChange, ref }: ProfileViewerProps) {
           })
         }
         setOpenType('edit')
+        setShowAdvanced(true)
         setOpen(true)
       },
     }),
@@ -93,6 +115,11 @@ export function ProfileViewer({ onChange, ref }: ProfileViewerProps) {
           throw new Error(t('profiles.modals.profileForm.errors.urlRequired'))
         }
 
+        if (openType === 'new' && form.type === 'remote' && isBareUrl(form)) {
+          if (await onImport(form.url!)) handleClose()
+          return
+        }
+
         const option = form.option ? { ...form.option } : undefined
         if (option?.timeout_seconds) {
           option.timeout_seconds = +option.timeout_seconds
@@ -108,7 +135,12 @@ export function ProfileViewer({ onChange, ref }: ProfileViewerProps) {
           option.user_agent = undefined
         }
 
-        const name = form.name || `${form.type} file`
+        // Without a name the backend takes the one the subscription announces.
+        const name =
+          form.name ||
+          (openType === 'new' && form.type === 'remote'
+            ? undefined
+            : `${form.type} file`)
         const item = {
           type: form.type,
           name,
@@ -235,6 +267,11 @@ export function ProfileViewer({ onChange, ref }: ProfileViewerProps) {
     }
   }
 
+  const onPaste = async () => {
+    const clipboard = (await readText())?.trim()
+    if (clipboard) setValue('url', clipboard)
+  }
+
   const text = {
     fullWidth: true,
     size: 'small',
@@ -264,29 +301,72 @@ export function ProfileViewer({ onChange, ref }: ProfileViewerProps) {
       onOk={handleOk}
       loading={loading}
     >
-      <Controller
-        name="type"
-        control={control}
-        render={({ field }) => (
-          <FormControl size="small" fullWidth sx={{ mt: 1, mb: 1 }}>
-            <InputLabel>
-              {t('profiles.modals.profileForm.fields.type')}
-            </InputLabel>
-            <Select
+      {openType === 'new' && (
+        <Controller
+          name="type"
+          control={control}
+          render={({ field }) => (
+            <BaseSegmented
+              fullWidth
+              ariaLabel={t('profiles.modals.profileForm.fields.type')}
+              value={field.value as 'remote' | 'local'}
+              options={[
+                {
+                  value: 'remote',
+                  label: t('profiles.modals.profileForm.types.remote'),
+                },
+                {
+                  value: 'local',
+                  label: t('profiles.modals.profileForm.types.local'),
+                },
+              ]}
+              onChange={field.onChange}
+            />
+          )}
+        />
+      )}
+
+      {isRemote && (
+        <Controller
+          name="url"
+          control={control}
+          render={({ field }) => (
+            <TextField
+              {...text}
               {...field}
-              autoFocus
-              label={t('profiles.modals.profileForm.fields.type')}
-            >
-              <MenuItem value="remote">
-                {t('profiles.modals.profileForm.types.remote')}
-              </MenuItem>
-              <MenuItem value="local">
-                {t('profiles.modals.profileForm.types.local')}
-              </MenuItem>
-            </Select>
-          </FormControl>
-        )}
-      />
+              autoFocus={openType === 'new'}
+              placeholder="https://"
+              slotProps={{
+                input: {
+                  endAdornment: !field.value && (
+                    <InputAdornment position="end">
+                      <IconButton
+                        edge="end"
+                        size="small"
+                        title={t('profiles.page.importForm.actions.paste')}
+                        aria-label={t('profiles.page.importForm.actions.paste')}
+                        onClick={onPaste}
+                      >
+                        <ContentPasteRounded fontSize="small" />
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                },
+              }}
+              label={t('profiles.modals.profileForm.fields.subscriptionUrl')}
+            />
+          )}
+        />
+      )}
+
+      {isLocal && openType === 'new' && (
+        <FileInput
+          onChange={(file, val) => {
+            setValue('name', getValues('name') || file.name)
+            fileDataRef.current = val
+          }}
+        />
+      )}
 
       <Controller
         name="name"
@@ -308,174 +388,163 @@ export function ProfileViewer({ onChange, ref }: ProfileViewerProps) {
         )}
       />
 
-      {isLocal && openType === 'new' && (
-        <FileInput
-          onChange={(file, val) => {
-            setValue('name', getValues('name') || file.name)
-            fileDataRef.current = val
-          }}
-        />
-      )}
-
       {isRemote && (
         <>
-          <Controller
-            name="url"
-            control={control}
-            render={({ field }) => (
-              <TextField
-                {...text}
-                {...field}
-                multiline
-                label={t('profiles.modals.profileForm.fields.subscriptionUrl')}
-              />
-            )}
-          />
-
-          <Controller
-            name="option.user_agent"
-            control={control}
-            render={({ field }) => (
-              <TextField
-                {...text}
-                {...field}
-                placeholder={`clash-verge/v${version}`}
-                label={t('profiles.modals.profileForm.fields.userAgent')}
-              />
-            )}
-          />
-
-          <Controller
-            name="option.timeout_seconds"
-            control={control}
-            render={({ field }) => (
-              <TextField
-                {...text}
-                {...field}
-                type="number"
-                placeholder="60"
-                label={t('profiles.modals.profileForm.fields.httpTimeout')}
-                slotProps={{
-                  input: {
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        {t('shared.units.seconds')}
-                      </InputAdornment>
-                    ),
-                  },
-                }}
-              />
-            )}
-          />
-          <Controller
-            name="option.update_interval"
-            control={control}
-            render={({ field }) => {
-              const interval = Number(field.value)
-              const tooFrequent =
-                Number.isFinite(interval) &&
-                interval > 0 &&
-                interval < MIN_UPDATE_INTERVAL
-
-              return (
+          <Button
+            size="small"
+            color="inherit"
+            aria-expanded={showAdvanced}
+            onClick={() => setShowAdvanced((shown) => !shown)}
+            endIcon={
+              showAdvanced ? <ExpandLessRounded /> : <ExpandMoreRounded />
+            }
+          >
+            {t('shared.editorModes.advanced')}
+          </Button>
+          <Collapse in={showAdvanced} unmountOnExit>
+            <Controller
+              name="option.user_agent"
+              control={control}
+              render={({ field }) => (
+                <TextField
+                  {...text}
+                  {...field}
+                  placeholder={`clash-verge/v${version}`}
+                  label={t('profiles.modals.profileForm.fields.userAgent')}
+                />
+              )}
+            />
+            <Controller
+              name="option.timeout_seconds"
+              control={control}
+              render={({ field }) => (
                 <TextField
                   {...text}
                   {...field}
                   type="number"
-                  label={t('profiles.modals.profileForm.fields.updateInterval')}
-                  helperText={
-                    tooFrequent
-                      ? t(
-                          'profiles.modals.profileForm.warnings.frequentUpdate',
-                          { minutes: MIN_UPDATE_INTERVAL },
-                        )
-                      : undefined
-                  }
+                  placeholder="60"
+                  label={t('profiles.modals.profileForm.fields.httpTimeout')}
                   slotProps={{
-                    formHelperText: { sx: { color: 'warning.main' } },
                     input: {
                       endAdornment: (
                         <InputAdornment position="end">
-                          {t('shared.units.minutes')}
+                          {t('shared.units.seconds')}
                         </InputAdornment>
                       ),
                     },
                   }}
                 />
-              )
-            }}
-          />
-          <Controller
-            name="option.with_proxy"
-            control={control}
-            render={({ field }) => (
-              <StyledBox>
-                <InputLabel>
-                  {t('profiles.modals.profileForm.fields.useSystemProxy')}
-                </InputLabel>
-                <Switch
-                  checked={field.value!}
-                  {...field}
-                  onChange={(_, checked) => {
-                    field.onChange(checked)
-                    if (checked) setValue('option.self_proxy', false)
-                  }}
-                  color="primary"
-                />
-              </StyledBox>
-            )}
-          />
+              )}
+            />
+            <Controller
+              name="option.update_interval"
+              control={control}
+              render={({ field }) => {
+                const interval = Number(field.value)
+                const tooFrequent =
+                  Number.isFinite(interval) &&
+                  interval > 0 &&
+                  interval < MIN_UPDATE_INTERVAL
 
-          <Controller
-            name="option.self_proxy"
-            control={control}
-            render={({ field }) => (
-              <StyledBox>
-                <InputLabel>
-                  {t('profiles.modals.profileForm.fields.useClashProxy')}
-                </InputLabel>
-                <Switch
-                  checked={field.value!}
-                  {...field}
-                  onChange={(_, checked) => {
-                    field.onChange(checked)
-                    if (checked) setValue('option.with_proxy', false)
-                  }}
-                  color="primary"
-                />
-              </StyledBox>
-            )}
-          />
-
-          <Controller
-            name="option.danger_accept_invalid_certs"
-            control={control}
-            render={({ field }) => (
-              <StyledBox>
-                <InputLabel>
-                  {t('profiles.modals.profileForm.fields.acceptInvalidCerts')}
-                </InputLabel>
-                <Switch checked={field.value!} {...field} color="primary" />
-              </StyledBox>
-            )}
-          />
-
-          <Controller
-            name="option.allow_auto_update"
-            control={control}
-            render={({ field }) => (
-              <StyledBox>
-                <InputLabel>
-                  {t('profiles.modals.profileForm.fields.allowAutoUpdate')}
-                </InputLabel>
-                <Switch
-                  checked={field.value ?? true}
-                  {...field}
-                  color="primary"
-                />
-              </StyledBox>
-            )}
-          />
+                return (
+                  <TextField
+                    {...text}
+                    {...field}
+                    type="number"
+                    label={t(
+                      'profiles.modals.profileForm.fields.updateInterval',
+                    )}
+                    helperText={
+                      tooFrequent
+                        ? t(
+                            'profiles.modals.profileForm.warnings.frequentUpdate',
+                            { minutes: MIN_UPDATE_INTERVAL },
+                          )
+                        : undefined
+                    }
+                    slotProps={{
+                      formHelperText: { sx: { color: 'warning.main' } },
+                      input: {
+                        endAdornment: (
+                          <InputAdornment position="end">
+                            {t('shared.units.minutes')}
+                          </InputAdornment>
+                        ),
+                      },
+                    }}
+                  />
+                )
+              }}
+            />
+            <Controller
+              name="option.with_proxy"
+              control={control}
+              render={({ field }) => (
+                <StyledBox>
+                  <InputLabel>
+                    {t('profiles.modals.profileForm.fields.useSystemProxy')}
+                  </InputLabel>
+                  <Switch
+                    checked={field.value!}
+                    {...field}
+                    onChange={(_, checked) => {
+                      field.onChange(checked)
+                      if (checked) setValue('option.self_proxy', false)
+                    }}
+                    color="primary"
+                  />
+                </StyledBox>
+              )}
+            />
+            <Controller
+              name="option.self_proxy"
+              control={control}
+              render={({ field }) => (
+                <StyledBox>
+                  <InputLabel>
+                    {t('profiles.modals.profileForm.fields.useClashProxy')}
+                  </InputLabel>
+                  <Switch
+                    checked={field.value!}
+                    {...field}
+                    onChange={(_, checked) => {
+                      field.onChange(checked)
+                      if (checked) setValue('option.with_proxy', false)
+                    }}
+                    color="primary"
+                  />
+                </StyledBox>
+              )}
+            />
+            <Controller
+              name="option.danger_accept_invalid_certs"
+              control={control}
+              render={({ field }) => (
+                <StyledBox>
+                  <InputLabel>
+                    {t('profiles.modals.profileForm.fields.acceptInvalidCerts')}
+                  </InputLabel>
+                  <Switch checked={field.value!} {...field} color="primary" />
+                </StyledBox>
+              )}
+            />
+            <Controller
+              name="option.allow_auto_update"
+              control={control}
+              render={({ field }) => (
+                <StyledBox>
+                  <InputLabel>
+                    {t('profiles.modals.profileForm.fields.allowAutoUpdate')}
+                  </InputLabel>
+                  <Switch
+                    checked={field.value ?? true}
+                    {...field}
+                    color="primary"
+                  />
+                </StyledBox>
+              )}
+            />
+          </Collapse>
         </>
       )}
     </BaseDialog>

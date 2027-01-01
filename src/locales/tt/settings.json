@@ -5,15 +5,30 @@
       "telegram": "Telegram каналы",
       "github": "GitHub репозиториясе"
     },
-    "actionsGroupLabel": "Көйләү сылтамалары",
-    "title": "Көйләүләр"
+    "title": "Көйләүләр",
+    "categories": {
+      "network": "Челтәр",
+      "app": "App",
+      "core": "Үзәк",
+      "recovery": "Recovery",
+      "files": "Files and logs"
+    },
+    "captions": {
+      "network": "Coverage, DNS, ports",
+      "app": "Language, look, start, updates",
+      "core": "Version, service, logs",
+      "recovery": "Saved settings to return to",
+      "tests": "Address, speed, services",
+      "files": "Config, folders, diagnostics"
+    },
+    "expert": "Expert settings"
   },
   "sections": {
     "system": {
-      "title": "Система көйләүләре",
       "toggles": {
         "tunMode": "Tun режимы (виртуаль челтәр адаптеры)",
-        "systemProxy": "Системалы прокси"
+        "systemProxy": "Системалы прокси",
+        "share": "Share with other devices"
       },
       "tooltips": {
         "silentStart": "Программаны фоновый режимда, тәрәзәсез эшләтеп җибәрү"
@@ -27,6 +42,14 @@
           "autoDisabled": "TUN Mode automatically disabled due to service unavailable",
           "autoDisableFailed": "Failed to disable TUN Mode automatically"
         }
+      },
+      "share": {
+        "tooltip": "Devices that use this Mac as their router can go online through it. macOS asks for your password.",
+        "untilRestart": "Turns off when this Mac restarts",
+        "keep": "Keep on",
+        "offTitle": "Stop sharing the network?",
+        "offText": "Every device that uses this Mac as its router loses its internet until you turn this on again.",
+        "offConfirm": "Stop sharing"
       }
     },
     "proxyControl": {
@@ -86,9 +109,6 @@
       },
       "messages": {
         "alwaysIncluded": "Always included origins: {{urls}}"
-      },
-      "tooltips": {
-        "open": "External Cors Settings"
       }
     },
     "appearance": {
@@ -97,7 +117,6 @@
       "system": "System"
     },
     "clash": {
-      "title": "Clash көйләүләре",
       "form": {
         "fields": {
           "allowLan": "Локаль челтәргә рөхсәт",
@@ -137,7 +156,6 @@
           }
         },
         "tooltips": {
-          "networkInterface": "Челтәр интерфейсы",
           "unifiedDelay": "Бердәм задержка актив булганда, төрле типтагы узеллар өчен икеләтә тест башкарыла, TCP установканы раслау аермаларын тигезләү максатында",
           "logLevel": "Бу фәкать сервис режимында эшләгән вакытта системалы журнал файлларына кагыла",
           "openUwpTool": "Windows 8'дән башлап UWP кушымталары (Microsoft Store кебек) локаль хосттагы челтәр хезмәтләренә турыдан-туры тоташа алмый. Бу инструмент әлеге чикләүне әйләнеп узарга ярдәм итә"
@@ -157,7 +175,6 @@
   "components": {
     "verge": {
       "basic": {
-        "title": "Verge Төп көйләүләр",
         "actions": {
           "browse": "Карау"
         },
@@ -174,13 +191,10 @@
           "startPage": "Баш бит",
           "startupScript": "Башлану скрипты",
           "themeSetting": "Тема көйләүләре",
-          "layoutSetting": "Расположение көйләүләре",
-          "misc": "Өстәмә көйләүләр",
           "hotkeySetting": "Клавиатура төймәләре (hotkey) көйләүләре"
         }
       },
       "advanced": {
-        "title": "Verge Киңәйтелгән көйләүләр",
         "tooltips": {
           "backupInfo": "WebDAV аша конфигурация файлын саклауны хуплый",
           "openConfDir": "Әгәр программада хаталар чыкса, бу папкадагы файлларны саклап калыгыз да, аннары барысын да бетереп, программаны яңадан башлагыз",
@@ -246,7 +260,6 @@
           "commonTrayIcon": "Гомуми трей иконкасы",
           "systemProxyTrayIcon": "Системалы прокси иконкасы",
           "tunTrayIcon": "Tun (виртуаль адаптер) иконкасы",
-          "enableTrayIcon": "Enable Tray Icon",
           "enableTraySpeed": "Трей скоростьне үстерү",
           "pauseRenderTrafficStatsOnBlur": "Фокус югалганда трафик статистикасын сызуны туктатып тору"
         },
@@ -405,7 +418,6 @@
       }
     },
     "misc": {
-      "title": "Өстәмә көйләүләр",
       "fields": {
         "appLogLevel": "Кушымта журналы дәрәҗәсе",
         "appLogMaxSize": "App Log Max Size",
@@ -652,6 +664,15 @@
         "ipAddress": "IP адресы",
         "macAddress": "MAC адресы"
       }
+    },
+    "latency": {
+      "title": "Тоткарлыкны тикшерү"
+    },
+    "appLogs": {
+      "title": "Кушымта журналлары"
+    },
+    "tray": {
+      "title": "Трей"
     }
   },
   "feedback": {
@@ -722,5 +743,64 @@
     "back": "Нәтиҗәләргә кайту",
     "results": "Эзләү нәтиҗәләре",
     "empty": "Көйләүләр табылмады"
+  },
+  "coverage": {
+    "title": "Who goes through this Mac?",
+    "home": "The whole home",
+    "homeText": "This Mac, and every device that uses it as its router",
+    "mac": "Only this Mac",
+    "macText": "Everything on this Mac, but no other device",
+    "none": "Nothing",
+    "noneText": "Except what you point at port {{port}} yourself",
+    "untilRestart": "The other devices lose their internet when this Mac restarts.",
+    "keep": "Keep it on",
+    "offTitle": "Cut off the other devices?",
+    "offText": "Devices that use this Mac as their router stop going through the proxy, and can lose their internet, until you choose “The whole home” again.",
+    "offConfirm": "Cut them off",
+    "macAppsText": "Only apps that follow the system proxy. Choose it again to cover everything"
+  },
+  "main": {
+    "startingUp": "Starting up",
+    "openAtLogin": "Open when this Mac starts",
+    "showWindow": "Show the window when it opens",
+    "look": "Look",
+    "colors": "Colors",
+    "goBack": "Go back to saved settings",
+    "lastSaved": "Last saved {{time}}",
+    "neverSaved": "Nothing saved yet",
+    "testsText": "Your address, speed, and which services open",
+    "expertText": "DNS, ports, core, shortcuts, files"
+  },
+  "expert": {
+    "groups": {
+      "ways": "Ways into the proxy",
+      "addresses": "Names and addresses",
+      "places": "Places"
+    },
+    "actions": {
+      "open": "Open",
+      "copy": "Copy",
+      "export": "Export",
+      "quit": "Quit",
+      "update": "Update",
+      "install": "Install",
+      "uninstall": "Uninstall",
+      "remove": "Remove"
+    },
+    "rightAway": "Takes effect right away",
+    "tun": "Catches all traffic, through a virtual network card",
+    "systemProxy": "Asks apps to use the proxy. Not needed while TUN is on",
+    "ports": "Where apps and devices reach the proxy",
+    "allowLan": "Other devices can use the port above as their proxy",
+    "dns": "Replaces the DNS settings of the source in use",
+    "dnsOverride": "Only for the source in use. Takes effect right away",
+    "interfaces": "This Mac's network cards and addresses",
+    "tunnels": "Send a local port to a fixed address",
+    "latency": "The test address, and how often to test",
+    "logLevel": "How much the core writes to its log",
+    "unifiedDelay": "Tests twice, so different kinds of places compare fairly",
+    "configFolder": "If the app misbehaves: back up this folder, empty it, then restart",
+    "copyEnv": "For one terminal window. Choose your shell",
+    "noScript": "None"
   }
 }

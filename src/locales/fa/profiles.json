@@ -20,7 +20,6 @@
       "title": "Batch Operations"
     },
     "importForm": {
-      "placeholder": "آدرس پروفایل",
       "actions": {
         "paste": "چسباندن"
       }
@@ -58,7 +57,10 @@
         "forceRefreshStaleData": "داده‌های پروفایل در دسترس نیست؛ برای به‌روزرسانی اجباری کلیک کنید"
       }
     },
-    "title": "پروفایل‌ها"
+    "title": "پروفایل‌ها",
+    "sections": {
+      "allProfiles": "اعمال بر همه پروفایل‌ها"
+    }
   },
   "components": {
     "card": {
@@ -88,10 +90,6 @@
       "global": {
         "merge": "Global Extend Config",
         "script": "Global Extend Script"
-      },
-      "chips": {
-        "merge": "Merge",
-        "script": "Script"
       }
     },
     "profileItem": {

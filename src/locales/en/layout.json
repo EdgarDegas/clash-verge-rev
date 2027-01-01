@@ -8,8 +8,12 @@
         "connections": "Connections",
         "rules": "Rules",
         "logs": "Logs",
-        "unlock": "Test",
-        "settings": "Settings"
+        "settings": "Settings",
+        "activity": "Activity",
+        "now": "Now",
+        "devices": "Devices",
+        "routes": "Routes",
+        "sources": "Sources"
       },
       "menu": {
         "reorderMode": "Menu reorder mode",
@@ -18,7 +22,8 @@
         "lock": "Lock menu order",
         "collapseNavBar": "Collapse navigation bar",
         "expandNavBar": "Expand navigation bar"
-      }
+      },
+      "label": "Pages"
     },
     "serviceMigration": {
       "locationRefusedMessage": "The service cannot start the core because its installation path or directory permissions failed a security check. Reinstall the service to restore its files and permissions, then try again. Windows may ask for administrator approval.",

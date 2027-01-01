@@ -20,7 +20,6 @@
       "title": "批量操作"
     },
     "importForm": {
-      "placeholder": "订阅文件链接",
       "actions": {
         "paste": "粘贴"
       }
@@ -58,7 +57,10 @@
         "forceRefreshStaleData": "订阅数据异常，点击强制刷新"
       }
     },
-    "title": "订阅"
+    "title": "订阅",
+    "sections": {
+      "allProfiles": "对所有订阅生效"
+    }
   },
   "components": {
     "card": {
@@ -88,10 +90,6 @@
       "global": {
         "merge": "全局扩展覆写配置",
         "script": "全局扩展脚本"
-      },
-      "chips": {
-        "merge": "Merge",
-        "script": "Script"
       }
     },
     "profileItem": {

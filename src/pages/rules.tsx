@@ -1,4 +1,3 @@
-import { Box } from '@mui/material'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -51,37 +50,24 @@ const RulesPage = () => {
 
   return (
     <BasePage
+      back="/routes"
       full
-      title={t('rules.page.title')}
+      title={t('home.now.routes.allRules')}
       contentStyle={{
         height: '100%',
         display: 'flex',
         flexDirection: 'column',
         overflow: 'auto',
       }}
-      header={
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-          <ProviderButton />
-        </Box>
-      }
-    >
-      <Box
-        sx={{
-          pt: 1,
-          mb: 0.5,
-          mx: '10px',
-          height: '36px',
-          display: 'flex',
-          alignItems: 'center',
-        }}
-      >
+      header={<ProviderButton />}
+      toolbar={
         <BaseSearchBox
           defaultValue={searchState.text}
           {...searchState}
           onSearch={onSearch}
         />
-      </Box>
-
+      }
+    >
       {filteredRules && filteredRules.length > 0 ? (
         <>
           <VirtualList

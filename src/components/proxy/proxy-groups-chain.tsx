@@ -10,7 +10,6 @@ import {
   Snackbar,
   Typography,
 } from '@mui/material'
-import { useTheme } from '@mui/material/styles'
 import {
   type Key,
   type MouseEvent,
@@ -205,7 +204,7 @@ function GroupSelectMenu({
             <Typography variant="body2" sx={{ fontWeight: 500 }}>
               {group.name}
             </Typography>
-            <Typography variant="caption" color="text.secondary">
+            <Typography variant="caption" color="textSecondary">
               {group.type} · {nodeCountLabel(group.members.length)}
             </Typography>
           </Box>
@@ -214,7 +213,7 @@ function GroupSelectMenu({
 
       {groups.length === 0 && (
         <MenuItem disabled>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" color="textSecondary">
             {emptyText}
           </Typography>
         </MenuItem>
@@ -250,9 +249,7 @@ function ProxyVirtualList({
   onHeadState: (groupName: string, patch: Partial<HeadState>) => void
   onChangeProxy: (group: ProxyGroupView, member: ResolvedProxyMember) => void
 }) {
-  const theme = useTheme()
-  const stickyBackground =
-    theme.palette.mode === 'dark' ? '#1e1f27' : 'var(--background-color)'
+  const stickyBackground = 'var(--background-color)'
 
   return (
     <div ref={parentRef} style={{ height, overflow: 'auto' }}>

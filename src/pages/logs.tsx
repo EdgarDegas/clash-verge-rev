@@ -15,11 +15,14 @@ import {
   VirtualList,
   type VirtualListHandle,
 } from '@/components/base'
+import { PageTabs } from '@/components/layout/page-tabs'
 import LogItem from '@/components/log/log-item'
 import { useClashLog } from '@/hooks/use-clash-log'
 import { useLogData } from '@/hooks/use-log-data'
 import { usePageSearch } from '@/hooks/use-page-search'
 import { useVisibility } from '@/hooks/use-visibility'
+
+import { activityTabs } from './_navigation-meta'
 
 const LogPage = () => {
   const { t } = useTranslation()
@@ -88,8 +91,10 @@ const LogPage = () => {
 
   return (
     <BasePage
+      back="/devices"
       full
-      title={t('logs.page.title')}
+      title={t('layout.components.navigation.tabs.activity')}
+      tabs={<PageTabs tabs={activityTabs} />}
       contentStyle={{
         height: '100%',
         display: 'flex',
@@ -97,7 +102,7 @@ const LogPage = () => {
         overflow: 'auto',
       }}
       header={
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <IconButton
             title={t(
               enableLog ? 'shared.actions.pause' : 'shared.actions.resume',
@@ -140,7 +145,7 @@ const LogPage = () => {
 
           <Button
             size="small"
-            variant="contained"
+            variant="outlined"
             onClick={() => {
               refreshGetClashLog(true)
             }}
@@ -149,36 +154,36 @@ const LogPage = () => {
           </Button>
         </Box>
       }
+      toolbar={
+        <>
+          <BaseStyledSelect
+            value={logState}
+            onChange={(e) => handleLogLevelChange(e.target.value as LogFilter)}
+          >
+            <MenuItem value="all">{t('shared.filters.logLevels.all')}</MenuItem>
+            <MenuItem value="debug">
+              {t('shared.filters.logLevels.debug')}
+            </MenuItem>
+            <MenuItem value="info">
+              {t('shared.filters.logLevels.info')}
+            </MenuItem>
+            <MenuItem value="warn">
+              {t('shared.filters.logLevels.warn')}
+            </MenuItem>
+            <MenuItem value="err">
+              {t('shared.filters.logLevels.error')}
+            </MenuItem>
+          </BaseStyledSelect>
+          <Box sx={{ flex: '1 1 160px', display: 'flex' }}>
+            <BaseSearchBox
+              defaultValue={searchState.text}
+              {...searchState}
+              onSearch={onSearch}
+            />
+          </Box>
+        </>
+      }
     >
-      <Box
-        sx={{
-          pt: 1,
-          mb: 0.5,
-          mx: '10px',
-          height: '39px',
-          display: 'flex',
-          alignItems: 'center',
-        }}
-      >
-        <BaseStyledSelect
-          value={logState}
-          onChange={(e) => handleLogLevelChange(e.target.value as LogFilter)}
-        >
-          <MenuItem value="all">{t('shared.filters.logLevels.all')}</MenuItem>
-          <MenuItem value="debug">
-            {t('shared.filters.logLevels.debug')}
-          </MenuItem>
-          <MenuItem value="info">{t('shared.filters.logLevels.info')}</MenuItem>
-          <MenuItem value="warn">{t('shared.filters.logLevels.warn')}</MenuItem>
-          <MenuItem value="err">{t('shared.filters.logLevels.error')}</MenuItem>
-        </BaseStyledSelect>
-        <BaseSearchBox
-          defaultValue={searchState.text}
-          {...searchState}
-          onSearch={onSearch}
-        />
-      </Box>
-
       {filterLogs.length > 0 ? (
         <VirtualList
           ref={virtuosoRef}

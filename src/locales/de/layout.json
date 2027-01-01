@@ -8,8 +8,12 @@
         "connections": "Verbindungen",
         "rules": "Regeln",
         "logs": "Protokolle",
-        "unlock": "Testen",
-        "settings": "Einstellungen"
+        "settings": "Einstellungen",
+        "activity": "Aktivität",
+        "now": "Now",
+        "devices": "Devices",
+        "routes": "Routes",
+        "sources": "Sources"
       },
       "menu": {
         "reorderMode": "Menü neu anordnen",
@@ -18,7 +22,8 @@
         "lock": "Menüreihenfolge sperren",
         "collapseNavBar": "Navigationsleiste einklappen",
         "expandNavBar": "Navigationsleiste ausklappen"
-      }
+      },
+      "label": "Pages"
     },
     "serviceMigration": {
       "locationRefusedMessage": "Der Dienst kann den Kern nicht starten, da sein Installationspfad oder die Verzeichnisberechtigungen die Sicherheitsprüfung nicht bestanden haben. Installieren Sie den Dienst erneut, um Dateien und Berechtigungen wiederherzustellen, und versuchen Sie es erneut. Windows kann eine Administratorbestätigung anfordern.",

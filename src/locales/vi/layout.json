@@ -8,8 +8,12 @@
         "connections": "Kết nối",
         "rules": "Quy tắc",
         "logs": "Nhật ký",
-        "unlock": "Kiểm tra",
-        "settings": "Cài đặt"
+        "settings": "Cài đặt",
+        "activity": "Hoạt động",
+        "now": "Now",
+        "devices": "Devices",
+        "routes": "Routes",
+        "sources": "Sources"
       },
       "menu": {
         "reorderMode": "Chế độ sắp xếp menu",
@@ -18,7 +22,8 @@
         "lock": "Khoá thứ tự menu",
         "collapseNavBar": "Thu gọn thanh điều hướng",
         "expandNavBar": "Mở rộng thanh điều hướng"
-      }
+      },
+      "label": "Pages"
     },
     "serviceMigration": {
       "locationRefusedMessage": "Dịch vụ không thể khởi chạy core vì đường dẫn cài đặt hoặc quyền của thư mục không vượt qua bước kiểm tra an toàn. Hãy cài lại dịch vụ để khôi phục tệp và quyền, sau đó thử lại. Windows có thể sẽ hỏi quyền quản trị viên.",

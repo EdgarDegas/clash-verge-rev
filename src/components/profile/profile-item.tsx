@@ -3,6 +3,7 @@ import {
   CheckBoxOutlineBlankRounded,
   CheckBoxRounded,
   DragIndicatorRounded,
+  MoreVertRounded,
   RefreshRounded,
 } from '@mui/icons-material'
 import {
@@ -85,6 +86,13 @@ const menuLabels: Record<string, TranslationKey> = {
 } as const
 
 const EMPTY_CONTEXT_MENU: ContextMenuItem[] = []
+
+/** A divider separates each of these from the entry before it. */
+const MENU_SECTION_STARTS = new Set<string | undefined>([
+  menuLabels.editInfo,
+  menuLabels.update,
+  menuLabels.delete,
+])
 
 export interface ProfileItemProps {
   id: string
@@ -264,7 +272,6 @@ const ProfileItemBase = (props: ProfileItemProps) => {
   }, [completedUpdateRevision, fetchNextUpdateTime])
 
   const hasUrl = !!itemData.url
-  const hasExtra = !!extra // only subscription url has extra info
   const hasHome = !!itemData.home // only subscription url has home page
 
   const { upload = 0, download = 0, total = 0 } = extra ?? {}
@@ -726,44 +733,58 @@ const ProfileItemBase = (props: ProfileItemProps) => {
 
             <Typography
               sx={{
-                width: batchMode ? 'calc(100% - 56px)' : 'calc(100% - 36px)',
-                fontSize: '18px',
-                fontWeight: '600',
+                flex: 1,
+                minWidth: 0,
+                fontSize: '17px',
+                fontWeight: '680',
                 lineHeight: '26px',
               }}
-              variant="h6"
               component="h2"
               noWrap
               title={name!}
             >
               {name}
             </Typography>
-          </Box>
 
-          {hasUrl && (
+            {hasUrl && (
+              <IconButton
+                title={t('shared.actions.refresh')}
+                aria-label={t('shared.actions.refresh')}
+                sx={{
+                  p: '3px',
+                  animation: loading ? `1s linear infinite ${round}` : 'none',
+                }}
+                size="small"
+                color="inherit"
+                disabled={loading}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  if (activating || loading) {
+                    return
+                  }
+                  onUpdate(1)
+                }}
+              >
+                <RefreshRounded fontSize="small" />
+              </IconButton>
+            )}
             <IconButton
-              title={t('shared.actions.refresh')}
-              sx={{
-                position: 'absolute',
-                p: '3px',
-                top: -1,
-                right: -5,
-                animation: loading ? `1s linear infinite ${round}` : 'none',
-              }}
+              title={t('shared.actions.more')}
+              aria-label={t('shared.actions.more')}
+              aria-haspopup="menu"
+              sx={{ p: '3px', mr: '-6px' }}
               size="small"
               color="inherit"
-              disabled={loading}
               onClick={(e) => {
                 e.stopPropagation()
-                if (activating || loading) {
-                  return
-                }
-                onUpdate(1)
+                const { bottom, left } = e.currentTarget.getBoundingClientRect()
+                setPosition({ top: bottom, left })
+                setAnchorEl(e.currentTarget)
               }}
             >
-              <RefreshRounded color="inherit" />
+              <MoreVertRounded fontSize="small" />
             </IconButton>
-          )}
+          </Box>
         </Box>
         <Box sx={boxStyle}>
           {
@@ -827,25 +848,42 @@ const ProfileItemBase = (props: ProfileItemProps) => {
             </>
           }
         </Box>
-        {hasExtra ? (
-          <Box sx={{ ...boxStyle, fontSize: 14 }}>
-            <span title={t('shared.labels.usedTotal')}>
-              {parseTraffic(upload + download)} / {parseTraffic(total)}
-            </span>
-            <span title={t('shared.labels.expireTime')}>{expire}</span>
-          </Box>
-        ) : (
-          <Box sx={{ ...boxStyle, fontSize: 12, justifyContent: 'flex-end' }}>
+        {total > 0 && (
+          <LinearProgress
+            variant="determinate"
+            aria-label={t('shared.labels.usedTotal')}
+            value={100 - progress}
+            sx={{
+              my: 1,
+              height: 9,
+              borderRadius: '5px',
+              bgcolor: 'var(--line-color)',
+              '& .MuiLinearProgress-bar': { borderRadius: '5px' },
+            }}
+          />
+        )}
+        <Box sx={{ ...boxStyle, fontSize: 14 }}>
+          {total > 0 ? (
+            <Typography
+              component="span"
+              sx={{ fontSize: 14, fontWeight: 620, color: 'text.primary' }}
+            >
+              {t('home.now.sources.left', {
+                left: parseTraffic(Math.max(0, total - upload - download)).join(
+                  ' ',
+                ),
+                total: parseTraffic(total).join(' '),
+              })}
+            </Typography>
+          ) : (
             <span title={t('shared.labels.updateTime')}>
               {parseExpire(updated!)}
             </span>
-          </Box>
-        )}
-        <LinearProgress
-          variant="determinate"
-          value={progress}
-          style={{ opacity: total > 0 ? 1 : 0 }}
-        />
+          )}
+          {!!extra?.expire && (
+            <span>{t('home.now.sources.ends', { date: expire })}</span>
+          )}
+        </Box>
       </ProfileBox>
 
       <Menu
@@ -861,11 +899,12 @@ const ProfileItemBase = (props: ProfileItemProps) => {
           e.preventDefault()
         }}
       >
-        {menuItems.map((item) => (
+        {menuItems.map((item, index) => (
           <MenuItem
             key={item.label}
             onClick={item.handler}
             disabled={item.disabled}
+            divider={MENU_SECTION_STARTS.has(menuItems[index + 1]?.label)}
             sx={[
               {
                 minWidth: 120,

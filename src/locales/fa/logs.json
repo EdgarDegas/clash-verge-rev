@@ -1,7 +1,4 @@
 {
-  "page": {
-    "title": "لاگ‌ها"
-  },
   "actions": {
     "showDescending": "Newest first",
     "showAscending": "Oldest first"

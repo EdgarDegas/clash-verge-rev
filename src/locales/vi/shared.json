@@ -24,7 +24,9 @@
     "clear": "Xoá sạch",
     "previous": "Trước",
     "next": "Tiếp",
-    "check": "Kiểm tra"
+    "check": "Kiểm tra",
+    "more": "Thêm",
+    "back": "Back"
   },
   "labels": {
     "updateAt": "Cập nhật lúc",
@@ -95,7 +97,6 @@
       "importSuccess": "Đã nhập cấu hình thành công",
       "importSubscriptionSuccess": "Đã nhập đăng ký thành công",
       "importWithClashProxy": "Đã nhập cấu hình qua proxy Clash",
-      "updateAvailable": "Có bản cập nhật",
       "saved": "Đã lưu thành công",
       "common": {
         "copySuccess": "Sao chép thành công",

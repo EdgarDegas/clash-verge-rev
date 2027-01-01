@@ -20,7 +20,6 @@
       "title": "Thao tác hàng loạt"
     },
     "importForm": {
-      "placeholder": "URL cấu hình",
       "actions": {
         "paste": "Dán"
       }
@@ -58,7 +57,10 @@
         "forceRefreshStaleData": "Dữ liệu cấu hình không khả dụng; bấm để làm mới cưỡng bức"
       }
     },
-    "title": "Cấu hình"
+    "title": "Cấu hình",
+    "sections": {
+      "allProfiles": "Áp dụng cho mọi hồ sơ"
+    }
   },
   "components": {
     "card": {
@@ -88,10 +90,6 @@
       "global": {
         "merge": "Cấu hình mở rộng toàn cục",
         "script": "Script mở rộng toàn cục"
-      },
-      "chips": {
-        "merge": "Gộp",
-        "script": "Script"
       }
     },
     "profileItem": {

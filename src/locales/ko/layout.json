@@ -8,8 +8,12 @@
         "connections": "연결",
         "rules": "규칙",
         "logs": "로그",
-        "unlock": "테스트",
-        "settings": "설정"
+        "settings": "설정",
+        "activity": "활동",
+        "now": "Now",
+        "devices": "Devices",
+        "routes": "Routes",
+        "sources": "Sources"
       },
       "menu": {
         "reorderMode": "메뉴 재정렬 모드",
@@ -18,7 +22,8 @@
         "lock": "메뉴 순서 잠금",
         "collapseNavBar": "Collapse navigation bar",
         "expandNavBar": "Expand navigation bar"
-      }
+      },
+      "label": "Pages"
     },
     "serviceMigration": {
       "locationRefusedMessage": "서비스 설치 경로나 폴더 권한이 보안 검사를 통과하지 못해 코어를 시작할 수 없습니다. 서비스를 다시 설치하여 파일과 권한을 복원한 후 다시 시도하세요. Windows에서 관리자 승인을 요청할 수 있습니다.",

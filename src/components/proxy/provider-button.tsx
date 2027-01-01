@@ -262,7 +262,7 @@ export const ProviderButton = () => {
 
                         <Typography
                           variant="body2"
-                          color="text.secondary"
+                          color="textSecondary"
                           noWrap
                         >
                           <small>{t('shared.labels.updateAt')}: </small>

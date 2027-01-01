@@ -1,5 +1,5 @@
-import { LanOutlined, LanRounded, WarningRounded } from '@mui/icons-material'
-import { Box, Button, ButtonGroup, Typography } from '@mui/material'
+import { CloseRounded, WarningRounded } from '@mui/icons-material'
+import { Box, Button, Typography } from '@mui/material'
 import { useLockFn } from 'ahooks'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -9,6 +9,8 @@ import {
   BaseEmpty,
   BaseLoading,
   BasePage,
+  BaseSegmented,
+  OverflowMenu,
   TooltipIcon,
 } from '@/components/base'
 import { ProviderButton } from '@/components/proxy/provider-button'
@@ -118,6 +120,7 @@ const ProxyPage = () => {
 
   return (
     <BasePage
+      back="/routes"
       full
       contentStyle={{ height: '100%' }}
       title={
@@ -136,41 +139,45 @@ const ProxyPage = () => {
             />
           </Box>
         ) : (
-          t('proxies.page.title.default')
+          t('home.now.routes.allPlaces')
         )
       }
       header={
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <ProviderButton />
 
-          <ButtonGroup size="small">
-            {CLASH_MODES.map((mode) => (
-              <Button
-                key={mode}
-                variant={mode === currentMode ? 'contained' : 'outlined'}
-                onClick={() => onChangeMode(mode)}
-                sx={{ textTransform: 'capitalize' }}
-              >
-                {t(`proxies.page.modes.${mode}`)}
-              </Button>
-            ))}
-          </ButtonGroup>
+          {isChainMode && (
+            <Button
+              size="small"
+              variant="outlined"
+              color="warning"
+              startIcon={<CloseRounded />}
+              onClick={onToggleChainMode}
+            >
+              {t('proxies.page.actions.toggleChain')}
+            </Button>
+          )}
 
-          <Button
-            size="small"
-            variant={isChainMode ? 'contained' : 'outlined'}
-            onClick={onToggleChainMode}
-            sx={{ ml: 1 }}
-            startIcon={
-              isChainMode ? (
-                <LanRounded fontSize="small" />
-              ) : (
-                <LanOutlined fontSize="small" />
-              )
-            }
-          >
-            {t('proxies.page.actions.toggleChain')}
-          </Button>
+          <BaseSegmented
+            ariaLabel={t('home.page.cards.proxyMode')}
+            value={currentMode}
+            options={CLASH_MODES.map((mode) => ({
+              value: mode,
+              label: t(`proxies.page.modes.${mode}`),
+            }))}
+            onChange={onChangeMode}
+          />
+
+          {!isChainMode && (
+            <OverflowMenu
+              items={[
+                {
+                  label: `${t('proxies.page.actions.toggleChain')}…`,
+                  onClick: onToggleChainMode,
+                },
+              ]}
+            />
+          )}
         </Box>
       }
     >

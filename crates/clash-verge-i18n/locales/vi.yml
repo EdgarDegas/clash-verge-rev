@@ -32,6 +32,7 @@ notifications:
 service:
   adminInstallPrompt: Cài dịch vụ Clash Verge cần quyền quản trị viên.
   adminUninstallPrompt: Gỡ dịch vụ Clash Verge cần quyền quản trị viên.
+  adminForwardingPrompt: Changing network sharing requires administrator privileges.
 core:
   alreadyRunning: 'Không thể khởi động core: đã có một tiến trình core đang chạy. Hãy đóng ứng dụng liên quan hoặc dừng tiến trình còn sót lại rồi thử lại. Nếu lỗi vẫn tiếp diễn, hãy khởi động lại máy tính.'
 launchGuard:

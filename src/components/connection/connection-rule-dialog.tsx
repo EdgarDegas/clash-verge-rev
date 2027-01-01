@@ -406,7 +406,7 @@ export function ConnectionRuleDialog({
           </RadioGroup>
         )}
         {(kind === 'source' || kind === 'destination') && (
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+          <Typography variant="body2" color="textSecondary" sx={{ mt: 1 }}>
             {t(
               kind === 'source'
                 ? 'connections.ruleDialog.sourceHint'
@@ -415,7 +415,7 @@ export function ConnectionRuleDialog({
           </Typography>
         )}
         {kind === 'process' && (
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+          <Typography variant="body2" color="textSecondary" sx={{ mt: 1 }}>
             {selected?.type === 'PROCESS-PATH'
               ? t('connections.ruleDialog.processPathHint')
               : t('connections.ruleDialog.processNameHint')}
@@ -477,7 +477,7 @@ export function ConnectionRuleDialog({
         )}
         <Typography
           variant="caption"
-          color="text.secondary"
+          color="textSecondary"
           sx={{ display: 'block', mt: 2, overflowWrap: 'anywhere' }}
         >
           {t(
@@ -491,7 +491,7 @@ export function ConnectionRuleDialog({
         </Typography>
         <Typography
           variant="caption"
-          color="text.secondary"
+          color="textSecondary"
           sx={{ display: 'block' }}
         >
           {t('connections.ruleDialog.newConnections')}

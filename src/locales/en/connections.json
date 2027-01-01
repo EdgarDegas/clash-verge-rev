@@ -1,6 +1,6 @@
 {
   "page": {
-    "title": "Connections"
+    "closeAllConfirm": "{{count}} active connections will be closed. Most apps reconnect on their own."
   },
   "components": {
     "fields": {

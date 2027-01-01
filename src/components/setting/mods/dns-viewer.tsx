@@ -1,6 +1,5 @@
 import { RestartAltRounded } from '@mui/icons-material'
 import {
-  Alert,
   Box,
   Button,
   FormControl,
@@ -41,6 +40,7 @@ import { useThemeMode } from '@/services/states'
 import type { MonacoEditorInstance } from '@/types/monaco'
 import { MONACO_FONT_FAMILY } from '@/utils/font-family'
 
+import { DnsOverrideSwitch } from '../dns-override-switch'
 import { useSettingDialog } from '../settings-search-context'
 
 const Item = styled(ListItem)(() => ({
@@ -665,9 +665,7 @@ export function DnsViewer({ ref }: { ref?: Ref<DialogRef> }) {
           {t('shared.statuses.loading')}
         </Typography>
       )}
-      <Alert severity="info" sx={{ mb: 2 }}>
-        {t('settings.modals.dns.dialog.profileScope')}
-      </Alert>
+      <DnsOverrideSwitch />
       <Typography
         variant="body2"
         color="warning.main"

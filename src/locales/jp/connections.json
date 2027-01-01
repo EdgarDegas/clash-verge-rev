@@ -1,6 +1,6 @@
 {
   "page": {
-    "title": "接続"
+    "closeAllConfirm": "アクティブな接続 {{count}} 件を閉じます。ほとんどのアプリは自動的に再接続します。"
   },
   "components": {
     "fields": {

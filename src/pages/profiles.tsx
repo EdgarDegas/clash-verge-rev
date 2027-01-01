@@ -6,19 +6,12 @@ import {
 } from '@dnd-kit/react'
 import { isSortable } from '@dnd-kit/react/sortable'
 import {
-  CheckBoxOutlineBlankRounded,
-  CheckBoxRounded,
-  ClearRounded,
-  ContentPasteRounded,
-  DeleteRounded,
-  IndeterminateCheckBoxRounded,
-  LocalFireDepartmentRounded,
+  AddRounded,
   RefreshRounded,
-  TextSnippetOutlined,
+  SyncProblemRounded,
 } from '@mui/icons-material'
-import { Box, Button, Divider, Grid, IconButton, Stack } from '@mui/material'
+import { Box, Button, Grid, IconButton, Typography } from '@mui/material'
 import { getCurrentWindow } from '@tauri-apps/api/window'
-import { readText } from '@tauri-apps/plugin-clipboard-manager'
 import { readTextFile } from '@tauri-apps/plugin-fs'
 import { useLockFn } from 'ahooks'
 import { throttle } from 'lodash-es'
@@ -33,8 +26,9 @@ import {
 import { useTranslation } from 'react-i18next'
 
 import {
+  BaseEmpty,
   BasePage,
-  BaseStyledTextField,
+  OverflowMenu,
   type DialogRef,
 } from '@/components/base'
 import { ProfileItem } from '@/components/profile/profile-item'
@@ -63,7 +57,6 @@ import {
   subscribeProfileSwitch,
 } from '@/services/profiles'
 import { revalidateQuery, useQuery } from '@/services/query-client'
-import { useThemeMode } from '@/services/states'
 import {
   useProfileLoadingCache,
   useProfileUpdates,
@@ -80,14 +73,12 @@ const profilePointerSensor = PointerSensor.configure({
 
 const ProfilePage = () => {
   const { t } = useTranslation()
-  const [url, setUrl] = useState('')
   const [profileDndRevision, setProfileDndRevision] = useState(0)
   const [activatings, setActivatings] = useState<string[]>([])
   const profileSwitch = useSyncExternalStore(
     subscribeProfileSwitch,
     getProfileSwitch,
   )
-  const [loading, setLoading] = useState(false)
 
   const [batchMode, setBatchMode] = useState(false)
   const [selectedProfiles, setSelectedProfiles] = useState<Set<string>>(
@@ -181,19 +172,16 @@ const ProfilePage = () => {
     return [...new Set([profiles.current ?? ''])].filter(Boolean)
   }
 
-  const onImport = async () => {
-    if (!url) return
+  const onImport = async (url: string): Promise<boolean> => {
     if (!isValidUrl(url)) {
       showNotice.error('profiles.page.feedback.errors.invalidUrl')
-      return
+      return false
     }
-    setLoading(true)
 
     const prevCurrent = profiles.current
 
     const handleImportSuccess = async (noticeKey: string) => {
       showNotice.success(noticeKey)
-      setUrl('')
       await performRobustRefresh(prevCurrent)
     }
     try {
@@ -202,13 +190,14 @@ const ProfilePage = () => {
         errorNotice: false,
       })
       await handleImportSuccess('shared.feedback.notifications.importSuccess')
+      return true
     } catch (initialErr) {
       console.warn('[订阅导入] 首次导入失败:', initialErr)
 
       const initialDetail = errorDetail(initialErr)
       if (initialDetail.toLowerCase().includes('legacy tls')) {
         showNotice.error(initialErr)
-        return
+        return false
       }
 
       showNotice.info('profiles.page.feedback.notifications.importRetry')
@@ -227,14 +216,14 @@ const ProfilePage = () => {
         await handleImportSuccess(
           'shared.feedback.notifications.importWithClashProxy',
         )
+        return true
       } catch (retryErr) {
         showNotice.error(
           'profiles.page.feedback.notifications.importFail',
           retryErr,
         )
+        return false
       }
-    } finally {
-      setLoading(false)
     }
   }
 
@@ -421,11 +410,6 @@ const ProfilePage = () => {
     await runProfileUpdates(target)
   })
 
-  const onCopyLink = async () => {
-    const text = await readText()
-    if (text) setUrl(text)
-  }
-
   const toggleBatchMode = () => {
     setBatchMode(!batchMode)
     if (!batchMode) {
@@ -446,7 +430,7 @@ const ProfilePage = () => {
   }, [])
 
   // Item-grid callbacks stay identity-stable so ProfileItem's memo holds
-  // across unrelated page state (URL input keystrokes, switch spinners).
+  // across unrelated page state (switch spinners).
   // onEnhance/onDelete are useLockFn wrappers whose identity changes every
   // render, so they are read through refs here.
   const onEnhanceRef = useRef(onEnhance)
@@ -492,16 +476,6 @@ const ProfilePage = () => {
     )
   }
 
-  const getSelectionState = () => {
-    if (selectedProfiles.size === 0) {
-      return 'none'
-    } else if (selectedProfiles.size === profileItems.length) {
-      return 'all'
-    } else {
-      return 'partial'
-    }
-  }
-
   const deleteSelectedProfiles = useLockFn(async () => {
     if (selectedProfiles.size === 0) return
 
@@ -534,205 +508,113 @@ const ProfilePage = () => {
     }
   })
 
-  const mode = useThemeMode()
-  const isLight = mode === 'light'
-  const dividercolor = isLight
-    ? 'rgba(0, 0, 0, 0.06)'
-    : 'rgba(255, 255, 255, 0.06)'
-
   return (
     <BasePage
-      full
-      title={t('profiles.page.title')}
-      contentStyle={{ height: '100%' }}
+      title={t('layout.components.navigation.tabs.sources')}
+      subtitle={t('home.now.sources.intro')}
       header={
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-          {!batchMode ? (
-            <>
-              {/* Batch mode toggle button */}
+        batchMode ? (
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <Typography variant="body2" color="textSecondary" noWrap>
+              {t('profiles.page.batch.summary.selected')}{' '}
+              {selectedProfiles.size} {t('profiles.page.batch.summary.items')}
+            </Typography>
+            <Button
+              size="small"
+              onClick={isAllSelected() ? clearAllSelections : selectAllProfiles}
+            >
+              {isAllSelected()
+                ? t('profiles.page.batch.actions.deselectAll')
+                : t('profiles.page.batch.actions.selectAll')}
+            </Button>
+            <Button
+              size="small"
+              variant="contained"
+              color="error"
+              title={t('profiles.page.batch.actions.delete')}
+              onClick={deleteSelectedProfiles}
+              disabled={selectedProfiles.size === 0}
+            >
+              {t('shared.actions.delete')}
+            </Button>
+            <Button size="small" variant="outlined" onClick={toggleBatchMode}>
+              {t('profiles.page.batch.actions.done')}
+            </Button>
+          </Box>
+        ) : (
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            {(error || isStale) && (
               <IconButton
                 size="small"
-                color="inherit"
-                title={t('profiles.page.batch.title')}
-                onClick={toggleBatchMode}
-              >
-                <CheckBoxOutlineBlankRounded />
-              </IconButton>
-
-              <IconButton
-                size="small"
-                color="inherit"
-                title={t('profiles.page.actions.updateAll')}
-                onClick={onUpdateAll}
-              >
-                <RefreshRounded />
-              </IconButton>
-
-              <IconButton
-                size="small"
-                color="inherit"
-                title={t('profiles.page.actions.viewRuntimeConfig')}
-                onClick={() => configRef.current?.open()}
-              >
-                <TextSnippetOutlined />
-              </IconButton>
-
-              <IconButton
-                size="small"
-                color="primary"
-                title={t('profiles.page.actions.reactivate')}
-                onClick={() => onEnhance(true)}
-              >
-                <LocalFireDepartmentRounded />
-              </IconButton>
-
-              {/* 故障检测和紧急恢复按钮 */}
-              {(error || isStale) && (
-                <IconButton
-                  size="small"
-                  color="warning"
-                  title={t(
-                    'profiles.page.feedback.tooltips.forceRefreshStaleData',
-                  )}
-                  onClick={onEmergencyRefresh}
-                  sx={{
-                    animation: 'pulse 2s infinite',
-                    '@keyframes pulse': {
-                      '0%': { opacity: 1 },
-                      '50%': { opacity: 0.5 },
-                      '100%': { opacity: 1 },
-                    },
-                  }}
-                >
-                  <ClearRounded />
-                </IconButton>
-              )}
-            </>
-          ) : (
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <IconButton
-                size="small"
-                color="inherit"
-                title={
-                  isAllSelected()
-                    ? t('profiles.page.batch.actions.deselectAll')
-                    : t('profiles.page.batch.actions.selectAll')
-                }
-                onClick={
-                  isAllSelected() ? clearAllSelections : selectAllProfiles
-                }
-              >
-                {getSelectionState() === 'all' ? (
-                  <CheckBoxRounded />
-                ) : getSelectionState() === 'partial' ? (
-                  <IndeterminateCheckBoxRounded />
-                ) : (
-                  <CheckBoxOutlineBlankRounded />
+                color="warning"
+                title={t(
+                  'profiles.page.feedback.tooltips.forceRefreshStaleData',
                 )}
-              </IconButton>
-              <IconButton
-                size="small"
-                color="error"
-                title={t('profiles.page.batch.actions.delete')}
-                onClick={deleteSelectedProfiles}
-                disabled={selectedProfiles.size === 0}
+                aria-label={t(
+                  'profiles.page.feedback.tooltips.forceRefreshStaleData',
+                )}
+                onClick={onEmergencyRefresh}
               >
-                <DeleteRounded />
+                <SyncProblemRounded />
               </IconButton>
-              <Button size="small" variant="outlined" onClick={toggleBatchMode}>
-                {t('profiles.page.batch.actions.done')}
-              </Button>
-              <Box
-                sx={{ flex: 1, textAlign: 'right', color: 'text.secondary' }}
-              >
-                {t('profiles.page.batch.summary.selected')}{' '}
-                {selectedProfiles.size} {t('profiles.page.batch.summary.items')}
-              </Box>
-            </Box>
-          )}
-        </Box>
+            )}
+            <Button
+              size="small"
+              variant="outlined"
+              startIcon={<RefreshRounded />}
+              title={t('profiles.page.actions.updateAll')}
+              disabled={!profileItems.some((item) => item.type === 'remote')}
+              onClick={onUpdateAll}
+            >
+              {t('proxies.page.provider.actions.updateAll')}
+            </Button>
+            <Button
+              size="small"
+              variant="contained"
+              startIcon={<AddRounded />}
+              onClick={() => viewerRef.current?.create()}
+            >
+              {t('home.now.sources.add')}
+            </Button>
+            <OverflowMenu
+              items={[
+                {
+                  label: t('profiles.page.batch.title'),
+                  onClick: toggleBatchMode,
+                  disabled: profileItems.length === 0,
+                },
+                {
+                  label: t('profiles.page.actions.reactivate'),
+                  onClick: () => void onEnhance(true),
+                },
+                {
+                  label: t('profiles.page.actions.viewRuntimeConfig'),
+                  onClick: () => configRef.current?.open(),
+                },
+              ]}
+            />
+          </Box>
+        )
       }
     >
-      <Stack
-        direction="row"
-        spacing={1}
-        sx={{
-          pt: 1,
-          mb: 0.5,
-          mx: '10px',
-          height: '36px',
-          display: 'flex',
-          alignItems: 'center',
-        }}
-      >
-        <BaseStyledTextField
-          value={url}
-          variant="outlined"
-          onChange={(e) => setUrl(e.target.value)}
-          onKeyDown={(event) => {
-            if (event.key !== 'Enter' || event.nativeEvent.isComposing) {
-              return
+      {profileItems.length === 0 ? (
+        <Box sx={{ py: 6 }}>
+          <BaseEmpty
+            textKey="proxies.page.empty.noSubscriptions.title"
+            extra={
+              <Button
+                size="small"
+                variant="contained"
+                startIcon={<AddRounded />}
+                sx={{ mt: 2 }}
+                onClick={() => viewerRef.current?.create()}
+              >
+                {t('home.now.sources.add')}
+              </Button>
             }
-            if (!url || loading) {
-              return
-            }
-            event.preventDefault()
-            void onImport()
-          }}
-          placeholder={t('profiles.page.importForm.placeholder')}
-          slotProps={{
-            input: {
-              sx: { pr: 1 },
-              endAdornment: !url ? (
-                <IconButton
-                  size="small"
-                  sx={{ p: 0.5 }}
-                  title={t('profiles.page.importForm.actions.paste')}
-                  onClick={onCopyLink}
-                >
-                  <ContentPasteRounded fontSize="inherit" />
-                </IconButton>
-              ) : (
-                <IconButton
-                  size="small"
-                  sx={{ p: 0.5 }}
-                  title={t('shared.actions.clear')}
-                  onClick={() => setUrl('')}
-                >
-                  <ClearRounded fontSize="inherit" />
-                </IconButton>
-              ),
-            },
-          }}
-        />
-        <Button
-          disabled={!url}
-          loading={loading}
-          variant="contained"
-          size="small"
-          sx={{ borderRadius: '6px' }}
-          onClick={onImport}
-        >
-          {t('profiles.page.actions.import')}
-        </Button>
-        <Button
-          variant="contained"
-          size="small"
-          sx={{ borderRadius: '6px' }}
-          onClick={() => viewerRef.current?.create()}
-        >
-          {t('shared.actions.new')}
-        </Button>
-      </Stack>
-
-      <Box
-        sx={{
-          pl: '10px',
-          pr: '10px',
-          height: 'calc(100% - 48px)',
-          overflowY: 'auto',
-        }}
-      >
+          />
+        </Box>
+      ) : (
         <DragDropProvider
           key={profileDndRevision}
           sensors={[profilePointerSensor, KeyboardSensor]}
@@ -740,14 +622,10 @@ const ProfilePage = () => {
         >
           <Box
             sx={{
-              mb: 1.5,
               display: 'grid',
-              overflow: 'hidden',
-              // Up to 4 columns until a column would pass 480px, then more; 24px is the 3 gaps from `gap: 1`.
-              gridTemplateColumns:
-                'repeat(auto-fill, minmax(clamp(260px, calc((100% - 24px) / 4), 480px), 1fr))',
               gap: 1,
-              px: 0.5,
+              // The fill of the chosen row reaches past the text, the text lines up.
+              mx: -1.5,
             }}
           >
             {profileItems.map((item, index) => (
@@ -780,40 +658,41 @@ const ProfilePage = () => {
             ))}
           </Box>
         </DragDropProvider>
-        <Divider
-          variant="middle"
-          flexItem
-          sx={{ width: `calc(100% - 32px)`, borderColor: dividercolor }}
-        ></Divider>
-        <Box sx={{ mt: 1.5, mb: '10px' }}>
-          <Grid container spacing={{ xs: 1, lg: 1 }}>
-            <Grid size={{ xs: 12, sm: 6, md: 6, lg: 6 }}>
-              <ProfileMore
-                id="Merge"
-                onSave={async (prev, curr) => {
-                  if (prev !== curr) {
-                    await onEnhance(false)
-                  }
-                }}
-              />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6, md: 6, lg: 6 }}>
-              <ProfileMore
-                id="Script"
-                logInfo={chainLogs['Script']}
-                onSave={async (prev, curr) => {
-                  if (prev !== curr) {
-                    await onEnhance(false)
-                  }
-                }}
-              />
-            </Grid>
-          </Grid>
-        </Box>
-      </Box>
+      )}
+
+      <Typography
+        component="h2"
+        sx={{ mt: 4, mb: 1, fontSize: 17, fontWeight: 680 }}
+      >
+        {t('profiles.page.sections.allProfiles')}
+      </Typography>
+      <Grid container spacing={1.5}>
+        <Grid size={{ xs: 12, sm: 6, md: 6, lg: 6 }}>
+          <ProfileMore
+            id="Merge"
+            onSave={async (prev, curr) => {
+              if (prev !== curr) {
+                await onEnhance(false)
+              }
+            }}
+          />
+        </Grid>
+        <Grid size={{ xs: 12, sm: 6, md: 6, lg: 6 }}>
+          <ProfileMore
+            id="Script"
+            logInfo={chainLogs['Script']}
+            onSave={async (prev, curr) => {
+              if (prev !== curr) {
+                await onEnhance(false)
+              }
+            }}
+          />
+        </Grid>
+      </Grid>
 
       <ProfileViewer
         ref={viewerRef}
+        onImport={onImport}
         onChange={async (isActivating) => {
           mutateProfiles()
           if (isActivating) {

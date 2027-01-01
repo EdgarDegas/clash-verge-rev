@@ -1,4 +1,10 @@
-import { alpha, createTheme, Theme as MuiTheme, Shadows } from '@mui/material'
+import {
+  alpha,
+  createTheme,
+  Theme as MuiTheme,
+  Shadows,
+  ThemeOptions,
+} from '@mui/material'
 import {
   getCurrentWebviewWindow,
   WebviewWindow,
@@ -10,6 +16,66 @@ import { useVerge } from '@/hooks/use-verge'
 import { defaultDarkTheme, defaultTheme } from '@/pages/_theme'
 import { useSetThemeMode, useThemeMode } from '@/services/states'
 import getSystem from '@/utils/get-system'
+
+/** Surfaces and lines of the app; route colours are told apart by colour-blind readers too. */
+const SURFACES = {
+  light: {
+    '--card-color': '#FFFFFF',
+    '--fill-color': '#F3F3F3',
+    '--line-color': '#DEDEDE',
+    '--problem-color': '#FDECEB',
+    '--route-0': '#257DE0',
+    '--route-1': '#F47230',
+    '--route-2': '#00B894',
+    '--route-3': '#F2A600',
+    '--route-4': '#EE7FAC',
+    '--route-other': '#9A9A9A',
+  },
+  dark: {
+    '--card-color': '#1C1C1C',
+    '--fill-color': '#222222',
+    '--line-color': '#343434',
+    '--problem-color': '#351A19',
+    '--route-0': '#338CED',
+    '--route-1': '#E76624',
+    '--route-2': '#00A888',
+    '--route-3': '#D28E05',
+    '--route-4': '#E24D8B',
+    '--route-other': '#7A7A7A',
+  },
+} as const
+
+const components: ThemeOptions['components'] = {
+  MuiButton: {
+    defaultProps: { disableRipple: true },
+    styleOverrides: {
+      root: { borderRadius: 9, fontWeight: 620, padding: '7px 14px' },
+      sizeSmall: { padding: '4px 11px' },
+    },
+    variants: [
+      {
+        props: { variant: 'contained', color: 'primary' },
+        style: ({ theme }) => ({
+          backgroundColor: theme.palette.text.primary,
+          color: theme.palette.background.default,
+          '&:hover': { backgroundColor: theme.palette.text.primary },
+        }),
+      },
+      {
+        props: { variant: 'outlined', color: 'primary' },
+        style: ({ theme }) => ({
+          backgroundColor: 'var(--fill-color)',
+          color: theme.palette.text.primary,
+          borderColor: 'transparent',
+          '&:hover': {
+            borderColor: 'transparent',
+            backgroundColor: 'var(--line-color)',
+          },
+        }),
+      },
+    ],
+  },
+}
 
 const CSS_INJECTION_SCOPE_ROOT = '[data-css-injection-root]'
 const CSS_INJECTION_SCOPE_LIMIT =
@@ -155,6 +221,7 @@ export const useCustomTheme = () => {
 
     try {
       muiTheme = createTheme({
+        components,
         breakpoints: {
           values: { xs: 0, sm: 650, md: 900, lg: 1200, xl: 1536 },
         },
@@ -180,11 +247,13 @@ export const useCustomTheme = () => {
           fontFamily: setting.font_family
             ? `${setting.font_family}, ${dt.font_family}`
             : dt.font_family,
+          button: { textTransform: 'none' },
         },
       })
     } catch (e) {
       console.error('Error creating MUI theme, falling back to defaults:', e)
       muiTheme = createTheme({
+        components,
         breakpoints: {
           values: { xs: 0, sm: 650, md: 900, lg: 1200, xl: 1536 },
         },
@@ -202,17 +271,23 @@ export const useCustomTheme = () => {
             default: dt.background_color,
           },
         },
-        typography: { fontFamily: dt.font_family },
+        typography: {
+          fontFamily: dt.font_family,
+          button: { textTransform: 'none' },
+        },
       })
     }
 
     const rootEle = document.documentElement
     if (rootEle) {
-      const backgroundColor = mode === 'light' ? '#ECECEC' : dt.background_color
-      const selectColor = mode === 'light' ? '#f5f5f5' : '#3E3E3E'
+      const backgroundColor = dt.background_color
+      const selectColor = mode === 'light' ? '#CFE3FA' : '#264B73'
       const scrollColor = mode === 'light' ? '#90939980' : '#555555'
       const dividerColor =
-        mode === 'light' ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.06)'
+        mode === 'light' ? 'rgba(0, 0, 0, 0.12)' : 'rgba(255, 255, 255, 0.14)'
+      for (const [name, value] of Object.entries(SURFACES[mode])) {
+        rootEle.style.setProperty(name, value)
+      }
       rootEle.style.setProperty('--divider-color', dividerColor)
       rootEle.style.setProperty('--background-color', backgroundColor)
       rootEle.style.setProperty('--selection-color', selectColor)
@@ -226,10 +301,7 @@ export const useCustomTheme = () => {
         '--window-border-color',
         mode === 'light' ? '#cccccc' : '#1E1E1E',
       )
-      rootEle.style.setProperty(
-        '--scrollbar-bg',
-        mode === 'light' ? '#f1f1f1' : '#2E303D',
-      )
+      rootEle.style.setProperty('--scrollbar-bg', 'transparent')
       rootEle.style.setProperty(
         '--scrollbar-thumb',
         mode === 'light' ? '#c1c1c1' : '#555555',
@@ -304,13 +376,25 @@ export const useCustomTheme = () => {
 
         /* 确保模态框和对话框也使用暗色主题 */
         .MuiDialog-paper {
-          background-color: ${mode === 'light' ? '#ffffff' : '#2E303D'} !important;
+          background-color: var(--card-color) !important;
         }
 
         /* 移除可能的白色点或线条 */
         * {
           outline: none !important;
           box-shadow: none !important;
+        }
+
+        /* Shadows are off, so floating surfaces need an edge. */
+        .MuiDialog-paper, .MuiPopover-paper, .MuiMenu-paper, .MuiDrawer-paper {
+          background-image: none !important;
+          border: 1px solid var(--line-color) !important;
+        }
+
+        /* The keyboard position must stay visible. */
+        :is(button, a, [role="button"], [tabindex]):focus-visible {
+          outline: 2px solid var(--primary-main) !important;
+          outline-offset: 1px;
         }
       `
 

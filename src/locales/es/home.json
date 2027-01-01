@@ -1,13 +1,9 @@
 {
   "page": {
     "tooltips": {
-      "lightweightMode": "Modo ligero",
-      "manual": "Manual de uso",
       "settings": "Configuración de la página de inicio"
     },
     "cards": {
-      "trafficStats": "Estadísticas de tráfico",
-      "networkSettings": "Configuración de red",
       "proxyMode": "Modo de proxy"
     },
     "settings": {
@@ -17,33 +13,15 @@
         "network": "Tarjeta de configuración de red",
         "proxyMode": "Tarjeta de modo de proxy",
         "traffic": "Tarjeta de estadísticas de tráfico",
-        "tests": "Tarjeta de pruebas de sitios web",
-        "ip": "Tarjeta de información de IP",
-        "clashInfo": "Tarjetas de información de Clash",
-        "systemInfo": "Tarjetas de información del sistema"
+        "ip": "Tarjeta de información de IP"
       },
       "title": "Configuración de la página de inicio"
     },
     "title": "Hogar"
   },
   "components": {
-    "proxyTun": {
-      "status": {
-        "systemProxyEnabled": "El proxy del sistema está habilitado. Sus aplicaciones accederán a Internet a través del proxy.",
-        "systemProxyDisabled": "El proxy del sistema está deshabilitado. Se recomienda a la mayoría de los usuarios habilitar esta opción.",
-        "tunModeServiceRequired": "El modo TUN requiere el modo de servicio. Instale el servicio primero.",
-        "tunModeEnabled": "El modo TUN está habilitado. Las aplicaciones accederán a Internet a través de la interfaz virtual.",
-        "tunModeDisabled": "El modo TUN está deshabilitado. Este modo es adecuado para aplicaciones especiales."
-      },
-      "tooltips": {
-        "systemProxy": "Modifica la configuración del proxy del sistema operativo. Si no se puede habilitar, puede modificar manualmente la configuración del proxy del sistema operativo.",
-        "tunMode": "El modo TUN puede gestionar todo el tráfico de las aplicaciones. Es adecuado para aplicaciones que no siguen la configuración del proxy del sistema."
-      }
-    },
     "clashInfo": {
-      "title": "Información de Clash",
       "fields": {
-        "coreVersion": "Versión del núcleo",
         "systemProxyAddress": "Dirección del proxy del sistema",
         "mixedPort": "Mixed Port",
         "uptime": "Tiempo de actividad",
@@ -54,13 +32,8 @@
       "title": "Información del sistema",
       "fields": {
         "osInfo": "Información del sistema operativo",
-        "autoLaunch": "Inicio automático al arrancar el sistema",
         "runningMode": "Modo de ejecución",
-        "lastCheckUpdate": "Última comprobación de actualizaciones",
-        "vergeVersion": "Versión de Verge"
-      },
-      "actions": {
-        "settings": "Ajustes"
+        "lastCheckUpdate": "Última comprobación de actualizaciones"
       },
       "badges": {
         "notRunning": "Núcleo detenido",
@@ -94,8 +67,6 @@
         "refreshDelay": "Prueba de latencia"
       },
       "labels": {
-        "globalMode": "Global Mode",
-        "directMode": "Direct Mode",
         "group": "Grupo de proxy",
         "proxy": "Nodo",
         "ruleTarget": "Destino de reglas",
@@ -154,6 +125,122 @@
         "global": "Forward all network requests through the selected proxy.",
         "direct": "Bypass the proxy and connect to the internet directly."
       }
+    }
+  },
+  "now": {
+    "status": {
+      "checking": "Checking the network",
+      "online": "The home is online",
+      "offline": "The home is offline",
+      "noInternet": "The internet does not answer",
+      "coreStopped": "The proxy core is not running, so nothing can pass through this Mac.",
+      "usageOne": "{{number}} device is using {{speed}}",
+      "usage": "{{number}} devices are using {{speed}}"
+    },
+    "modes": {
+      "rule": "Smart",
+      "global": "One place",
+      "direct": "All direct"
+    },
+    "map": {
+      "devices": "Devices",
+      "routes": "Routes",
+      "leavesFrom": "Leaves from",
+      "others": "Others",
+      "empty": "No device is using the network right now."
+    },
+    "names": {
+      "thisMac": "This Mac",
+      "direct": "Direct",
+      "blocked": "Blocked",
+      "everything": "Everything",
+      "ownLine": "Your own line"
+    },
+    "places": {
+      "title": "{{route}} leaves from",
+      "nowUses": "{{place}} now",
+      "noProxy": "No proxy",
+      "noAnswer": "No answer",
+      "test": "Test speeds",
+      "filter": "Filter places",
+      "changed": "{{route}} now leaves from {{place}}",
+      "undo": "Undo"
+    },
+    "checks": {
+      "core": "Core",
+      "running": "{{version}} is running",
+      "stopped": "Stopped",
+      "internet": "Internet",
+      "answers": "Answers in {{ms}} ms",
+      "noAnswer": "No answer",
+      "waits": "Waits for the core",
+      "checking": "Checking",
+      "coverage": "Whole home",
+      "everyDevice": "Covers every device",
+      "onlyProxied": "Off, only devices with a proxy set",
+      "source": "Source",
+      "noSource": "None in use",
+      "dataUsedUp": "No data left",
+      "expired": "Ended",
+      "ends": "Ends {{date}}",
+      "left": "{{amount}} left",
+      "notShared": "Off, other devices can't pass",
+      "share": "Turn on"
+    },
+    "problem": {
+      "title": "The core did not start",
+      "stackTitle": "The core cannot use the TUN stack {{stack}}",
+      "useStack": "Use {{stack}} and restart",
+      "goBack": "Go back to saved settings"
+    },
+    "devices": {
+      "all": "All devices",
+      "countOne": "{{number}} device",
+      "count": "{{number}} devices",
+      "allConnections": "All connections",
+      "rename": "Rename",
+      "name": "Name",
+      "sendElsewhere": "Send elsewhere",
+      "quiet": "This device has no open connections."
+    },
+    "routes": {
+      "intro": "A site takes the first route that lists it.",
+      "lookup": "Look up",
+      "lookupLabel": "Where does a site go?",
+      "lookupPlaceholder": "Where does a site go? youtube.com",
+      "lookupFailed": "The core did not report a route for {{site}}.",
+      "allPlaces": "All places",
+      "allRules": "All rules",
+      "changePlace": "Change place",
+      "catchAll": "Every site that no other route lists",
+      "moreRules": "Show {{number}} more"
+    },
+    "sources": {
+      "intro": "The subscriptions that provide places and routes.",
+      "add": "Add a source",
+      "left": "{{left}} left of {{total}}",
+      "ends": "Ends {{date}}"
+    },
+    "recovery": {
+      "intro": "Save the settings while everything works. If a change breaks the network, go back to them here.",
+      "saveNow": "Save current settings",
+      "goBack": "Go back to this",
+      "empty": "Nothing is saved yet.",
+      "confirmTitle": "Go back to saved settings?",
+      "confirmText": "The settings from {{time}} replace the current ones. The app restarts, and the network drops for a few seconds."
+    },
+    "find": {
+      "button": "Find",
+      "placeholder": "Device, route, site or setting",
+      "device": "Device",
+      "route": "Route, leaves from {{place}}",
+      "site": "Site in {{route}}",
+      "page": "Page",
+      "empty": "Nothing matches."
+    },
+    "speed": {
+      "same": "Speeds tested. The automatic choice stays the same.",
+      "failed": "No place answered the speed test."
     }
   }
 }

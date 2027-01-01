@@ -1,6 +1,6 @@
 {
   "page": {
-    "title": "Verbindungen"
+    "closeAllConfirm": "{{count}} aktive Verbindungen werden geschlossen. Die meisten Apps verbinden sich selbst neu."
   },
   "components": {
     "fields": {

@@ -8,8 +8,12 @@
         "connections": "Bağlantılar",
         "rules": "Kurallar",
         "logs": "Günlükler",
-        "unlock": "Test",
-        "settings": "Ayarlar"
+        "settings": "Ayarlar",
+        "activity": "Etkinlik",
+        "now": "Now",
+        "devices": "Devices",
+        "routes": "Routes",
+        "sources": "Sources"
       },
       "menu": {
         "reorderMode": "Menü sıralama modu",
@@ -18,7 +22,8 @@
         "lock": "Menü sırasını kilitle",
         "collapseNavBar": "Gezinme çubuğunu daralt",
         "expandNavBar": "Gezinme çubuğunu genişlet"
-      }
+      },
+      "label": "Pages"
     },
     "serviceMigration": {
       "locationRefusedMessage": "Hizmetin kurulum yolu veya dizin izinleri güvenlik denetiminden geçemediği için çekirdek başlatılamıyor. Dosyaları ve izinleri geri yüklemek için hizmeti yeniden kurup tekrar deneyin. Windows yönetici onayı isteyebilir.",

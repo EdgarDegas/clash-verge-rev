@@ -68,18 +68,11 @@ const CompactStatCard = memo(
           display: 'flex',
           alignItems: 'center',
           borderRadius: 2,
-          bgcolor: alpha(colorValue, 0.05),
-          border: `1px solid ${alpha(colorValue, 0.15)}`,
-          padding: '8px',
+          bgcolor: 'var(--fill-color)',
+          padding: '6px 8px',
           transition: 'all 0.2s ease-in-out',
           cursor: onClick ? 'pointer' : 'default',
-          '&:hover': onClick
-            ? {
-                bgcolor: alpha(colorValue, 0.1),
-                border: `1px solid ${alpha(colorValue, 0.3)}`,
-                boxShadow: `0 4px 8px rgba(0,0,0,0.05)`,
-              }
-            : {},
+          '&:hover': onClick ? { bgcolor: alpha(colorValue, 0.1) } : {},
         }}
         onClick={onClick}
       >
@@ -94,6 +87,7 @@ const CompactStatCard = memo(
             justifyContent: 'center',
             width: 32,
             height: 32,
+            flexShrink: 0,
             borderRadius: '50%',
             bgcolor: alpha(colorValue, 0.1),
             color: colorValue,
@@ -104,7 +98,12 @@ const CompactStatCard = memo(
 
         {/* 文本内容 */}
         <Grid component="div" sx={{ flexGrow: 1, minWidth: 0 }}>
-          <Typography variant="caption" color="text.secondary" noWrap>
+          <Typography
+            variant="caption"
+            color="textSecondary"
+            noWrap
+            sx={{ display: 'block' }}
+          >
             {title}
           </Typography>
           <Grid
@@ -118,7 +117,7 @@ const CompactStatCard = memo(
             >
               {value}
             </Typography>
-            <Typography variant="caption" color="text.secondary">
+            <Typography variant="caption" color="textSecondary">
               {unit}
             </Typography>
           </Grid>
@@ -164,7 +163,7 @@ const TrafficFallback = ({ error, resetErrorBoundary }: FallbackProps) => {
       <Typography variant="h6" gutterBottom>
         {t('shared.feedback.errors.trafficStats')}
       </Typography>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+      <Typography variant="body2" color="textSecondary" sx={{ mb: 2 }}>
         {t('shared.feedback.errors.trafficStatsDescription')}
       </Typography>
       <Alert severity="error" sx={{ mb: 2, maxWidth: 400 }}>
@@ -236,13 +235,14 @@ export const EnhancedTrafficStats = () => {
 
   // 渲染流量图表 - 使用useMemo缓存渲染结果
   const trafficGraphComponent = useMemo(() => {
-    if (!trafficGraph || !pageVisible) return null
+    if (!trafficGraph) return null
 
     return (
       <Paper
         elevation={0}
         sx={{
-          height: 130,
+          height: 112,
+          bgcolor: 'var(--fill-color)',
           cursor: 'pointer',
           border: `1px solid ${alpha(theme.palette.divider, 0.2)}`,
           borderRadius: 2,
@@ -251,7 +251,7 @@ export const EnhancedTrafficStats = () => {
         onClick={() => trafficRef.current?.toggleStyle()}
       >
         <div style={{ height: '100%', position: 'relative' }}>
-          <EnhancedCanvasTrafficGraph ref={trafficRef} />
+          {pageVisible && <EnhancedCanvasTrafficGraph ref={trafficRef} />}
         </div>
       </Paper>
     )
@@ -317,7 +317,7 @@ export const EnhancedTrafficStats = () => {
         console.error('[EnhancedTrafficStats]', error, errorInfo)
       }
     >
-      <Grid container spacing={1} columns={{ xs: 8, sm: 8, md: 12 }}>
+      <Grid container spacing={1} columns={12}>
         {trafficGraph && (
           <Grid size={12}>
             {/* 流量图表区域 */}
@@ -326,7 +326,7 @@ export const EnhancedTrafficStats = () => {
         )}
         {/* 统计卡片区域 */}
         {statCards.map((card) => (
-          <Grid key={card.title} size={4}>
+          <Grid key={card.title} size={{ xs: 6, sm: 4 }}>
             <CompactStatCard {...card} />
           </Grid>
         ))}

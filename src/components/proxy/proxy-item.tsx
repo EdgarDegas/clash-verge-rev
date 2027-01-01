@@ -74,7 +74,6 @@ export const ProxyItem = (props: Props) => {
           { borderRadius: 1 },
           ({ palette: { mode, primary } }) => {
             const bgcolor = mode === 'light' ? '#ffffff' : '#24252f'
-            const selectColor = mode === 'light' ? primary.main : primary.light
             const showDelay = delayValue > 0
 
             return {
@@ -82,9 +81,6 @@ export const ProxyItem = (props: Props) => {
               '&:hover .the-delay': { display: showDelay ? 'block' : 'none' },
               '&:hover .the-icon': { display: 'none' },
               '&.Mui-selected': {
-                width: `calc(100% + 3px)`,
-                marginLeft: `-3px`,
-                borderLeft: `3px solid ${selectColor}`,
                 bgcolor:
                   mode === 'light'
                     ? alpha(primary.main, 0.15)

@@ -1,6 +1,10 @@
 use super::CmdResult;
 use crate::cmd::StringifyErr as _;
-use crate::core::{proxy_control, sysopt::Sysopt};
+use crate::core::{
+    ip_forwarding::{self, IpForwarding},
+    proxy_control,
+    sysopt::Sysopt,
+};
 
 use gethostname::gethostname;
 use sysproxy::{Autoproxy, Sysproxy};
@@ -83,6 +87,25 @@ pub fn get_network_interfaces_info() -> CmdResult<Vec<crate::ipc::NetworkInterfa
     }
 
     Ok(result)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn get_ip_forwarding() -> CmdResult<Option<IpForwarding>> {
+    ip_forwarding::status().stringify_err()
+}
+
+/// Returns the state afterwards, which is unchanged when the password prompt was closed.
+#[tauri::command]
+#[specta::specta]
+pub async fn set_ip_forwarding(enable: bool) -> CmdResult<Option<IpForwarding>> {
+    tokio::task::spawn_blocking(move || {
+        ip_forwarding::set(enable)?;
+        ip_forwarding::status()
+    })
+    .await
+    .stringify_err()?
+    .stringify_err()
 }
 
 #[derive(serde::Serialize, specta::Type)]

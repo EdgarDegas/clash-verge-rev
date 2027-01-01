@@ -20,7 +20,6 @@
       "title": "Batch Operations"
     },
     "importForm": {
-      "placeholder": "Profile URL",
       "actions": {
         "paste": "Paste"
       }
@@ -58,7 +57,10 @@
         "forceRefreshStaleData": "Profile data is unavailable; click to force a refresh"
       }
     },
-    "title": "Profiles"
+    "title": "Profiles",
+    "sections": {
+      "allProfiles": "Applied to every profile"
+    }
   },
   "components": {
     "card": {
@@ -88,10 +90,6 @@
       "global": {
         "merge": "Global Extend Config",
         "script": "Global Extend Script"
-      },
-      "chips": {
-        "merge": "Merge",
-        "script": "Script"
       }
     },
     "profileItem": {

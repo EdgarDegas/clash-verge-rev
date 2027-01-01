@@ -1,13 +1,9 @@
 {
   "page": {
     "tooltips": {
-      "lightweightMode": "Җиңел Режим",
-      "manual": "Документация",
       "settings": "Home Settings"
     },
     "cards": {
-      "trafficStats": "Traffic Stats",
-      "networkSettings": "Network Settings",
       "proxyMode": "Proxy Mode"
     },
     "settings": {
@@ -17,33 +13,15 @@
         "network": "Network Settings Card",
         "proxyMode": "Proxy Mode Card",
         "traffic": "Traffic Stats Card",
-        "tests": "Website Tests Card",
-        "ip": "IP Information Card",
-        "clashInfo": "Clash Info Cards",
-        "systemInfo": "System Info Cards"
+        "ip": "IP Information Card"
       },
       "title": "Home Settings"
     },
     "title": "Home"
   },
   "components": {
-    "proxyTun": {
-      "status": {
-        "systemProxyEnabled": "System proxy is enabled, your applications will access the network through the proxy",
-        "systemProxyDisabled": "System proxy is disabled, it is recommended for most users to turn on this option",
-        "tunModeServiceRequired": "TUN mode requires service mode, please install the service first",
-        "tunModeEnabled": "TUN mode is enabled, applications will access the network through the virtual network card",
-        "tunModeDisabled": "TUN mode is disabled, suitable for special applications"
-      },
-      "tooltips": {
-        "systemProxy": "Системалы прокси көйләүләрен үзгәртү рөхсәтен бирегез. Әгәр рөхсәт алу мөмкин түгел икән, прокси көйләүләрен кулдан үзгәртегез",
-        "tunMode": "TUN mode can take over all application traffic, suitable for special applications that do not follow the system proxy settings"
-      }
-    },
     "clashInfo": {
-      "title": "Clash Info",
       "fields": {
-        "coreVersion": "Core Version",
         "systemProxyAddress": "System Proxy Address",
         "mixedPort": "Mixed Port",
         "uptime": "Uptime",
@@ -54,13 +32,8 @@
       "title": "System Info",
       "fields": {
         "osInfo": "OS Info",
-        "autoLaunch": "Автостарт",
         "runningMode": "Running Mode",
-        "lastCheckUpdate": "Last Check Update",
-        "vergeVersion": "Verge версиясе"
-      },
-      "actions": {
-        "settings": "Көйләүләр"
+        "lastCheckUpdate": "Last Check Update"
       },
       "badges": {
         "notRunning": "Төш эшләми",
@@ -94,8 +67,6 @@
         "refreshDelay": "Задержканы тикшерү"
       },
       "labels": {
-        "globalMode": "Глобаль режим",
-        "directMode": "Туры режим",
         "group": "Group",
         "proxy": "Proxy",
         "ruleTarget": "Rule Target",
@@ -154,6 +125,122 @@
         "global": "Forward all network requests through the selected proxy.",
         "direct": "Bypass the proxy and connect to the internet directly."
       }
+    }
+  },
+  "now": {
+    "status": {
+      "checking": "Checking the network",
+      "online": "The home is online",
+      "offline": "The home is offline",
+      "noInternet": "The internet does not answer",
+      "coreStopped": "The proxy core is not running, so nothing can pass through this Mac.",
+      "usageOne": "{{number}} device is using {{speed}}",
+      "usage": "{{number}} devices are using {{speed}}"
+    },
+    "modes": {
+      "rule": "Smart",
+      "global": "One place",
+      "direct": "All direct"
+    },
+    "map": {
+      "devices": "Devices",
+      "routes": "Routes",
+      "leavesFrom": "Leaves from",
+      "others": "Others",
+      "empty": "No device is using the network right now."
+    },
+    "names": {
+      "thisMac": "This Mac",
+      "direct": "Direct",
+      "blocked": "Blocked",
+      "everything": "Everything",
+      "ownLine": "Your own line"
+    },
+    "places": {
+      "title": "{{route}} leaves from",
+      "nowUses": "{{place}} now",
+      "noProxy": "No proxy",
+      "noAnswer": "No answer",
+      "test": "Test speeds",
+      "filter": "Filter places",
+      "changed": "{{route}} now leaves from {{place}}",
+      "undo": "Undo"
+    },
+    "checks": {
+      "core": "Core",
+      "running": "{{version}} is running",
+      "stopped": "Stopped",
+      "internet": "Internet",
+      "answers": "Answers in {{ms}} ms",
+      "noAnswer": "No answer",
+      "waits": "Waits for the core",
+      "checking": "Checking",
+      "coverage": "Whole home",
+      "everyDevice": "Covers every device",
+      "onlyProxied": "Off, only devices with a proxy set",
+      "source": "Source",
+      "noSource": "None in use",
+      "dataUsedUp": "No data left",
+      "expired": "Ended",
+      "ends": "Ends {{date}}",
+      "left": "{{amount}} left",
+      "notShared": "Off, other devices can't pass",
+      "share": "Turn on"
+    },
+    "problem": {
+      "title": "The core did not start",
+      "stackTitle": "The core cannot use the TUN stack {{stack}}",
+      "useStack": "Use {{stack}} and restart",
+      "goBack": "Go back to saved settings"
+    },
+    "devices": {
+      "all": "All devices",
+      "countOne": "{{number}} device",
+      "count": "{{number}} devices",
+      "allConnections": "All connections",
+      "rename": "Rename",
+      "name": "Name",
+      "sendElsewhere": "Send elsewhere",
+      "quiet": "This device has no open connections."
+    },
+    "routes": {
+      "intro": "A site takes the first route that lists it.",
+      "lookup": "Look up",
+      "lookupLabel": "Where does a site go?",
+      "lookupPlaceholder": "Where does a site go? youtube.com",
+      "lookupFailed": "The core did not report a route for {{site}}.",
+      "allPlaces": "All places",
+      "allRules": "All rules",
+      "changePlace": "Change place",
+      "catchAll": "Every site that no other route lists",
+      "moreRules": "Show {{number}} more"
+    },
+    "sources": {
+      "intro": "The subscriptions that provide places and routes.",
+      "add": "Add a source",
+      "left": "{{left}} left of {{total}}",
+      "ends": "Ends {{date}}"
+    },
+    "recovery": {
+      "intro": "Save the settings while everything works. If a change breaks the network, go back to them here.",
+      "saveNow": "Save current settings",
+      "goBack": "Go back to this",
+      "empty": "Nothing is saved yet.",
+      "confirmTitle": "Go back to saved settings?",
+      "confirmText": "The settings from {{time}} replace the current ones. The app restarts, and the network drops for a few seconds."
+    },
+    "find": {
+      "button": "Find",
+      "placeholder": "Device, route, site or setting",
+      "device": "Device",
+      "route": "Route, leaves from {{place}}",
+      "site": "Site in {{route}}",
+      "page": "Page",
+      "empty": "Nothing matches."
+    },
+    "speed": {
+      "same": "Speeds tested. The automatic choice stays the same.",
+      "failed": "No place answered the speed test."
     }
   }
 }

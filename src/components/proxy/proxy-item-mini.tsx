@@ -54,7 +54,6 @@ export const ProxyItemMini = (props: Props) => {
         ({ palette: { mode, primary } }) => {
           const bgcolor = mode === 'light' ? '#ffffff' : '#24252f'
           const showDelay = delayValue > 0
-          const selectColor = mode === 'light' ? primary.main : primary.light
 
           return {
             '&:hover .the-check': { display: !showDelay ? 'block' : 'none' },
@@ -68,9 +67,6 @@ export const ProxyItemMini = (props: Props) => {
             },
             '& .the-unpin': { filter: 'grayscale(1)' },
             '&.Mui-selected': {
-              width: `calc(100% + 3px)`,
-              marginLeft: `-3px`,
-              borderLeft: `3px solid ${selectColor}`,
               bgcolor:
                 mode === 'light'
                   ? alpha(primary.main, 0.15)
@@ -110,7 +106,7 @@ export const ProxyItemMini = (props: Props) => {
               <Typography
                 variant="body2"
                 component="div"
-                color="text.secondary"
+                color="textSecondary"
                 sx={{
                   display: 'block',
                   textOverflow: 'ellipsis',
@@ -123,31 +119,31 @@ export const ProxyItemMini = (props: Props) => {
                 {now}
               </Typography>
             )}
-            <TypeBox color="text.secondary" component="span">
+            <TypeBox color="textSecondary" component="span">
               {type}
             </TypeBox>
             {!unresolved && details?.udp && (
-              <TypeBox color="text.secondary" component="span">
+              <TypeBox color="textSecondary" component="span">
                 UDP
               </TypeBox>
             )}
             {!unresolved && details?.xudp && (
-              <TypeBox color="text.secondary" component="span">
+              <TypeBox color="textSecondary" component="span">
                 XUDP
               </TypeBox>
             )}
             {!unresolved && details?.tfo && (
-              <TypeBox color="text.secondary" component="span">
+              <TypeBox color="textSecondary" component="span">
                 TFO
               </TypeBox>
             )}
             {!unresolved && details?.mptcp && (
-              <TypeBox color="text.secondary" component="span">
+              <TypeBox color="textSecondary" component="span">
                 MPTCP
               </TypeBox>
             )}
             {!unresolved && details?.smux && (
-              <TypeBox color="text.secondary" component="span">
+              <TypeBox color="textSecondary" component="span">
                 SMUX
               </TypeBox>
             )}

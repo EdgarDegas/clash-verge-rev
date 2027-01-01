@@ -15,7 +15,6 @@ import { useTranslation } from 'react-i18next'
 import {
   BaseDialog,
   BaseSplitChipEditor,
-  TooltipIcon,
   DialogRef,
   Switch,
 } from '@/components/base'
@@ -27,6 +26,7 @@ import getSystem from '@/utils/get-system'
 import { areValidIpCidrs } from '@/utils/network'
 
 import { useSettingDialog } from '../settings-search-context'
+import { TunSwitch } from '../tun-switch'
 
 import { DnsModeSwitch } from './dns-mode-switch'
 import { StackModeSwitch } from './stack-mode-switch'
@@ -210,6 +210,7 @@ export function TunViewer({ ref }: { ref?: Ref<DialogRef> }) {
     >
       <span data-settings-dialog="tun-viewer" />
       <List>
+        <TunSwitch />
         <ListItem
           data-setting-target="settings.modals.tun.fields.stack"
           sx={{ padding: '5px 2px' }}
@@ -232,11 +233,8 @@ export function TunViewer({ ref }: { ref?: Ref<DialogRef> }) {
         >
           <ListItemText
             primary={t('settings.modals.tun.fields.dnsMode')}
-            sx={{ maxWidth: 'fit-content' }}
-          />
-          <TooltipIcon
-            title={t('settings.modals.tun.tooltips.dnsMode')}
-            sx={{ opacity: 0.7 }}
+            secondary={t('settings.modals.tun.tooltips.dnsMode')}
+            sx={{ pr: 2 }}
           />
           <Box sx={{ marginLeft: 'auto' }}>
             <DnsModeSwitch
@@ -293,11 +291,8 @@ export function TunViewer({ ref }: { ref?: Ref<DialogRef> }) {
           >
             <ListItemText
               primary={t('settings.modals.tun.fields.autoRedirect')}
-              sx={{ maxWidth: 'fit-content' }}
-            />
-            <TooltipIcon
-              title={t('settings.modals.tun.tooltips.autoRedirect')}
-              sx={{ opacity: values.autoRoute ? 0.7 : 0.3 }}
+              secondary={t('settings.modals.tun.tooltips.autoRedirect')}
+              sx={{ pr: 2 }}
             />
             <Switch
               edge="end"

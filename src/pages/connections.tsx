@@ -1,5 +1,7 @@
 import {
-  DeleteForeverRounded,
+  ArrowDownwardRounded,
+  ArrowUpwardRounded,
+  type SvgIconComponent,
   TableChartRounded,
   TableRowsRounded,
   ViewColumnRounded,
@@ -7,12 +9,10 @@ import {
 import {
   Box,
   Button,
-  ButtonGroup,
-  Fab,
   IconButton,
   MenuItem,
   Tooltip,
-  Zoom,
+  Typography,
 } from '@mui/material'
 import { useLockFn } from 'ahooks'
 import { useCallback, useMemo, useRef, useState } from 'react'
@@ -20,9 +20,11 @@ import { useTranslation } from 'react-i18next'
 import { closeAllConnections } from 'tauri-plugin-mihomo-api'
 
 import {
+  BaseDialog,
   BaseEmpty,
   BasePage,
   BaseSearchBox,
+  BaseSegmented,
   BaseStyledSelect,
   VirtualList,
 } from '@/components/base'
@@ -34,6 +36,7 @@ import { VisibleConnectionRowItem } from '@/components/connection/connection-row
 import { getConnectionStartTime } from '@/components/connection/connection-row-view'
 import type { ConnectionRuleKind } from '@/components/connection/connection-rule'
 import { ConnectionTable } from '@/components/connection/connection-table'
+import { PageTabs } from '@/components/layout/page-tabs'
 import { useConnectionData } from '@/hooks/use-connection-data'
 import { useConnectionSetting } from '@/hooks/use-connection-setting'
 import { usePageSearch } from '@/hooks/use-page-search'
@@ -41,6 +44,8 @@ import { useTrafficData } from '@/hooks/use-traffic-data'
 import { useVisibility } from '@/hooks/use-visibility'
 import { mutate } from '@/services/mutate'
 import parseTraffic from '@/utils/parse-traffic'
+
+import { activityTabs } from './_navigation-meta'
 
 type OrderFunc = (list: IConnectionsItem[]) => IConnectionsItem[]
 
@@ -83,6 +88,28 @@ const orderFunctionMap = ORDER_OPTIONS.reduce<Record<OrderKey, OrderFunc>>(
 )
 
 const EMPTY_CONNECTIONS: IConnectionsItem[] = []
+
+const TrafficTotal = ({
+  icon: Icon,
+  title,
+  value = 0,
+}: {
+  icon: SvgIconComponent
+  title: string
+  value?: number
+}) => (
+  <Tooltip title={title}>
+    <Typography
+      variant="body2"
+      color="textSecondary"
+      sx={{ display: 'flex', alignItems: 'center', whiteSpace: 'nowrap' }}
+    >
+      <Icon sx={{ fontSize: 16, mr: 0.25 }} />
+      {parseTraffic(value)}
+    </Typography>
+  </Tooltip>
+)
+
 const ConnectionsPage = () => {
   const { t } = useTranslation()
   const pageVisible = useVisibility()
@@ -109,6 +136,7 @@ const ConnectionsPage = () => {
   const isTableLayout = setting.layout === 'table'
 
   const [isColumnManagerOpen, setIsColumnManagerOpen] = useState(false)
+  const [closeAllOpen, setCloseAllOpen] = useState(false)
 
   const selectedConnections =
     connectionsType === 'active'
@@ -181,15 +209,16 @@ const ConnectionsPage = () => {
   )
 
   const hasTableData = filterConn.length > 0
+  const activeCount = connections?.activeConnections.length ?? 0
+  const layoutLabel = t(
+    isTableLayout ? 'shared.actions.listView' : 'shared.actions.tableView',
+  )
 
   return (
     <BasePage
+      back="/devices"
       full
-      title={
-        <span style={{ whiteSpace: 'nowrap' }}>
-          {t('connections.page.title')}
-        </span>
-      }
+      title={t('layout.components.navigation.tabs.activity')}
       contentStyle={{
         height: '100%',
         display: 'flex',
@@ -198,133 +227,130 @@ const ConnectionsPage = () => {
         borderRadius: '8px',
         minHeight: 0,
       }}
+      tabs={<PageTabs tabs={activityTabs} />}
       header={
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-          <Box sx={{ mx: 1 }}>
-            {t('shared.labels.downloaded')}:{' '}
-            {parseTraffic(traffic?.downTotal || 0)}
-          </Box>
-          <Box sx={{ mx: 1 }}>
-            {t('shared.labels.uploaded')}: {parseTraffic(traffic?.upTotal || 0)}
-          </Box>
-          <IconButton
-            color="inherit"
-            size="small"
-            onClick={() =>
-              setSetting((o) =>
-                o?.layout !== 'table'
-                  ? { ...o, layout: 'table' }
-                  : { ...o, layout: 'list' },
-              )
-            }
-          >
-            {isTableLayout ? (
-              <TableRowsRounded titleAccess={t('shared.actions.listView')} />
-            ) : (
-              <TableChartRounded titleAccess={t('shared.actions.tableView')} />
-            )}
-          </IconButton>
-          <Button size="small" variant="contained" onClick={onCloseAll}>
-            <span style={{ whiteSpace: 'nowrap' }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+          <TrafficTotal
+            icon={ArrowDownwardRounded}
+            title={t('shared.labels.downloaded')}
+            value={traffic?.downTotal}
+          />
+          <TrafficTotal
+            icon={ArrowUpwardRounded}
+            title={t('shared.labels.uploaded')}
+            value={traffic?.upTotal}
+          />
+          {connectionsType === 'active' ? (
+            <Button
+              size="small"
+              variant="outlined"
+              color="error"
+              disabled={activeCount === 0}
+              onClick={() => setCloseAllOpen(true)}
+              sx={{ whiteSpace: 'nowrap' }}
+            >
               {t('shared.actions.closeAll')}
-            </span>
-          </Button>
+            </Button>
+          ) : (
+            <Button
+              size="small"
+              variant="outlined"
+              disabled={!connections?.closedConnections.length}
+              onClick={() => clearClosedConnections()}
+            >
+              {t('shared.actions.clear')}
+            </Button>
+          )}
         </Box>
       }
-    >
-      <Box
-        sx={{
-          pt: 1,
-          mb: 0.5,
-          mx: '10px',
-          minHeight: '36px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: 1,
-          userSelect: 'text',
-          position: 'sticky',
-          top: 0,
-          zIndex: 2,
-        }}
-      >
-        <ButtonGroup sx={{ mr: 1, flexBasis: 'content' }}>
-          <Button
-            size="small"
-            variant={connectionsType === 'active' ? 'contained' : 'outlined'}
-            onClick={() => selectConnectionsType('active')}
-          >
-            {t('connections.components.actions.active')}{' '}
-            {connections?.activeConnections.length}
-          </Button>
-          <Button
-            size="small"
-            variant={connectionsType === 'closed' ? 'contained' : 'outlined'}
-            onClick={() => selectConnectionsType('closed')}
-          >
-            {t('connections.components.actions.closed')}{' '}
-            {connections?.closedConnections.length}
-          </Button>
-        </ButtonGroup>
-        {!isTableLayout && (
-          <BaseStyledSelect
-            value={curOrderOpt}
-            onChange={(e) => setCurOrderOpt(e.target.value as OrderKey)}
-          >
-            {ORDER_OPTIONS.map((option) => (
-              <MenuItem key={option.id} value={option.id}>
-                <span style={{ fontSize: 14 }}>{t(option.labelKey)}</span>
-              </MenuItem>
-            ))}
-          </BaseStyledSelect>
-        )}
-        <BaseStyledSelect
-          style={{ width: 80 }}
-          value={networkFilter}
-          onChange={(e) => {
-            savedNetworkFilter = e.target.value as NetworkFilter
-            setNetworkFilter(savedNetworkFilter)
-          }}
-        >
-          <MenuItem value="all">
-            <span style={{ fontSize: 14 }}>All</span>
-          </MenuItem>
-          <MenuItem value="tcp">
-            <span style={{ fontSize: 14 }}>TCP</span>
-          </MenuItem>
-          <MenuItem value="udp">
-            <span style={{ fontSize: 14 }}>UDP</span>
-          </MenuItem>
-        </BaseStyledSelect>
-        <Box
-          sx={{
-            flex: 1,
-            display: 'flex',
-            alignItems: 'center',
-            '& > *': {
-              flex: 1,
-            },
-          }}
-        >
-          <BaseSearchBox
-            defaultValue={searchState.text}
-            {...searchState}
-            onSearch={onSearch}
+      toolbar={
+        <>
+          <BaseSegmented
+            value={connectionsType}
+            options={[
+              {
+                value: 'active',
+                label: `${t('connections.components.actions.active')} ${activeCount}`,
+              },
+              {
+                value: 'closed',
+                label: `${t('connections.components.actions.closed')} ${connections?.closedConnections.length ?? 0}`,
+              },
+            ]}
+            onChange={selectConnectionsType}
           />
-        </Box>
-        {isTableLayout && hasTableData && (
-          <Tooltip title={t('connections.components.columnManager.title')}>
-            <IconButton
-              size="small"
-              aria-label={t('connections.components.columnManager.title')}
-              onClick={() => setIsColumnManagerOpen(true)}
-              sx={{ flex: '0 0 auto' }}
+          <Box sx={{ flex: '1 1 160px', display: 'flex' }}>
+            <BaseSearchBox
+              defaultValue={searchState.text}
+              {...searchState}
+              onSearch={onSearch}
+            />
+          </Box>
+          {!isTableLayout && (
+            <BaseStyledSelect
+              value={curOrderOpt}
+              onChange={(e) => setCurOrderOpt(e.target.value as OrderKey)}
             >
-              <ViewColumnRounded fontSize="small" />
-            </IconButton>
-          </Tooltip>
-        )}
-      </Box>
-
+              {ORDER_OPTIONS.map((option) => (
+                <MenuItem key={option.id} value={option.id}>
+                  <span style={{ fontSize: 14 }}>{t(option.labelKey)}</span>
+                </MenuItem>
+              ))}
+            </BaseStyledSelect>
+          )}
+          <BaseStyledSelect
+            style={{ width: 80 }}
+            value={networkFilter}
+            onChange={(e) => {
+              savedNetworkFilter = e.target.value as NetworkFilter
+              setNetworkFilter(savedNetworkFilter)
+            }}
+          >
+            <MenuItem value="all">
+              <span style={{ fontSize: 14 }}>All</span>
+            </MenuItem>
+            <MenuItem value="tcp">
+              <span style={{ fontSize: 14 }}>TCP</span>
+            </MenuItem>
+            <MenuItem value="udp">
+              <span style={{ fontSize: 14 }}>UDP</span>
+            </MenuItem>
+          </BaseStyledSelect>
+          <Box sx={{ display: 'flex' }}>
+            {isTableLayout && hasTableData && (
+              <Tooltip title={t('connections.components.columnManager.title')}>
+                <IconButton
+                  size="small"
+                  aria-label={t('connections.components.columnManager.title')}
+                  onClick={() => setIsColumnManagerOpen(true)}
+                >
+                  <ViewColumnRounded fontSize="small" />
+                </IconButton>
+              </Tooltip>
+            )}
+            <Tooltip title={layoutLabel}>
+              <IconButton
+                color="inherit"
+                size="small"
+                aria-label={layoutLabel}
+                onClick={() =>
+                  setSetting((o) => ({
+                    ...o,
+                    layout: isTableLayout ? 'list' : 'table',
+                  }))
+                }
+              >
+                {isTableLayout ? (
+                  <TableRowsRounded fontSize="small" />
+                ) : (
+                  <TableChartRounded fontSize="small" />
+                )}
+              </IconButton>
+            </Tooltip>
+          </Box>
+        </>
+      }
+    >
       {!hasTableData ? (
         <BaseEmpty />
       ) : isTableLayout ? (
@@ -355,25 +381,23 @@ const ConnectionsPage = () => {
         />
       )}
       <ConnectionDetail ref={detailRef} />
-      <Zoom
-        in={connectionsType === 'closed' && filterConn.length > 0}
-        unmountOnExit
+      <BaseDialog
+        open={closeAllOpen}
+        title={t('shared.actions.closeAll')}
+        okBtn={t('shared.actions.closeAll')}
+        cancelBtn={t('shared.actions.cancel')}
+        contentSx={{ width: { xs: 320, sm: 420 } }}
+        onCancel={() => setCloseAllOpen(false)}
+        onClose={() => setCloseAllOpen(false)}
+        onOk={() => {
+          setCloseAllOpen(false)
+          void onCloseAll()
+        }}
       >
-        <Fab
-          size="medium"
-          variant="extended"
-          sx={{
-            position: 'absolute',
-            right: 16,
-            bottom: isTableLayout ? 70 : 16,
-          }}
-          color="primary"
-          onClick={() => clearClosedConnections()}
-        >
-          <DeleteForeverRounded sx={{ mr: 1 }} fontSize="small" />
-          {t('shared.actions.clear')}
-        </Fab>
-      </Zoom>
+        <Typography variant="body2">
+          {t('connections.page.closeAllConfirm', { count: activeCount })}
+        </Typography>
+      </BaseDialog>
     </BasePage>
   )
 }

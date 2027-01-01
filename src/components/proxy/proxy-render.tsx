@@ -18,12 +18,10 @@ import { useTranslation } from 'react-i18next'
 
 import { useIconCache } from '@/hooks/use-icon-cache'
 import { useVerge } from '@/hooks/use-verge'
-import { useThemeMode } from '@/services/states'
 import type { ResolvedProxyMember } from '@/types/proxy-view'
 
 import { ProxyGroupHeaderBlock } from './proxy-group-header-block'
 import { ProxyGroupTools } from './proxy-group-tools'
-import { ProxyHead } from './proxy-head'
 import { ProxyItem } from './proxy-item'
 import { ProxyItemMini } from './proxy-item-mini'
 import type { HeadState } from './use-head-state'
@@ -58,9 +56,7 @@ const ProxyGroupHeader = (props: RenderProps) => {
   const enable_group_icon = verge?.enable_group_icon ?? true
   const toolsOnLeft = verge?.proxy_group_tools_position === 'left'
   const headerId = useId()
-  const mode = useThemeMode()
-  const isDark = mode === 'dark'
-  const itembackgroundcolor = isDark ? '#282A36' : '#ffffff'
+  const itembackgroundcolor = 'var(--fill-color)'
   const iconCachePath = useIconCache({
     icon: group.icon,
     cacheKey: group.name.replaceAll(' ', ''),
@@ -143,7 +139,7 @@ const ProxyGroupHeader = (props: RenderProps) => {
     <Tooltip title={t('proxies.page.labels.proxyCount')} arrow>
       <div
         style={{
-          minWidth: '50px',
+          minWidth: '36px',
           display: 'flex',
           justifyContent: toolsOnLeft ? 'start' : 'end',
           alignItems: 'center',
@@ -265,15 +261,30 @@ export const ProxyRender = memo(function ProxyRender(props: RenderProps) {
 
   if (type === 1) {
     return (
-      <ProxyHead
-        sx={{ pl: 2, pr: 3, mt: 0.5, mb: 1 }}
-        url={group.testUrl!}
-        groupName={group.name}
-        headState={headState!}
-        onLocation={onLocation}
-        onCheckDelay={onCheckAll}
-        onHeadState={onHeadState}
-      />
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          pl: 2,
+          pr: 2,
+          mt: 1,
+          mb: 0.5,
+        }}
+      >
+        <StyledPrimary>{group.name}</StyledPrimary>
+        <StyledSubtitle sx={{ color: 'text.secondary', ml: 1 }}>
+          {group.now}
+        </StyledSubtitle>
+        <ProxyGroupTools
+          alwaysOpen
+          url={group.testUrl!}
+          groupName={group.name}
+          headState={headState!}
+          onLocation={onLocation}
+          onCheckDelay={onCheckAll}
+          onHeadState={onHeadState}
+        />
+      </Box>
     )
   }
 
